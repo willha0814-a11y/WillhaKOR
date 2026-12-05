@@ -1,0 +1,26 @@
+import pickle, numpy as np, pandas as pd
+s,q=pickle.load(open("backtest/out/s.pkl","rb"))
+pd.set_option("display.width",200); pd.set_option("display.float_format",lambda v:f"{v:.2f}")
+f=s[s.filled & s.TP1.notna()].copy()
+f["d1"]=(f.TP1-f.E).abs()/(f.E-f.SL).abs()   # TP1 거리 / SL 거리
+f["d2"]=(f.TP2-f.E).abs()/(f.E-f.SL).abs()
+f["tp2hit"]=f.outcome=="TP2"
+print("체결 전체 n",len(f))
+print("\n[A] TP1 거리(SL 배수)별 TP1 도달률 vs 무작위 보행 이론 1/(1+d)")
+f["b1"]=pd.cut(f.d1,[0,1,1.5,2,3,5,50])
+g=f.groupby(["b1","per"],observed=True).agg(n=("R","size"),TP1률=("tp1","mean"),이론=("d1",lambda d:(1/(1+d)).mean()),평균R=("R","mean"))
+print(g)
+print("\n[B] TP1 도달 후 TP2 도달률 (TP2 거리 SL배수)")
+t=f[f.tp1].copy(); t["b2"]=pd.cut(t.d2,[0,3,5,8,100])
+print(t.groupby(["b2"],observed=True).agg(n=("R","size"),TP2률=("tp2hit","mean"),평균R=("R","mean")))
+print("결과 분포(TP1 도달 건):",t.outcome.value_counts().to_dict())
+print("\n[C] 계획 가중RR 구간별 실현")
+f["brr"]=pd.cut(f.wrr,[0,1.5,2.5,3.5,5,100])
+print(f.groupby(["brr","per"],observed=True).agg(n=("R","size"),TP1률=("tp1","mean"),평균R=("R","mean"),가중RR=("wrr","mean")))
+print("\n[D] 조건별 기본 TP1률·평균R (체결 전체, 설계/확인)")
+f["vol"]=np.where(f.atr_pct>=5,"고변동",np.where(f.atr_pct>=2.5,"중","저"))
+for col in ["regime","third","vol","posn","counter","side"]:
+    print(f.groupby([col,"per"]).agg(n=("R","size"),TP1률=("tp1","mean"),평균R=("R","mean")).unstack())
+print("\n[E] MFE/MAE 중앙값(ATR) TP1 미도달 SL 건:", f[f.outcome=="SL"][["mfe","mae"]].median().round(2).to_dict(), " 전체:",f[["mfe"]].median().round(2).to_dict())
+print("MFE 분위(체결 전체, ATR):",f.mfe.quantile([.25,.5,.75]).round(2).to_dict())
+print("SL 거리 중앙값 ATR:",((f.E-f.SL).abs()/f.atr).median().round(2),"TP1 거리 ATR:",((f.TP1-f.E).abs()/f.atr).median().round(2),"TP2:",((f.TP2-f.E).abs()/f.atr).median().round(2))
