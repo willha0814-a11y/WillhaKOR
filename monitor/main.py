@@ -115,10 +115,11 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
     b30 = ind.resample_minutes(c15, 30, now_s) if c15 else []
     last24 = [c for c in c1h if c["t"] >= now_s - 86400]
     hi24, lo24 = max(c["h"] for c in last24), min(c["l"] for c in last24)
-    closes_d = [c["c"] for c in cd]
+    today0 = now_s - now_s % 86400
+    closes_d = [c["c"] for c in cd if c["t"] < today0]  # 완성 일봉만 (UTC 기준)
     daily = {
         "ma20": ind.sma(closes_d, 20), "ma50": ind.sma(closes_d, 50), "ma200": ind.sma(closes_d, 200),
-        "rsi": ind.rsi(closes_d[:-1]) if len(closes_d) > 15 else None,  # 완성 일봉 기준
+        "rsi": ind.rsi(closes_d) if len(closes_d) > 15 else None,
         "box_low": min(c["l"] for c in cd[-21:-1]) if len(cd) > 21 else None,
         "box_high": max(c["h"] for c in cd[-21:-1]) if len(cd) > 21 else None,
     }

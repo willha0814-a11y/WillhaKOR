@@ -14,7 +14,10 @@ def evaluate(rules, ctx, state, now_s, cooldown_h):
         typ, lvl = r.get("type"), r.get("level")
         hit = False
         last4 = ctx.get("last_closed_4h")
-        new4 = last4 is not None and "last_4h_t_seen" in state and last4["t"] != state["last_4h_t_seen"]
+        if "last_4h_t_seen" in state:
+            new4 = last4 is not None and last4["t"] != state["last_4h_t_seen"]
+        else:  # 첫 실행: 최근 45분 안에 마감한 4H봉만 판단
+            new4 = last4 is not None and now_s - (last4["t"] + 14400) <= 2700
         if typ == "close_4h_above" and new4:
             hit = last4["c"] > lvl
         elif typ == "close_4h_below" and new4:

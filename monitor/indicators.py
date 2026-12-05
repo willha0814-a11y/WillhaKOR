@@ -82,7 +82,7 @@ def rsi(closes, n=14):
     return 100 - 100 / (1 + ag / al)
 
 
-def swing_levels(bars4, atr4, price, k=2):
+def swing_levels(bars4, atr4, price, k=1):
     """4H 프랙탈 고·저점을 0.3×ATR 안에서 묶어 레벨로. 반환: 위/아래 가까운 순."""
     done = [b for b in bars4 if b.get("done", True)]
     pts = []
@@ -92,13 +92,10 @@ def swing_levels(bars4, atr4, price, k=2):
             pts.append(("H", b["h"], b["t"]))
         if all(b["l"] <= done[j]["l"] for j in range(i - k, i + k + 1)):
             pts.append(("L", b["l"], b["t"]))
-    # 최근 미확정 극값도 포함 (직전 2봉 안의 고·저)
-    if done:
-        recent = done[-k:] + [b for b in bars4 if not b.get("done", True)]
-        hi = max(recent, key=lambda b: b["h"])
-        lo = min(recent, key=lambda b: b["l"])
-        pts.append(("H", hi["h"], hi["t"]))
-        pts.append(("L", lo["l"], lo["t"]))
+    # 아직 확정 안 된 최근 봉들의 고·저도 포함
+    for b in done[-k:] + [b for b in bars4 if not b.get("done", True)]:
+        pts.append(("H", b["h"], b["t"]))
+        pts.append(("L", b["l"], b["t"]))
     tol = 0.3 * atr4 if atr4 else price * 0.005
     pts.sort(key=lambda p: p[1])
     clusters = []
@@ -120,7 +117,7 @@ def swing_levels(bars4, atr4, price, k=2):
                 "touches": len(c["prices"]),
                 "kinds": "".join(sorted(c["kinds"])),
                 "last": max(c["times"]),
-                "round": abs(lv - round(lv / 1000) * 1000) <= tol,
+                "round": abs(lv - round(lv / 1000) * 1000) <= min(tol / 3, price * 0.004),
             }
         )
     above = sorted([l for l in levels if l["price"] > price], key=lambda l: l["price"])[:5]
