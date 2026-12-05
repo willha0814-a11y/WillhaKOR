@@ -1,0 +1,27 @@
+# 내가 받고 싶은 알림 목록 (GitHub 웹에서 연필 아이콘으로 수정)
+# type 종류:
+#   close_4h_above / close_4h_below : 4시간봉 종가가 level 위/아래로 마감하면
+#   price_above / price_below       : 가격이 level에 닿으면 (15분 이내 감지)
+#   funding_below / funding_above   : Deribit 펀딩(%/8h)이 level 아래/위면
+# once: true  → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
+alerts:
+  - id: trap-confirm-41700
+    type: close_4h_above
+    level: 41700
+    note: "베어트랩 확정 → 롱* 재평가"
+    once: true
+  - id: breakout-43400
+    type: close_4h_above
+    level: 43400
+    note: "43.4k 돌파 → 42.0~43.4k 리테스트 롱 검토"
+    once: true
+  - id: lowbreak-40800
+    type: price_below
+    level: 40800
+    note: "40,811 신저점 재이탈 → 추세 지속, 추격 금지"
+    once: true
+  - id: trendline-45000
+    type: price_above
+    level: 45000
+    note: "4H 하락 추세선·45k 풋 벽 도달 → 재평가"
+    once: true

@@ -1,0 +1,23 @@
+# 기본 설정 (보통은 바꿀 필요 없음)
+symbol: BTC-USD                # Coinbase 현물(TradingView COINBASE:BTCUSD와 같은 원본)
+hours_1h: 288                  # 1시간봉 12일
+hours_15m: 6                   # 15분봉 6시간
+daily_days: 210                # 일봉 210일
+atr_period: 14
+high_vol_pct: 5.0              # 4H ATR/가격 ≥ 5% → 고변동
+out_of_sample_pct: 5.5         # 3년 최고치 초과 → 표본 밖
+options_every_minutes: 60      # 옵션 벽은 1시간마다
+options_days: 21               # 21일 이내 만기
+options_range_pct: 25          # 현재가 ±25% 행사가만
+dvol_spike_pct: 20             # DVOL 24h +20% 이상 → 급등
+fast_move_pct: 5               # 4시간 안에 ±5% 이상 → 급변 알림
+alert_cooldown_hours: 4        # 같은 알림 재전송 최소 간격
+# Deribit 펀딩 분위(%/8h, 2023-12~2026-12 3년 기준)
+funding_pct:
+  p1: -0.0093
+  p5: -0.0023
+  p10: -0.0005
+  p50: 0.0020
+  p90: 0.0179
+  p95: 0.0268
+  p99: 0.0513

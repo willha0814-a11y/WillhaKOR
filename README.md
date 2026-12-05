@@ -1,0 +1,88 @@
+# BTC 스윙 모니터
+
+15분마다 BTC 데이터를 모아 계산하고, 조건에 닿으면 텔레그램으로 알려주는 프로그램입니다.
+Claude 분석은 이 프로그램이 만든 `output/summary.md`를 읽어서 판단합니다.
+
+- 데이터: Coinbase BTC-USD 캔들(1H·15분·일봉), Deribit 펀딩·OI·마크·DVOL·옵션 OI, 공포·탐욕 지수
+- 계산: 4H 봉·ATR(14)·레벨(4H 고·저점 묶음)·일봉 MA/RSI/박스·펀딩 분위·OI 변화 유형·옵션 벽
+- 알림: `alerts.yaml`에 적은 조건 + 자동 경고(펀딩 극단·DVOL 급등·4시간 ±5% 급변·조회 연속 실패)
+- 주문은 하지 않습니다. 계정·API 키가 필요 없는 공개 데이터만 읽습니다.
+
+---
+
+## 설치 (처음 한 번, 약 15분)
+
+### 1. GitHub 가입
+1. https://github.com/signup 에서 이메일로 가입 (무료 플랜)
+
+### 2. 저장소 만들기
+1. 오른쪽 위 **+** → **New repository**
+2. Repository name: `btc-swing-monitor`
+3. **Public** 선택 (무료 실행 시간이 무제한. 올라가는 것은 시세 데이터뿐이고 자본·포지션 정보는 없습니다)
+4. 아래 체크박스는 모두 비워 둔 채 **Create repository**
+
+### 3. 파일 올리기
+1. 받은 `btc-swing-monitor.zip`의 압축을 풉니다
+2. 새 저장소 화면의 **uploading an existing file** 링크 클릭
+3. 압축 푼 폴더 **안의** 항목 전부(monitor, tests, data, output, workflow-copies 폴더와 yaml·txt·md 파일)를 끌어다 놓기
+4. 아래 **Commit changes** 클릭
+
+### 4. 자동 실행 파일 2개 만들기
+숨김 폴더(.github)는 끌어다 놓기로 안 올라갈 수 있어서 직접 만듭니다.
+1. 저장소 첫 화면 **Add file** → **Create new file**
+2. 파일 이름 칸에 정확히 `.github/workflows/monitor.yml` 입력
+3. 내 PC의 `workflow-copies/monitor.yml`을 메모장으로 열어 전체 복사 → 붙여넣기 → **Commit changes**
+4. 같은 방법으로 `.github/workflows/telegram-check.yml` (내용은 `workflow-copies/telegram-check.yml`)
+
+### 5. 텔레그램 봇 만들기
+1. 텔레그램에서 **@BotFather** 검색 → 대화 시작 → `/newbot` 입력
+2. 봇 이름(아무거나), 봇 아이디(끝이 `bot`, 예: `mybtcmonitor_bot`) 입력
+3. BotFather가 주는 **토큰**(예: `123456:ABC-...`)을 복사해 둡니다. 비밀번호처럼 남에게 보여주지 마세요
+4. 방금 만든 봇을 검색해 들어가서 **아무 메시지**(예: hi)를 보냅니다
+
+### 6. 비밀값 등록 (토큰은 여기에만 저장)
+1. 저장소 **Settings** → 왼쪽 **Secrets and variables** → **Actions** → **New repository secret**
+2. Name `TELEGRAM_BOT_TOKEN`, Secret에 5-3의 토큰 → **Add secret**
+3. 저장소 **Actions** 탭 → 왼쪽 **Telegram 연결 확인** → **Run workflow**
+4. 1분 뒤 실행 기록을 눌러 **check** → **chat id 찾기** 단계를 펼치면 숫자(예: `123456789`)가 보입니다
+5. 다시 New repository secret: Name `TELEGRAM_CHAT_ID`, Secret에 그 숫자
+6. **Telegram 연결 확인**을 한 번 더 실행 → 텔레그램에 "✅ BTC 모니터 연결 성공"이 오면 완료
+
+### 7. 모니터 시작
+1. **Actions** 탭 → **BTC monitor** → **Run workflow** (첫 실행)
+2. 1~2분 뒤 초록 체크가 뜨면 성공. 저장소의 `output/summary.md`에 요약이 생깁니다
+3. 이후에는 15분마다 자동 실행됩니다 (GitHub 사정으로 5~15분 늦을 수 있음)
+
+---
+
+## 쓰는 법
+
+### 알림 바꾸기
+`alerts.yaml` 파일 → 연필 아이콘(Edit) → 수정 → **Commit changes**
+
+```yaml
+alerts:
+  - id: breakout-43400          # 겹치지 않는 이름
+    type: close_4h_above        # 4H 종가가 level 위로 마감하면
+    level: 43400
+    note: "43.4k 돌파 → 리테스트 롱 검토"
+    once: true                  # 한 번 울리면 끝
+```
+
+type 종류: `close_4h_above`, `close_4h_below`, `price_above`, `price_below`, `funding_above`, `funding_below`
+Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Claude에게 "alerts.yaml로 만들어줘"라고 하면 바로 붙여넣을 수 있게 만들어 줍니다.
+
+### 멈추기 / 다시 켜기
+**Actions** 탭 → **BTC monitor** → 오른쪽 **⋯** → **Disable workflow** (다시 켤 때 Enable)
+
+### 문제가 생기면
+- 실행이 빨간 X: 실행 기록을 눌러 빨간 단계 내용을 캡처해서 Claude에게 보내 주세요
+- "결과 저장" 단계에서 permission 오류: **Settings → Actions → General → Workflow permissions**에서 **Read and write permissions** 선택 후 저장
+- 60일 동안 저장소에 변화가 없으면 GitHub가 자동 실행을 끕니다(이 프로그램은 15분마다 기록을 저장하므로 보통 해당 없음)
+
+## 폴더 구조
+- `monitor/` 프로그램 코드 (fetch 수집, indicators 계산, alerts 알림, main 실행)
+- `config.yaml` 기본 설정, `alerts.yaml` 알림 목록
+- `data/` 기록: `snapshots.csv`(15분마다 가격·펀딩·OI·DVOL), `state.json`(알림 상태), `options.json`(옵션 벽)
+- `output/summary.md` Claude가 읽는 요약, `summary.json` 같은 내용의 데이터 형식
+- `tests/` 인터넷 없이 돌려보는 테스트 (`python -m tests.test_core`)
