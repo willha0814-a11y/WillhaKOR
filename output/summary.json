@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-05T17:09:25+00:00",
- "generated_et": "12/05 12:09",
- "price": 43116.91,
- "price_time_et": "12/05 12:00",
+ "generated_utc": "2026-12-05T18:01:01+00:00",
+ "generated_et": "12/05 13:01",
+ "price": 44258.92,
+ "price_time_et": "12/05 13:00",
  "range_24h": [
   40810.66,
-  50178.69
+  49630.52
  ],
- "range_24h_pct": 21.72704398343944,
- "move_4h_pct": 2.1707872027131314,
+ "range_24h_pct": 19.927869907354253,
+ "move_4h_pct": 3.20503044692646,
  "atr4": 2443.4756770314316,
- "atr4_pct": 5.667093669354857,
+ "atr4_pct": 5.520866024366233,
  "daily": {
   "ma20": 59855.266,
   "ma50": 70516.0204,
@@ -22,22 +22,13 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 43654,
-   "low": 43452,
-   "high": 43855,
+   "price": 45138,
+   "low": 44937,
+   "high": 45340,
    "touches": 2,
    "kinds": "H",
    "last": 1796486400,
-   "round": false
-  },
-  {
-   "price": 45340,
-   "low": 45340,
-   "high": 45340,
-   "touches": 1,
-   "kinds": "H",
-   "last": 1796457600,
-   "round": false
+   "round": true
   },
   {
    "price": 50366,
@@ -65,9 +56,27 @@
    "kinds": "H",
    "last": 1796313600,
    "round": true
+  },
+  {
+   "price": 59721,
+   "low": 57209,
+   "high": 62123,
+   "touches": 29,
+   "kinds": "HL",
+   "last": 1796241600,
+   "round": false
   }
  ],
  "levels_below": [
+  {
+   "price": 43855,
+   "low": 43855,
+   "high": 43855,
+   "touches": 1,
+   "kinds": "H",
+   "last": 1796472000,
+   "round": true
+  },
   {
    "price": 41809,
    "low": 41679,
@@ -87,13 +96,19 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.11611099999999999,
+ "funding_8h_pct": -0.117841,
  "funding_bucket": "≤p1",
- "oi_usd": 1019273340,
- "oi_change": {},
- "basis_usd": -32.36000000000058,
- "dvol": 104.78,
- "dvol_chg_24h_pct": 38.2139559424878,
+ "oi_usd": 1005073240,
+ "oi_change": {
+  "1h": {
+   "oi_chg": -1.3931591696492274,
+   "price_chg": 2.6486598062476663,
+   "type": "가격↑OI↓"
+  }
+ },
+ "basis_usd": -30.50999999999476,
+ "dvol": 98.88,
+ "dvol_chg_24h_pct": 29.5427747936591,
  "fear_greed": [
   {
    "value": 9,
@@ -102,43 +117,96 @@
   }
  ],
  "options": {
-  "ts": 1796488654,
+  "ts": 1796493661,
   "puts": [
    {
     "strike": 50000,
-    "oi": 11176,
+    "oi": 11173,
     "main_expiry": "12/25"
    },
    {
     "strike": 40000,
-    "oi": 9633,
+    "oi": 9707,
     "main_expiry": "12/25"
    },
    {
     "strike": 45000,
-    "oi": 8719,
+    "oi": 8643,
     "main_expiry": "12/25"
    }
   ],
   "calls": [
    {
-    "strike": 52000,
-    "oi": 1731,
-    "main_expiry": "12/11"
-   },
-   {
-    "strike": 50000,
-    "oi": 1132,
+    "strike": 55000,
+    "oi": 5102,
     "main_expiry": "12/25"
    },
    {
-    "strike": 51000,
-    "oi": 972,
+    "strike": 54000,
+    "oi": 2191,
+    "main_expiry": "12/11"
+   },
+   {
+    "strike": 52000,
+    "oi": 1881,
     "main_expiry": "12/11"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 199115
+  "biggest_expiry_oi": 199075
+ },
+ "flows": {
+  "ts": 1796493661,
+  "etf": {
+   "last": {
+    "date": "2026-12-04",
+    "total": -535.7,
+    "ibit": -528.4
+   },
+   "sum5": -1799.0,
+   "days": [
+    {
+     "date": "2026-11-30",
+     "total": -423.5,
+     "ibit": -410.0
+    },
+    {
+     "date": "2026-12-01",
+     "total": -314.4,
+     "ibit": -398.4
+    },
+    {
+     "date": "2026-12-02",
+     "total": 190.2,
+     "ibit": 221.5
+    },
+    {
+     "date": "2026-12-03",
+     "total": -715.6,
+     "ibit": -420.4
+    },
+    {
+     "date": "2026-12-04",
+     "total": -535.7,
+     "ibit": -528.4
+    }
+   ],
+   "streak": -2
+  },
+  "exch": {
+   "date": "2026-12-04",
+   "net_btc": 27522,
+   "net7_btc": 70046,
+   "z30": 4.24,
+   "inflow_btc": 91853,
+   "inflow_x30": 3.4
+  },
+  "okx": {
+   "funding_8h_pct": 0.0033217389203600003,
+   "ls_ratio": 2.53,
+   "ls_ratio_7d_ago": 3.11
+  },
+  "errors": []
  },
  "flags": [
   "고변동",
@@ -160,17 +228,17 @@
  ],
  "active_alerts": [
   {
-   "id": "trap-confirm-41700",
-   "type": "close_4h_above",
+   "id": "trapfail-41700",
+   "type": "close_4h_below",
    "level": 41700,
-   "note": "베어트랩 확정 → 롱* 재평가",
+   "note": "베어트랩 실패(4H 종가 41.7k 하회) → 롱* 성립 조건 무효, 신규 롱 금지",
    "once": true
   },
   {
    "id": "breakout-43400",
    "type": "close_4h_above",
    "level": 43400,
-   "note": "43.4k 돌파 → 42.0~43.4k 리테스트 롱 검토",
+   "note": "43.4k 4H 종가 돌파 → 42.0~43.4k 리테스트 롱* 재평가(44.0k 장애물 확인)",
    "once": true
   },
   {
@@ -184,7 +252,7 @@
    "id": "trendline-45000",
    "type": "price_above",
    "level": 45000,
-   "note": "4H 하락 추세선·45k 풋 벽 도달 → 재평가",
+   "note": "4H 하락 추세선(약 44.5~44.7k)·45k 풋 벽 도달 → 재평가",
    "once": true
   }
  ]
