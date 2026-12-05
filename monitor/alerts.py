@@ -80,49 +80,80 @@ def context_lines(ctx):
     return L
 
 
-def format_alert(r, ctx):
-    typ, lvl = r.get("type"), r.get("level")
-    lv = f"{lvl:+.4f}" if typ and typ.startswith("funding") else _n(lvl)
+KIND_ICON = {"진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠"}
+LEVERAGE = 5
+
+
+def alert_kind(r):
+    """알림 종류: alerts.yaml의 kind가 있으면 그대로, 없으면 내용으로 추정."""
+    if r.get("kind") in KIND_ICON:
+        return r["kind"]
     plan = r.get("plan") or {}
+    if str(r.get("id", "")).startswith("h3-"):
+        return "H3 신호"
+    if "보유" in str(plan.get("order", "")):
+        return "보유 정리"
+    if plan.get("entry") and plan.get("side"):
+        return "진입 검토"
+    return "재평가"
+
+
+def order_lines(plan):
+    """주문·사이즈 줄 (기준 가격과 증거금만)."""
+    L = []
+    o = []
+    if plan.get("entry") and plan.get("tp1"):
+        o.append(f"진입 {_n(plan['entry'])}")
+    elif plan.get("entry"):
+        o.append("시장가" if "시장가" in str(plan.get("order", "")) else f"진입 {_n(plan['entry'])}")
+    if plan.get("sl"):
+        o.append(f"SL {_n(plan['sl'])}")
+    if plan.get("tp1"):
+        o.append(f"TP1 {_n(plan['tp1'])}(30%)")
+    if plan.get("tp2"):
+        o.append(f"TP2 {_n(plan['tp2'])}(70%)")
+    elif plan.get("entry") and plan.get("sl") and not plan.get("tp1"):
+        o.append("TP 없음·트레일링")
+    if o and plan.get("entry"):
+        L.append("주문: " + " · ".join(o))
+    if plan.get("app"):
+        L.append(f"앱 입력가: {plan['app']}")
+    if plan.get("margin"):
+        L.append(f"사이즈: 증거금 ${_n(plan['margin'])} / {LEVERAGE}배")
+    return L
+
+
+def format_alert(r, ctx):
+    """텔레그램 알림: 종류 | 시나리오 / 상황 / 할 일 / 주문·사이즈(진입 관련만)."""
+    typ, lvl = r.get("type"), r.get("level")
+    lv = f"{lvl:+.4f}%/8h" if typ and typ.startswith("funding") else _n(lvl)
+    plan = r.get("plan") or {}
+    kind = alert_kind(r)
     title = plan.get("scenario") or r.get("id")
-    L = [f"🔔 [{title}] {TYPE_KO.get(typ, typ).format(lv=lv)}"]
-    if r.get("note"):
-        L.append(f"→ {r['note']}")
-    L += context_lines(ctx)
-    if plan:
-        L.append(f"━━ 매매안 ({plan.get('as_of', '분석 시각 미기재')} 분석) ━━")
-        if plan.get("side") or plan.get("order"):
-            L.append(f"{plan.get('side', '')} · {plan.get('order', '')}".strip(" ·"))
-        e = plan.get("entry")
-        if e:
-            L.append(f"진입 {_n(e)} (현재가는 진입가 대비 {_pct(ctx['price'], e)})")
-        if plan.get("sl"):
-            L.append(f"SL {_n(plan['sl'])} ({_pct(plan['sl'], e)})")
-        tps = []
-        if plan.get("tp1"):
-            tps.append(f"TP1 {_n(plan['tp1'])} 30% ({_pct(plan['tp1'], e)})")
-        if plan.get("tp2"):
-            tps.append(f"TP2 {_n(plan['tp2'])} 70% ({_pct(plan['tp2'], e)})")
-        if tps:
-            L.append(" / ".join(tps))
-        size = []
-        if plan.get("qty"):
-            size.append(f"수량 {plan['qty']} BTC")
-        if plan.get("margin"):
-            size.append(f"증거금 ${_n(plan['margin'])}")
-        if plan.get("risk"):
-            size.append(f"손실 −${_n(plan['risk'])}")
-        if plan.get("rr"):
-            size.append(f"가중 손익비 {plan['rr']}")
-        if size:
-            L.append(" · ".join(size))
-        if plan.get("app"):
-            L.append(f"앱 입력가: {plan['app']}")
-        if plan.get("invalid"):
-            L.append(f"무효: {plan['invalid']}")
-        if plan.get("chase"):
-            L.append(f"추격 금지: {plan['chase']}")
-        L.append("✅ 체결 즉시 TP·SL · 5x 격리 · 수량 바뀌면 TP·SL 재설정")
+    situation = r.get("situation") or TYPE_KO.get(typ, typ).format(lv=lv)
+    action = r.get("action") or r.get("note") or plan.get("order") or "다음 분석 확인"
+    L = [f"{KIND_ICON[kind]} {kind} | {title}", f"상황: {situation}", f"할 일: {action}"]
+    L += order_lines(plan)
+    if plan.get("chase") and kind in ("진입 검토", "H3 신호"):
+        L.append(f"추격 금지: {plan['chase']}")
+    return "\n".join(L)
+
+
+def warn(title, situation, action):
+    return "\n".join([f"⚠ 시장 경고 | {title}", f"상황: {situation}", f"할 일: {action}"])
+
+
+def h3_signal_alert(sg):
+    side = sg["side"]
+    word = "최고가" if side == "롱" else "최저가"
+    L = [f"⚡ H3 신호 | 20일 {'돌파 롱' if side == '롱' else '이탈 숏'}",
+         f"상황: 4H 종가 {_n(sg['close'])}이 20일 {word} {_n(sg['level'])} {'돌파' if side == '롱' else '이탈'}"]
+    if sg.get("skip"):
+        L.append("할 일: 진입 안 함 (SL 거리 7.5% 초과 → 건너뜀, 섀도 기록만)")
+    else:
+        L.append(f"할 일: 신호 후 4시간 안에 시장가 진입 검토 → \"진입 확인 {side}\" 요청으로 사이즈 확인")
+        L.append(f"주문: 시장가 · SL {_n(sg['sl'])} · TP 없음·트레일링")
+        L.append(f"추격 금지: {_n(sg['chase_limit'])} {'위' if side == '롱' else '아래'}면 진입하지 않기")
     return "\n".join(L)
 
 
@@ -137,16 +168,23 @@ def system_alerts(ctx, state, now_s, cfg):
         state["sys"][key] = now_s
         msgs.append(text)
 
-    if ctx.get("funding_bucket") in ("≤p1", "≥p99"):
-        push(f"funding{ctx['funding_bucket']}", "\n".join([f"⚠ 펀딩 극단 {ctx['funding']:+.4f}%/8h ({ctx['funding_bucket']}) — 리스크 점수 ③"] + context_lines(ctx)))
+    fb = ctx.get("funding_bucket")
+    if fb in ("≤p1", "≥p99"):
+        short = fb == "≤p1"
+        push(f"funding{fb}", warn(f"펀딩 극단 ({'숏' if short else '롱'} 쏠림)",
+                                  f"{'숏' if short else '롱'} 포지션 과열, 급{'반등' if short else '락'} 위험",
+                                  f"{'숏' if short else '롱'} 보유 중이면 SL 확인 · 신규 {'숏' if short else '롱'} 추격 주의"))
     if ctx.get("dvol_chg_pct") is not None and ctx["dvol_chg_pct"] >= cfg["dvol_spike_pct"]:
-        push("dvol", "\n".join([f"⚠ DVOL 급등 {ctx['dvol']:.0f} (24h {ctx['dvol_chg_pct']:+.0f}%) — 변동성 확대, 크기 주의"] + context_lines(ctx)))
+        push("dvol", warn("DVOL 급등", f"변동성 급확대 (24시간 {ctx['dvol_chg_pct']:+.0f}%)",
+                          "보유 포지션 SL·청산가 확인 · 신규 진입은 다음 분석 확인 후"))
     if ctx.get("move_4h_pct") is not None and abs(ctx["move_4h_pct"]) >= cfg["fast_move_pct"]:
-        push("fast", "\n".join([f"⚠ 4시간 급변 {ctx['move_4h_pct']:+.1f}% — 보유 포지션 SL·청산가 확인"] + context_lines(ctx)))
+        push("fast", warn("4시간 급변", f"4시간 동안 {ctx['move_4h_pct']:+.1f}% {'급등' if ctx['move_4h_pct'] > 0 else '급락'}",
+                          "보유 포지션 SL·청산가 확인"))
     if ctx.get("errors"):
         state["err_runs"] = state.get("err_runs", 0) + 1
         if state["err_runs"] >= 3:
-            push("errors", "⚠ 데이터 조회 3회 연속 일부 실패: " + ", ".join(ctx["errors"]))
+            push("errors", warn("데이터 조회 실패", "3회 연속 일부 데이터 수집 실패: " + ", ".join(ctx["errors"])[:120],
+                                "계속되면 Claude에게 알리기"))
     else:
         state["err_runs"] = 0
     return msgs

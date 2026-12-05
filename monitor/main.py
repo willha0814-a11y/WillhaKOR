@@ -193,9 +193,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
             and state.get("h3_last_sig") != h3_sig[-1]["t"]:
         state["h3_last_sig"] = h3_sig[-1]["t"]
         sg = h3_sig[-1]
-        msgs.append("\n".join([f"🔔 [H3] 20일 {'돌파 롱' if sg['side'] == '롱' else '이탈 숏'} 신호 (모니터 자동 판정)",
-                                pl.fmt_h3({"current": h3_cur, "signals_recent": [sg]}, price),
-                                "→ 진입 여부는 Claude 분석·본인 판단 (추격 한계 넘으면 진입 금지)"] + al.context_lines(ctx)))
+        msgs.append(al.h3_signal_alert(sg))
     if done4:
         state["last_4h_t_seen"] = done4[-1]["t"]
     state["last_run"] = now_s

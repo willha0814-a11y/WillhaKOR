@@ -156,11 +156,13 @@ def fmt_h3(o, price=None):
 TYPES = {"close_4h_above", "close_4h_below", "price_above", "price_below", "funding_above", "funding_below"}
 PLAN_KEYS = {"scenario", "side", "order", "entry", "sl", "tp1", "tp2", "qty", "margin", "risk", "rr",
              "app", "invalid", "chase", "as_of", "note"}
+KINDS = {"진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고"}
 HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (손으로 고쳐도 됨)
 # type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
 #       funding_above / funding_below (Deribit 펀딩 %/8h)
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
-# plan: (선택) 있으면 텔레그램에 매매안을 같이 보냄
+# kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 · situation: 상황 · action: 할 일 (텔레그램 문구)
+# plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
 """
 
 
@@ -189,6 +191,8 @@ def validate_alerts(items):
             errs.append(f"{tag}: level은 숫자")
         if "once" in a and not isinstance(a["once"], bool):
             errs.append(f"{tag}: once는 true/false")
+        if a.get("kind") and a["kind"] not in KINDS:
+            errs.append(f"{tag}: kind는 {sorted(KINDS)} 중 하나")
         extra = set(a.get("plan") or {}) - PLAN_KEYS
         if extra:
             errs.append(f"{tag}: plan에 모르는 항목 {sorted(extra)}")
@@ -201,6 +205,9 @@ def dump_alerts(items):
         L.append(f"  - id: {q(a['id'])}")
         L.append(f"    type: {a['type']}")
         L.append(f"    level: {q(a['level'])}")
+        for k in ("kind", "situation", "action"):
+            if a.get(k):
+                L.append(f"    {k}: {q(a[k])}")
         if a.get("note"):
             L.append(f"    note: {q(a['note'])}")
         L.append(f"    once: {q(a.get('once', True))}")
