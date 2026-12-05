@@ -5,15 +5,15 @@
 # plan: (선택) 있으면 텔레그램에 매매안을 같이 보냄
 #   scenario, side, order, entry, sl, tp1, tp2, qty, margin, risk, rr, app(앱 입력가), invalid(무효 조건), chase(추격 금지), as_of(분석 시각)
 alerts:
-  - id: trap-confirm-41700
-    type: close_4h_above
+  - id: trapfail-41700
+    type: close_4h_below
     level: 41700
-    note: "베어트랩 확정 → 롱* 재평가"
+    note: "베어트랩 실패(4H 종가 41.7k 하회) → 롱* 성립 조건 무효, 신규 롱 금지"
     once: true
   - id: breakout-43400
     type: close_4h_above
     level: 43400
-    note: "43.4k 돌파 → 42.0~43.4k 리테스트 롱 검토"
+    note: "43.4k 4H 종가 돌파 → 42.0~43.4k 리테스트 롱* 재평가(44.0k 장애물 확인)"
     once: true
   - id: lowbreak-40800
     type: price_below
@@ -23,5 +23,5 @@ alerts:
   - id: trendline-45000
     type: price_above
     level: 45000
-    note: "4H 하락 추세선·45k 풋 벽 도달 → 재평가"
+    note: "4H 하락 추세선(약 44.5~44.7k)·45k 풋 벽 도달 → 재평가"
     once: true
