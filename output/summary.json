@@ -1,20 +1,20 @@
 {
- "generated_utc": "2026-12-05T16:37:34+00:00",
- "generated_et": "12/05 11:37",
- "price": 42358.37,
- "price_time_et": "12/05 11:30",
+ "generated_utc": "2026-12-05T16:52:02+00:00",
+ "generated_et": "12/05 11:52",
+ "price": 42903.53,
+ "price_time_et": "12/05 11:45",
  "range_24h": [
   40810.66,
   50742.28
  ],
- "range_24h_pct": 23.446652928335048,
- "move_4h_pct": 2.665254763114322,
+ "range_24h_pct": 23.148724592125628,
+ "move_4h_pct": 3.9865754439303958,
  "atr4": 2443.4756770314316,
- "atr4_pct": 5.768578151216469,
+ "atr4_pct": 5.695278866404307,
  "daily": {
-  "ma20": 58706.9605,
-  "ma50": 69733.0044,
-  "ma200": 70829.836,
+  "ma20": 59855.266,
+  "ma50": 70516.0204,
+  "ma200": 71001.9101,
   "rsi": 12.716608559258916,
   "box_low": 41679,
   "box_high": 66100
@@ -22,22 +22,31 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
+   "price": 43527,
+   "low": 43200,
+   "high": 43855,
+   "touches": 2,
+   "kinds": "H",
+   "last": 1796486400,
+   "round": false
+  },
+  {
    "price": 45340,
    "low": 45340,
    "high": 45340,
    "touches": 1,
    "kinds": "H",
    "last": 1796457600,
-   "round": true
+   "round": false
   },
   {
-   "price": 50730,
-   "low": 50730,
+   "price": 50366,
+   "low": 50001,
    "high": 50730,
-   "touches": 1,
+   "touches": 2,
    "kinds": "L",
-   "last": 1796299200,
-   "round": true
+   "last": 1796371200,
+   "round": false
   },
   {
    "price": 52686,
@@ -46,36 +55,27 @@
    "touches": 1,
    "kinds": "H",
    "last": 1796385600,
-   "round": true
+   "round": false
   },
   {
-   "price": 58576,
-   "low": 57209,
-   "high": 59842,
-   "touches": 7,
-   "kinds": "L",
-   "last": 1796169600,
-   "round": true
-  },
-  {
-   "price": 61336,
-   "low": 60672,
-   "high": 62123,
-   "touches": 5,
+   "price": 55004,
+   "low": 55004,
+   "high": 55004,
+   "touches": 1,
    "kinds": "H",
-   "last": 1796198400,
+   "last": 1796313600,
    "round": true
   }
  ],
  "levels_below": [
   {
-   "price": 41679,
+   "price": 41809,
    "low": 41679,
-   "high": 41679,
-   "touches": 1,
+   "high": 41939,
+   "touches": 2,
    "kinds": "L",
-   "last": 1796414400,
-   "round": true
+   "last": 1796486400,
+   "round": false
   },
   {
    "price": 40811,
@@ -84,16 +84,16 @@
    "touches": 1,
    "kinds": "L",
    "last": 1796472000,
-   "round": true
+   "round": false
   }
  ],
- "funding_8h_pct": -0.113622,
+ "funding_8h_pct": -0.114829,
  "funding_bucket": "≤p1",
- "oi_usd": 1013531420,
+ "oi_usd": 1018227870,
  "oi_change": {},
- "basis_usd": -51.11000000000058,
- "dvol": 108.79,
- "dvol_chg_24h_pct": 42.93785310734464,
+ "basis_usd": -47.479999999995925,
+ "dvol": 107.86,
+ "dvol_chg_24h_pct": 41.715937458941,
  "fear_greed": [
   {
    "value": 9,
