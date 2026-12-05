@@ -199,8 +199,13 @@ def validate_alerts(items):
     return errs
 
 
-def dump_alerts(items):
-    L = [HEADER.rstrip("\n"), "alerts:"]
+def dump_alerts(items, now_s=None):
+    import time
+    now_s = int(now_s or time.time())
+    L = [HEADER.rstrip("\n"),
+         f"generated_ts: {now_s}            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)",
+         f"generated_et: {q(et(now_s))}",
+         "alerts:"]
     for a in items:
         L.append(f"  - id: {q(a['id'])}")
         L.append(f"    type: {a['type']}")
@@ -225,7 +230,10 @@ def run_alerts(path):
     if errs:
         return False, errs
     text = dump_alerts(items)
-    back = (yaml.safe_load(text) or {}).get("alerts")
+    doc = yaml.safe_load(text) or {}
+    back = doc.get("alerts")
+    if not isinstance(doc.get("generated_ts"), int):
+        return False, ["generated_ts 기록 실패"]
     if back is None or len(back) != len(items) or validate_alerts(back):
         return False, ["YAML 재검사 실패"]
     (ROOT / "alerts.yaml").write_text(text, encoding="utf-8")

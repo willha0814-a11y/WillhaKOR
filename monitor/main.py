@@ -67,7 +67,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
     DATA.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    rules = (yaml.safe_load((ROOT / "alerts.yaml").read_text(encoding="utf-8")) or {}).get("alerts", [])
+    alerts_doc = yaml.safe_load((ROOT / "alerts.yaml").read_text(encoding="utf-8")) or {}
+    rules = alerts_doc.get("alerts", []) or []
     state = load_json(DATA / "state.json", {})
     errors = []
 
@@ -185,7 +186,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "low_since_last": min((c["l"] for c in recent), default=price),
         "last_closed_4h": done4[-1] if done4 else None,
         "last4_et": et(done4[-1]["t"]) + " 시작" if done4 else "",
-        "atr4": atr4,
+        "atr4": atr4, "alerts_generated_ts": alerts_doc.get("generated_ts"),
     }
     msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
     msgs += al.system_alerts(ctx, state, now_s, cfg)

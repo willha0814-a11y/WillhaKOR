@@ -180,6 +180,10 @@ def system_alerts(ctx, state, now_s, cfg):
     if ctx.get("move_4h_pct") is not None and abs(ctx["move_4h_pct"]) >= cfg["fast_move_pct"]:
         push("fast", warn("4시간 급변", f"4시간 동안 {ctx['move_4h_pct']:+.1f}% {'급등' if ctx['move_4h_pct'] > 0 else '급락'}",
                           "보유 포지션 SL·청산가 확인"))
+    gts, stale_h = ctx.get("alerts_generated_ts"), cfg.get("analysis_stale_hours", 13.5)
+    if isinstance(gts, int) and now_s - gts > stale_h * 3600:
+        push("stale", warn("분석 누락", f"마지막 분석 반영 후 {(now_s - gts) / 3600:.0f}시간 경과 (예약 분석 실패 또는 지연)",
+                           "Claude 앱에서 데일리 분석 실행 기록 확인 · 필요하면 수동 실행 요청 · 기존 지정가·SL은 앱에서 직접 확인"))
     if ctx.get("errors"):
         state["err_runs"] = state.get("err_runs", 0) + 1
         if state["err_runs"] >= 3:
