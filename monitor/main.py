@@ -1,0 +1,259 @@
+"""15분마다 실행: 수집 → 계산 → 알림 → 요약 저장."""
+import csv
+import json
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from . import alerts as al
+from . import fetch as fx
+from . import indicators as ind
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA, OUT = ROOT / "data", ROOT / "output"
+ET = ZoneInfo("America/New_York")
+
+
+def et(ts):
+    return datetime.fromtimestamp(ts, ET).strftime("%m/%d %H:%M")
+
+
+def load_json(p, default):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def read_snapshots():
+    p = DATA / "snapshots.csv"
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def append_snapshot(row):
+    p = DATA / "snapshots.csv"
+    new = not p.exists()
+    with p.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(row))
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def pct(a, b):
+    return None if a in (None, "") or b in (None, "", 0) else (float(a) / float(b) - 1) * 100
+
+
+def snap_ago(snaps, now_s, hours):
+    target = now_s - hours * 3600
+    best = None
+    for s in snaps:
+        t = int(s["ts"])
+        if t <= target + 600:
+            best = s
+    return best
+
+
+def run(now_s=None, fetcher=fx, send=al.telegram):
+    now_s = now_s or int(time.time())
+    DATA.mkdir(exist_ok=True)
+    OUT.mkdir(exist_ok=True)
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    rules = (yaml.safe_load((ROOT / "alerts.yaml").read_text(encoding="utf-8")) or {}).get("alerts", [])
+    state = load_json(DATA / "state.json", {})
+    errors = []
+
+    # --- 수집 ---
+    s, e = fetcher.window(now_s, cfg["hours_1h"])
+    c1h = fetcher.candles(cfg["symbol"], 3600, s, e)
+    s, e = fetcher.window(now_s, cfg["hours_15m"])
+    try:
+        c15 = fetcher.candles(cfg["symbol"], 900, s, e)
+    except Exception as ex:  # noqa: BLE001
+        c15, _ = [], errors.append(f"15분봉({ex})")
+    try:
+        s, e = fetcher.window(now_s, cfg["daily_days"] * 24)
+        cd = fetcher.candles(cfg["symbol"], 86400, s, e)
+    except Exception as ex:  # noqa: BLE001
+        cd, _ = [], errors.append(f"일봉({ex})")
+    try:
+        tk = fetcher.ticker()
+    except Exception as ex:  # noqa: BLE001
+        tk, _ = None, errors.append(f"Deribit ticker({ex})")
+    try:
+        dv = fetcher.dvol(now_s)
+    except Exception as ex:  # noqa: BLE001
+        dv, _ = [], errors.append(f"DVOL({ex})")
+    try:
+        fg = fetcher.fear_greed()
+    except Exception as ex:  # noqa: BLE001
+        fg, _ = [], errors.append(f"공포탐욕({ex})")
+    walls = load_json(DATA / "options.json", {})
+    if now_s - walls.get("ts", 0) >= cfg["options_every_minutes"] * 60 - 120:
+        try:
+            price_now = (c15 or c1h)[-1]["c"]
+            walls = {"ts": now_s, **ind.option_walls(fetcher.options(), price_now, now_s,
+                                                     cfg["options_days"], cfg["options_range_pct"])}
+            (DATA / "options.json").write_text(json.dumps(walls, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as ex:  # noqa: BLE001
+            errors.append(f"옵션({ex})")
+
+    # --- 계산 ---
+    last = (c15[-1] if c15 and c15[-1]["t"] >= c1h[-1]["t"] else c1h[-1])
+    price = last["c"]
+    b4 = ind.resample(c1h, 4, now_s)
+    done4 = [b for b in b4 if b["done"]]
+    atr4 = ind.atr(b4, cfg["atr_period"])
+    atr_pct = atr4 / price * 100 if atr4 else None
+    above, below = ind.swing_levels(b4, atr4, price)
+    b30 = ind.resample_minutes(c15, 30, now_s) if c15 else []
+    last24 = [c for c in c1h if c["t"] >= now_s - 86400]
+    hi24, lo24 = max(c["h"] for c in last24), min(c["l"] for c in last24)
+    closes_d = [c["c"] for c in cd]
+    daily = {
+        "ma20": ind.sma(closes_d, 20), "ma50": ind.sma(closes_d, 50), "ma200": ind.sma(closes_d, 200),
+        "rsi": ind.rsi(closes_d[:-1]) if len(closes_d) > 15 else None,  # 완성 일봉 기준
+        "box_low": min(c["l"] for c in cd[-21:-1]) if len(cd) > 21 else None,
+        "box_high": max(c["h"] for c in cd[-21:-1]) if len(cd) > 21 else None,
+    }
+    box_pos = None
+    if daily["box_low"] and daily["box_high"]:
+        rng = daily["box_high"] - daily["box_low"]
+        r = (price - daily["box_low"]) / rng if rng else 0
+        box_pos = "아래 이탈" if r < 0 else "위 이탈" if r > 1 else "하단 1/3" if r < 1 / 3 else "중앙 1/3" if r < 2 / 3 else "상단 1/3"
+
+    snaps = read_snapshots()
+    funding = tk["funding_8h_pct"] if tk else None
+    fb = ind.funding_bucket(funding, cfg["funding_pct"]) if funding is not None else None
+    oi = tk["oi_usd"] if tk else None
+    oi_rows = {}
+    for h in (1, 4, 24):
+        sp = snap_ago(snaps, now_s, h)
+        if sp:
+            oc, pc = pct(oi, sp["oi_usd"]), pct(price, sp["price"])
+            oi_rows[f"{h}h"] = {"oi_chg": oc, "price_chg": pc, "type": ind.oi_type(pc, oc)}
+    dvol_now = dv[-1]["c"] if dv else None
+    dvol_chg = pct(dvol_now, dv[0]["c"]) if len(dv) > 1 else None
+    basis = (tk["mark"] - price) if tk else None
+    move4 = pct(price, next((c["o"] for c in c1h if c["t"] >= now_s - 4 * 3600), None))
+    flags = []
+    if atr_pct and atr_pct >= cfg["high_vol_pct"]:
+        flags.append("고변동")
+    if atr_pct and atr_pct > cfg["out_of_sample_pct"]:
+        flags.append("표본 밖")
+    if fb in ("≤p5", "≤p1"):
+        flags.append("펀딩≤p5")
+    if fb in ("≥p95", "≥p99"):
+        flags.append("펀딩≥p95")
+    if dvol_chg is not None and dvol_chg >= cfg["dvol_spike_pct"]:
+        flags.append("DVOL 급등")
+    if fg and fg[0]["value"] <= 15:
+        flags.append("공탐≤15")
+    if fg and fg[0]["value"] >= 80:
+        flags.append("공탐≥80")
+
+    # --- 알림 ---
+    since = state.get("last_run", now_s - 900) - 60
+    src = c15 or c1h
+    recent = [c for c in src if c["t"] + (900 if c15 else 3600) > since] or src[-1:]
+    ctx = {
+        "price": price, "funding": funding, "funding_bucket": fb, "dvol": dvol_now, "dvol_chg_pct": dvol_chg,
+        "move_4h_pct": move4, "errors": errors,
+        "high_since_last": max((c["h"] for c in recent), default=price),
+        "low_since_last": min((c["l"] for c in recent), default=price),
+        "last_closed_4h": done4[-1] if done4 else None,
+    }
+    msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
+    msgs += al.system_alerts(ctx, state, now_s, cfg)
+    if done4:
+        state["last_4h_t_seen"] = done4[-1]["t"]
+    state["last_run"] = now_s
+    log = state.setdefault("alert_log", [])
+    for m in msgs:
+        send(m + f"\n({et(now_s)} ET)")
+        log.append({"t": now_s, "msg": m.split("\n")[0]})
+    state["alert_log"] = log[-20:]
+
+    # --- 저장 ---
+    append_snapshot({
+        "ts": now_s, "et": et(now_s), "price": round(price, 1), "mark": tk["mark"] if tk else "",
+        "funding_8h_pct": round(funding, 5) if funding is not None else "", "oi_usd": oi or "",
+        "dvol": dvol_now or "", "fng": fg[0]["value"] if fg else "", "atr4": round(atr4) if atr4 else "",
+    })
+    (DATA / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    summary = {
+        "generated_utc": datetime.fromtimestamp(now_s, timezone.utc).isoformat(), "generated_et": et(now_s),
+        "price": price, "price_time_et": et(last["t"]), "range_24h": [lo24, hi24],
+        "range_24h_pct": (hi24 - lo24) / price * 100, "move_4h_pct": move4,
+        "atr4": atr4, "atr4_pct": atr_pct, "daily": daily, "box_pos": box_pos,
+        "levels_above": above, "levels_below": below,
+        "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
+        "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
+        "options": walls, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
+    }
+    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    (OUT / "summary.md").write_text(render_md(summary, b4, c1h, b30), encoding="utf-8")
+    print(f"ok {et(now_s)} price {price:,.0f} alerts {len(msgs)} errors {len(errors)}")
+    return summary, msgs
+
+
+def f0(x):
+    return "-" if x is None else f"{x:,.0f}"
+
+
+def f2(x, s=""):
+    return "-" if x is None else f"{x:+.2f}{s}"
+
+
+def render_md(s, b4, c1h, b30):
+    d = s["daily"]
+    L = [f"# BTC 모니터 요약 ({s['generated_et']} ET)", ""]
+    L.append(f"- 현재가 {f0(s['price'])} (Coinbase, {s['price_time_et']} ET) · 24h {f0(s['range_24h'][0])}~{f0(s['range_24h'][1])} ({s['range_24h_pct']:.1f}%) · 4h {f2(s['move_4h_pct'], '%')}")
+    L.append(f"- 4H ATR {f0(s['atr4'])} ({s['atr4_pct']:.2f}%) · 플래그: {', '.join(s['flags']) or '없음'}" if s["atr4"] else "- 4H ATR 계산 불가")
+    L.append(f"- 일봉 MA20 {f0(d['ma20'])} / MA50 {f0(d['ma50'])} / MA200 {f0(d['ma200'])} · RSI {d['rsi']:.1f}" if d["rsi"] else "- 일봉 데이터 부족")
+    L.append(f"- 박스(20일) {f0(d['box_low'])}~{f0(d['box_high'])} · 위치 {s['box_pos']}")
+    fund = '-' if s['funding_8h_pct'] is None else f"{s['funding_8h_pct']:+.4f}"
+    L.append(f"- 펀딩 {fund}%/8h ({s['funding_bucket']}) · OI ${(s['oi_usd'] or 0)/1e9:.2f}B · 베이시스 {f2(s['basis_usd'])}")
+    for k, v in s["oi_change"].items():
+        L.append(f"  - OI {k}: {f2(v['oi_chg'], '%')} / 가격 {f2(v['price_chg'], '%')} → {v['type']}")
+    L.append(f"- DVOL {f0(s['dvol'])} (24h {f2(s['dvol_chg_24h_pct'], '%')}) · 공포탐욕 {s['fear_greed'][0]['value'] if s['fear_greed'] else '-'}")
+    o = s["options"] or {}
+    if o.get("puts"):
+        L.append("- 옵션 벽 풋: " + ", ".join(f"{p['strike']:,}({p['oi']:,}, {p['main_expiry']})" for p in o["puts"])
+                 + " / 콜: " + ", ".join(f"{c['strike']:,}({c['oi']:,}, {c['main_expiry']})" for c in o["calls"])
+                 + f" · 최대 만기 {o.get('biggest_expiry')} ({f0(o.get('biggest_expiry_oi'))} BTC) · 기준 {et(o['ts'])}")
+    L.append("")
+    L.append("## 레벨 (4H 프랙탈, 0.3×ATR 묶음: 가격[범위] 터치·종류)")
+    L.append("- 위: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_above"]))
+    L.append("- 아래: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_below"]))
+    L.append("")
+    L.append("## 4H 봉 (ET 시작, O/H/L/C/거래량, *=진행 중)")
+    for b in b4[-30:]:
+        L.append(f"{et(b['t'])}{'' if b['done'] else '*'} {b['o']:.0f}/{b['h']:.0f}/{b['l']:.0f}/{b['c']:.0f}/{b['v']:.0f}")
+    L.append("")
+    L.append("## 1H 봉 최근 12개")
+    for c in c1h[-12:]:
+        L.append(f"{et(c['t'])} {c['o']:.0f}/{c['h']:.0f}/{c['l']:.0f}/{c['c']:.0f}/{c['v']:.0f}")
+    if b30:
+        L.append("")
+        L.append("## 30분 봉 최근 8개")
+        for b in b30[-8:]:
+            L.append(f"{et(b['t'])}{'' if b['done'] else '*'} {b['o']:.0f}/{b['h']:.0f}/{b['l']:.0f}/{b['c']:.0f}")
+    L.append("")
+    L.append("## 알림")
+    L.append("- 대기 중: " + (" / ".join(f"{a['id']}({a['type']} {a['level']:,})" for a in s["active_alerts"]) or "없음"))
+    L.append("- 최근 발송: " + (" / ".join(f"{et(a['t'])} {a['msg']}" for a in s["alert_log"]) or "없음"))
+    if s["errors"]:
+        L.append("- 조회 실패: " + ", ".join(s["errors"]))
+    return "\n".join(L) + "\n"
+
+
+if __name__ == "__main__":
+    run()
