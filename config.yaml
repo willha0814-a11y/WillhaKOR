@@ -1,6 +1,6 @@
 # 기본 설정 (보통은 바꿀 필요 없음)
 symbol: BTC-USD                # Coinbase 현물(TradingView COINBASE:BTCUSD와 같은 원본)
-hours_1h: 288                  # 1시간봉 12일
+hours_1h: 528                  # 1시간봉 22일 (H3 20일 범위용)
 hours_15m: 6                   # 15분봉 6시간
 daily_days: 210                # 일봉 210일
 atr_period: 14
@@ -13,6 +13,8 @@ options_range_pct: 25          # 현재가 ±25% 행사가만
 dvol_spike_pct: 20             # DVOL 24h +20% 이상 → 급등
 fast_move_pct: 5               # 4시간 안에 ±5% 이상 → 급변 알림
 alert_cooldown_hours: 4        # 같은 알림 재전송 최소 간격
+h3_lookback_bars: 120          # H3 20일 = 4H 봉 120개
+h3_auto_alert: false           # true면 H3 신호를 모니터가 바로 텔레그램 발송 (3단계에서 켬)
 # Deribit 펀딩 분위(%/8h, 2023-12~2026-12 3년 기준)
 funding_pct:
   p1: -0.0093

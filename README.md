@@ -80,6 +80,14 @@ Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Cl
 - "결과 저장" 단계에서 permission 오류: **Settings → Actions → General → Workflow permissions**에서 **Read and write permissions** 선택 후 저장
 - 60일 동안 저장소에 변화가 없으면 GitHub가 자동 실행을 끕니다(이 프로그램은 15분마다 기록을 저장하므로 보통 해당 없음)
 
+### Claude 분석용 계산 도구 (`monitor/plan.py`)
+인터넷 없이 저장소 파일(`output/summary.json`, `output/bars_4h.json`, `config.yaml`)만 읽습니다.
+- `python -m monitor.plan plan 입력.json` — 시나리오별 수량·증거금·청산가·가중 손익비·p1·기준 EV(펀딩 비용 반영)·필터 점검
+- `python -m monitor.plan h3` — H3 20일 최고·최저와 최근 신호 / `--side 롱 --entry-time "2026-12-05 15:00" --prev-sl 41000` 이면 트레일링 SL
+- `python -m monitor.plan alerts 알림.json` — 형식 검사 후 `alerts.yaml` 덮어쓰기(오류면 파일을 건드리지 않음)
+- 규칙 값은 `monitor/calc.py` 맨 위 상수에 모여 있습니다. 테스트: `python -m tests.test_calc`
+- `config.yaml`의 `h3_auto_alert: true`로 바꾸면 H3 신호를 모니터가 바로 텔레그램으로 보냅니다(기본 꺼짐)
+
 ## 폴더 구조
 - `monitor/` 프로그램 코드 (fetch 수집, indicators 계산, alerts 알림, main 실행)
 - `config.yaml` 기본 설정, `alerts.yaml` 알림 목록
