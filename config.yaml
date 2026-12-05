@@ -14,6 +14,7 @@ dvol_spike_pct: 20             # DVOL 24h +20% 이상 → 급등
 fast_move_pct: 5               # 4시간 안에 ±5% 이상 → 급변 알림
 alert_cooldown_hours: 4        # 같은 알림 재전송 최소 간격
 h3_lookback_bars: 120          # H3 20일 = 4H 봉 120개
+analysis_stale_hours: 13.5     # alerts.yaml이 이 시간 넘게 갱신 안 되면 '분석 누락' 경고 (최대 정상 간격 12시간)
 h3_auto_alert: false           # true면 H3 신호를 모니터가 바로 텔레그램 발송 (3단계에서 켬)
 # Deribit 펀딩 분위(%/8h, 2023-12~2026-12 3년 기준)
 funding_pct:
