@@ -111,6 +111,19 @@ def test_plan_and_alerts():
     assert back[0]["note"] == items[0]["note"] and back[1]["level"] == 48900.5 and back[1]["once"] is False
     assert pl.validate_alerts([{"id": "a b", "type": "x", "level": "1"}])
     assert pl.validate_alerts([{"id": "a", "type": "price_above", "level": 1, "kind": "몰라"}])
+    assert yaml.safe_load(pl.dump_alerts(items, 1796500000))["generated_ts"] == 1796500000
+
+
+def test_stale_alert():
+    from monitor import alerts as al
+    cfg = {"alert_cooldown_hours": 4, "dvol_spike_pct": 20, "fast_move_pct": 5, "analysis_stale_hours": 13.5}
+    now = 1796500000
+    st = {}
+    m = al.system_alerts({"alerts_generated_ts": now - 14 * 3600}, st, now, cfg)
+    assert any("분석 누락" in x for x in m), m
+    assert not al.system_alerts({"alerts_generated_ts": now - 14 * 3600}, st, now + 600, cfg)  # 쿨다운
+    assert not al.system_alerts({"alerts_generated_ts": now - 3600}, {}, now, cfg)
+    assert not al.system_alerts({}, {}, now, cfg)  # 옛 alerts.yaml(시각 없음)은 검사 안 함
 
 
 def test_telegram_format():
