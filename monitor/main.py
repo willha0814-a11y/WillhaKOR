@@ -169,6 +169,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "high_since_last": max((c["h"] for c in recent), default=price),
         "low_since_last": min((c["l"] for c in recent), default=price),
         "last_closed_4h": done4[-1] if done4 else None,
+        "last4_et": et(done4[-1]["t"]) + " 시작" if done4 else "",
+        "atr4": atr4,
     }
     msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
     msgs += al.system_alerts(ctx, state, now_s, cfg)
