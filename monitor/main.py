@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import alerts as al
+from . import calc
+from . import plan as pl
 from . import fetch as fx
 from . import indicators as ind
 
@@ -123,6 +125,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
     atr4 = ind.atr(b4, cfg["atr_period"])
     atr_pct = atr4 / price * 100 if atr4 else None
     above, below = ind.swing_levels(b4, atr4, price)
+    h3_cur, h3_sig = calc.h3_state(b4, cfg.get("h3_lookback_bars", 120))
+    h3 = {"current": h3_cur, "signals_recent": h3_sig[-3:]}
     b30 = ind.resample_minutes(c15, 30, now_s) if c15 else []
     last24 = [c for c in c1h if c["t"] >= now_s - 86400]
     hi24, lo24 = max(c["h"] for c in last24), min(c["l"] for c in last24)
@@ -185,6 +189,13 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
     }
     msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
     msgs += al.system_alerts(ctx, state, now_s, cfg)
+    if cfg.get("h3_auto_alert") and h3_sig and done4 and h3_sig[-1]["t"] == done4[-1]["t"] \
+            and state.get("h3_last_sig") != h3_sig[-1]["t"]:
+        state["h3_last_sig"] = h3_sig[-1]["t"]
+        sg = h3_sig[-1]
+        msgs.append("\n".join([f"🔔 [H3] 20일 {'돌파 롱' if sg['side'] == '롱' else '이탈 숏'} 신호 (모니터 자동 판정)",
+                                pl.fmt_h3({"current": h3_cur, "signals_recent": [sg]}, price),
+                                "→ 진입 여부는 Claude 분석·본인 판단 (추격 한계 넘으면 진입 금지)"] + al.context_lines(ctx)))
     if done4:
         state["last_4h_t_seen"] = done4[-1]["t"]
     state["last_run"] = now_s
@@ -200,6 +211,9 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "funding_8h_pct": round(funding, 5) if funding is not None else "", "oi_usd": oi or "",
         "dvol": dvol_now or "", "fng": fg[0]["value"] if fg else "", "atr4": round(atr4) if atr4 else "",
     })
+    (OUT / "bars_4h.json").write_text(json.dumps(
+        [{k: (round(b[k], 1) if k in "ohlcv" else b[k]) for k in ("t", "o", "h", "l", "c", "v")} for b in done4]),
+        encoding="utf-8")
     (DATA / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     summary = {
         "generated_utc": datetime.fromtimestamp(now_s, timezone.utc).isoformat(), "generated_et": et(now_s),
@@ -209,7 +223,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "h3": h3, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
@@ -269,6 +283,8 @@ def render_md(s, b4, c1h, b30):
                  + " / 콜: " + ", ".join(f"{c['strike']:,}({c['oi']:,}, {c['main_expiry']})" for c in o["calls"])
                  + f" · 최대 만기 {o.get('biggest_expiry')} ({f0(o.get('biggest_expiry_oi'))} BTC) · 기준 {et(o['ts'])}")
     L.extend(render_flows(s.get("flows") or {}))
+    if s.get("h3") and s["h3"].get("current"):
+        L.extend("- " + x if not x.startswith("- ") else "  " + x for x in pl.fmt_h3(s["h3"], s["price"]).split("\n"))
     L.append("")
     L.append("## 레벨 (4H 프랙탈, 0.3×ATR 묶음: 가격[범위] 터치·종류)")
     L.append("- 위: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_above"]))
