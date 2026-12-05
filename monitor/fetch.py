@@ -82,3 +82,9 @@ def fear_greed():
 def window(now_s, hours):
     end = now_s - now_s % 60
     return end - int(timedelta(hours=hours).total_seconds()), end
+
+
+def flows(now_s):
+    """ETF·거래소 순유입·OKX (1시간마다, monitor/flows.py)."""
+    from . import flows as _f
+    return _f.collect(now_s)

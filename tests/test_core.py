@@ -54,6 +54,12 @@ class Fake:
             {"name": "BTC-25DEC26-100000-C", "oi": 6344}, {"name": "BAD-NAME", "oi": 5},
         ]
 
+    def flows(self, now):
+        return {"ts": now, "errors": [],
+                "etf": {"last": {"date": "2026-12-04", "total": -535.7, "ibit": -528.4}, "sum5": -1765.0, "days": [], "streak": -2},
+                "exch": {"date": "2026-12-04", "net_btc": 27522, "net7_btc": 41000, "z30": 2.3, "inflow_btc": 91853, "inflow_x30": 2.9},
+                "okx": {"funding_8h_pct": 0.0029, "ls_ratio": 2.55, "ls_ratio_7d_ago": 3.0}}
+
     def fear_greed(self):
         return [{"value": 9, "label": "Extreme Fear", "t": NOW}]
 
@@ -66,6 +72,18 @@ def main():
     assert ind.parse_option("BTC-7DEC26-52000-C")[1:] == (52000.0, "C")
     assert ind.funding_bucket(-0.094, {"p1": -0.0093, "p5": -0.0023, "p10": -0.0005, "p50": 0.002, "p90": 0.0179, "p95": 0.0268, "p99": 0.0513}) == "≤p1"
     assert abs(ind.rsi([1, 2] * 20) - 50) < 5
+
+    from monitor import flows as fl
+    html = ("<table><tr><th></th><th>IBIT</th><th>FBTC</th><th>Total</th></tr>"
+            "<tr><td>03 Dec 2026</td><td>(420.4)</td><td>(203.6)</td><td>(715.6)</td></tr>"
+            "<tr><td>04 Dec 2026</td><td>(528.4)</td><td>0.0</td><td>(535.7)</td></tr>"
+            "<tr><td>05 Dec 2026</td><td></td><td></td><td>-</td></tr>"
+            "<tr><td>Total</td><td>59,948</td><td>9,707</td><td>49,469</td></tr></table>")
+    rows = fl.parse_farside(html)
+    assert rows == [{"date": "2026-12-03", "total": -715.6, "ibit": -420.4}, {"date": "2026-12-04", "total": -535.7, "ibit": -528.4}], rows
+    assert fl._streak([1, -2, -3]) == -2
+    nf = fl.summarize_netflow([{"date": f"d{i}", "net": float(i % 3 - 1) * 100, "inflow": 1000.0} for i in range(35)] + [{"date": "last", "net": 900.0, "inflow": 3000.0}])
+    assert nf["z30"] > 5 and nf["inflow_x30"] == 3.0, nf
 
     # 2) 전체 흐름 (임시 폴더에서)
     tmp = Path(tempfile.mkdtemp())
@@ -81,6 +99,7 @@ def main():
         assert s1["funding_bucket"] == "≤p1" and "DVOL 급등" in s1["flags"]
         assert s1["options"]["puts"][0]["strike"] == 45000
         assert any("펀딩 극단" in m for m in m1), m1
+        assert s1["flows"]["etf"]["sum5"] == -1765.0
         # 두 번째 실행: 같은 경고는 쿨다운으로 다시 안 감, 가격 알림은 조건 충족 시
         for c in fake.c15[-2:]:
             c["h"] = 45100

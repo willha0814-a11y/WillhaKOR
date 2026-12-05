@@ -103,6 +103,17 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
             (DATA / "options.json").write_text(json.dumps(walls, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as ex:  # noqa: BLE001
             errors.append(f"옵션({ex})")
+    flows = load_json(DATA / "flows.json", {})
+    if hasattr(fetcher, "flows") and now_s - flows.get("ts", 0) >= cfg.get("flows_every_minutes", 60) * 60 - 120:
+        try:
+            new = fetcher.flows(now_s)
+            for k in ("etf", "exch", "okx"):  # 실패한 항목은 직전 값 유지(기준 시각으로 구분)
+                if k not in new and k in flows:
+                    new[k] = flows[k]
+            flows = new
+            (DATA / "flows.json").write_text(json.dumps(flows, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as ex:  # noqa: BLE001
+            flows = {**flows, "errors": [f"수급({ex})"]}
 
     # --- 계산 ---
     last = (c15[-1] if c15 and c15[-1]["t"] >= c1h[-1]["t"] else c1h[-1])
@@ -198,7 +209,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
@@ -213,6 +224,31 @@ def f0(x):
 
 def f2(x, s=""):
     return "-" if x is None else f"{x:+.2f}{s}"
+
+
+def render_flows(fl):
+    if not fl:
+        return []
+    L = []
+    e = fl.get("etf")
+    if e:
+        lst = e["last"]
+        ib = f" (IBIT {lst['ibit']:+,.1f})" if lst.get("ibit") is not None else ""
+        st = e.get("streak") or 0
+        L.append(f"- ETF 순유입(Farside, $M): {lst['date'][5:].replace('-', '/')} {lst['total']:+,.1f}{ib} · 5일 합 {e['sum5']:+,.1f} · "
+                 + (f"연속 {'유입' if st > 0 else '유출'} {abs(st)}일" if st else "보합"))
+    x = fl.get("exch")
+    if x:
+        L.append(f"- 거래소 순유입(Coin Metrics, BTC, +=거래소로 유입): {x['date'][5:].replace('-', '/')} {x['net_btc']:+,} (30일 z {x['z30']:+.1f}) · 7일 합 {x['net7_btc']:+,} · 유입량 30일 평균의 {x['inflow_x30']}배")
+    o = fl.get("okx")
+    if o:
+        ls7 = f" (7일 전 {o['ls_ratio_7d_ago']:.2f})" if o.get("ls_ratio_7d_ago") else ""
+        L.append(f"- OKX 펀딩 {o['funding_8h_pct']:+.4f}%/8h · 롱/숏 계정비 {o['ls_ratio']:.2f}{ls7}")
+    if L:
+        L[-1] += f" · 수급 기준 {et(fl['ts'])}"
+    if fl.get("errors"):
+        L.append("- 수급 조회 실패: " + ", ".join(fl["errors"]))
+    return L
 
 
 def render_md(s, b4, c1h, b30):
@@ -232,6 +268,7 @@ def render_md(s, b4, c1h, b30):
         L.append("- 옵션 벽 풋: " + ", ".join(f"{p['strike']:,}({p['oi']:,}, {p['main_expiry']})" for p in o["puts"])
                  + " / 콜: " + ", ".join(f"{c['strike']:,}({c['oi']:,}, {c['main_expiry']})" for c in o["calls"])
                  + f" · 최대 만기 {o.get('biggest_expiry')} ({f0(o.get('biggest_expiry_oi'))} BTC) · 기준 {et(o['ts'])}")
+    L.extend(render_flows(s.get("flows") or {}))
     L.append("")
     L.append("## 레벨 (4H 프랙탈, 0.3×ATR 묶음: 가격[범위] 터치·종류)")
     L.append("- 위: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_above"]))

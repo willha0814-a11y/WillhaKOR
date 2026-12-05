@@ -7,6 +7,7 @@ atr_period: 14
 high_vol_pct: 5.0              # 4H ATR/가격 ≥ 5% → 고변동
 out_of_sample_pct: 5.5         # 3년 최고치 초과 → 표본 밖
 options_every_minutes: 60      # 옵션 벽은 1시간마다
+flows_every_minutes: 60        # ETF·거래소 순유입·OKX는 1시간마다
 options_days: 21               # 21일 이내 만기
 options_range_pct: 25          # 현재가 ±25% 행사가만
 dvol_spike_pct: 20             # DVOL 24h +20% 이상 → 급등
