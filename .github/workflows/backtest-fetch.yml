@@ -2,7 +2,7 @@ name: Backtest data fetch (branch only)
 on:
   push:
     branches: [backtest-data]
-    paths: ["backtest/fetch_history.py", ".github/workflows/backtest-fetch.yml"]
+    paths: ["backtest/probe2.py"]
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: python backtest/fetch_history.py
+      - run: python backtest/probe2.py
       - run: |
           git config user.name "btc-monitor-bot"
           git config user.email "btc-monitor-bot@users.noreply.github.com"
