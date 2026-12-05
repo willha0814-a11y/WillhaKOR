@@ -1,0 +1,23 @@
+name: Backtest data fetch (branch only)
+on:
+  push:
+    branches: [backtest-data]
+    paths: ["backtest/fetch_history.py", ".github/workflows/backtest-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python backtest/fetch_history.py
+      - run: |
+          git config user.name "btc-monitor-bot"
+          git config user.email "btc-monitor-bot@users.noreply.github.com"
+          git add backtest/data
+          git commit -qm "backtest data $(date -u +%FT%H:%MZ)" || exit 0
+          git push -q
