@@ -1,0 +1,105 @@
+"""오프라인 테스트: python -m tests.test_core (인터넷 없이 가짜 데이터로 전체 흐름 확인)"""
+import json
+import math
+import random
+import shutil
+import tempfile
+from pathlib import Path
+
+from monitor import indicators as ind
+from monitor import main as mn
+
+NOW = 1796483040  # 2026-12-05 14:24 UTC
+
+
+def series(gran, n, start_price=60000, drift=-0.0006, seed=1):
+    random.seed(seed + gran)
+    end = NOW - NOW % gran
+    t0 = end - n * gran
+    p, out = start_price, []
+    for i in range(n):
+        o = p
+        p = p * math.exp(drift + random.gauss(0, 0.006 * math.sqrt(gran / 3600)))
+        h, l = max(o, p) * 1.002, min(o, p) * 0.998
+        out.append({"t": t0 + i * gran, "o": o, "h": h, "l": l, "c": p, "v": 100 + random.random() * 50})
+    return out
+
+
+class Fake:
+    window = staticmethod(lambda now, h: (now - h * 3600, now))
+
+    def __init__(self, last_price=None):
+        self.c1h = series(3600, 288)
+        if last_price:
+            k = last_price / self.c1h[-1]["c"]
+            for c in self.c1h:
+                for f in "ohlc":
+                    c[f] *= k
+        self.c15 = [dict(c, t=c["t"] + 900 * j, v=c["v"] / 4) for c in self.c1h[-6:] for j in range(4)]
+        self.cd = series(86400, 210, 90000, -0.002)
+
+    def candles(self, sym, gran, s, e):
+        return {3600: self.c1h, 900: self.c15, 86400: self.cd}[gran]
+
+    def ticker(self):
+        return {"mark": self.c1h[-1]["c"] + 20, "funding_8h_pct": -0.094, "oi_usd": 1.0e9, "ts": NOW}
+
+    def dvol(self, now):
+        return [{"t": now - 86400, "c": 80.0}, {"t": now, "c": 110.0}]
+
+    def options(self):
+        return [
+            {"name": "BTC-11DEC26-40000-P", "oi": 1693}, {"name": "BTC-25DEC26-45000-P", "oi": 7281},
+            {"name": "BTC-11DEC26-55000-C", "oi": 1406}, {"name": "BTC-25DEC26-60000-C", "oi": 7171},
+            {"name": "BTC-25DEC26-100000-C", "oi": 6344}, {"name": "BAD-NAME", "oi": 5},
+        ]
+
+    def fear_greed(self):
+        return [{"value": 9, "label": "Extreme Fear", "t": NOW}]
+
+
+def main():
+    # 1) 지표 단위 테스트
+    bars = [{"t": i * 3600, "o": 100, "h": 101, "l": 99, "c": 100, "v": 1} for i in range(8)]
+    b4 = ind.resample(bars, 4, now_s=8 * 3600)
+    assert len(b4) == 2 and b4[0]["done"] and b4[1]["done"]
+    assert ind.parse_option("BTC-7DEC26-52000-C")[1:] == (52000.0, "C")
+    assert ind.funding_bucket(-0.094, {"p1": -0.0093, "p5": -0.0023, "p10": -0.0005, "p50": 0.002, "p90": 0.0179, "p95": 0.0268, "p99": 0.0513}) == "≤p1"
+    assert abs(ind.rsi([1, 2] * 20) - 50) < 5
+
+    # 2) 전체 흐름 (임시 폴더에서)
+    tmp = Path(tempfile.mkdtemp())
+    for f in ("config.yaml", "alerts.yaml"):
+        shutil.copy(mn.ROOT / f, tmp / f)
+    old = (mn.ROOT, mn.DATA, mn.OUT)
+    mn.ROOT, mn.DATA, mn.OUT = tmp, tmp / "data", tmp / "output"
+    sent = []
+    try:
+        fake = Fake(last_price=42400)
+        s1, m1 = mn.run(NOW, fake, sent.append)
+        assert s1["atr4"] and s1["levels_above"] and s1["levels_below"]
+        assert s1["funding_bucket"] == "≤p1" and "DVOL 급등" in s1["flags"]
+        assert s1["options"]["puts"][0]["strike"] == 45000
+        assert any("펀딩 극단" in m for m in m1), m1
+        # 두 번째 실행: 같은 경고는 쿨다운으로 다시 안 감, 가격 알림은 조건 충족 시
+        for c in fake.c15[-2:]:
+            c["h"] = 45100
+        s2, m2 = mn.run(NOW + 900, fake, sent.append)
+        assert not any("펀딩 극단" in m for m in m2)
+        assert any("45k" in m or "45,000" in m for m in m2), m2
+        s3, m3 = mn.run(NOW + 1800, fake, sent.append)
+        assert not any("45,000" in m for m in m3), "once 알림이 반복됨"
+        md = (tmp / "output" / "summary.md").read_text(encoding="utf-8")
+        snaps = (tmp / "data" / "snapshots.csv").read_text(encoding="utf-8").splitlines()
+        assert len(snaps) == 4
+        print(md)
+        print("--- 보낸 알림 ---")
+        print("\n".join(sent))
+        print("--- summary.json 크기:", len(json.dumps(s3, ensure_ascii=False, default=str)), "자")
+        print("ALL TESTS PASSED")
+    finally:
+        mn.ROOT, mn.DATA, mn.OUT = old
+
+
+if __name__ == "__main__":
+    main()
