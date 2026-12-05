@@ -110,6 +110,25 @@ def test_plan_and_alerts():
     back = yaml.safe_load(text)["alerts"]
     assert back[0]["note"] == items[0]["note"] and back[1]["level"] == 48900.5 and back[1]["once"] is False
     assert pl.validate_alerts([{"id": "a b", "type": "x", "level": "1"}])
+    assert pl.validate_alerts([{"id": "a", "type": "price_above", "level": 1, "kind": "몰라"}])
+
+
+def test_telegram_format():
+    from monitor import alerts as al
+    ctx = {"price": 42900, "last_closed_4h": None}
+    r = {"id": "explore-long-42400", "type": "price_below", "level": 42400, "kind": "진입 검토",
+         "situation": "지지 구간 42,000~43,400 리테스트 도달", "action": "지정가 체결 확인 → 체결됐으면 TP·SL 바로 설정",
+         "plan": {"scenario": "탐색 롱", "side": "롱", "order": "Buy 지정가 42,400", "entry": 42400, "sl": 41200,
+                  "tp1": 44000, "tp2": 46500, "margin": 256, "qty": 0.03, "rr": 2.4}}
+    m = al.format_alert(r, ctx)
+    assert m.splitlines()[0] == "🟢 진입 검토 | 탐색 롱"
+    assert "주문: 진입 42,400 · SL 41,200 · TP1 44,000(30%) · TP2 46,500(70%)" in m
+    assert "사이즈: 증거금 $256 / 5배" in m and "펀딩" not in m and "수량" not in m
+    # 옛 형식(note만)도 동작: 상황은 레벨 문구, 할 일은 note
+    old = al.format_alert({"id": "trapfail-41700", "type": "close_4h_below", "level": 41700, "note": "롱 무효"}, ctx)
+    assert old.startswith("🟡 재평가 | trapfail-41700") and "41,700" in old and "할 일: 롱 무효" in old
+    h = al.h3_signal_alert({"side": "롱", "close": 66100, "level": 65627, "sl": 61130, "chase_limit": 68600, "skip": False})
+    assert "⚡ H3 신호" in h and "SL 61,130" in h and "68,600 위" in h
 
 
 if __name__ == "__main__":
