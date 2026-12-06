@@ -5,6 +5,8 @@
   python -m monitor.plan h3                # H3 20일 범위·최근 신호
   python -m monitor.plan h3 --side 롱 --entry-time "2026-12-05 15:00" --prev-sl 41000   # 보유 H3 트레일링 SL
   python -m monitor.plan alerts 알림.json  # alerts.yaml 검사 후 덮어쓰기
+  python -m monitor.plan verify 검증.json  # 분석로그 행별 진입 도달·Q·R(ATR배)·SL/TP 첫 도달 (1H 봉)
+  python -m monitor.plan structure         # 요약의 자동 구조 계산(추세선·다이버전스·트랩·장애물 점수) 출력
 옵션 --json: 사람이 읽는 표 대신 JSON 출력.
 """
 import argparse
@@ -240,9 +242,42 @@ def run_alerts(path):
     return True, [f"alerts.yaml 작성 완료 · 알림 {len(items)}개"]
 
 
+# ---------------- verify ----------------
+
+def run_verify(inp, summary):
+    from . import structure as stc
+    bars = load(ROOT / "output" / "bars_1h.json", []) or []
+    rows = []
+    for r in (inp["rows"] if isinstance(inp, dict) else inp):
+        r = dict(r)
+        for k in ("since", "entry_time"):
+            if isinstance(r.get(k), str):
+                r["since" if k == "since" else "entry_t"] = parse_et(r[k])
+        r.pop("entry_time", None)
+        rows.append(r)
+    if not bars:
+        return {"error": "output/bars_1h.json 없음(모니터 갱신 필요)"}
+    out = stc.verify_rows(rows, bars, summary.get("atr4"))
+    return {"bars_1h_from": et(bars[0]["t"]), "bars_1h_to": et(bars[-1]["t"]), "rows": out}
+
+
+def fmt_verify(o):
+    if "error" in o:
+        return o["error"]
+    L = [f"1H 봉 {o['bars_1h_from']} ~ {o['bars_1h_to']} ET"]
+    for r in o["rows"]:
+        head = f"#{r['id']} {r['side']} {r['entry']:,}: "
+        if r["status"] == "진입가 미도달":
+            L.append(head + f"진입가 미도달 · 최근접 {n0(r['closest'])} ({r['closest_atr']}×ATR)")
+            continue
+        ev = " → ".join(f"{k.upper()} {et(v)}" for k, v in r["events"].items()) or "SL·TP 미도달"
+        L.append(head + f"진입 {et(r['entry_t'])} · Q {r['Q']} · R {r['R']} · {ev}")
+    return "\n".join(L)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="monitor.plan")
-    ap.add_argument("cmd", choices=["plan", "h3", "alerts"])
+    ap.add_argument("cmd", choices=["plan", "h3", "alerts", "verify", "structure"])
     ap.add_argument("file", nargs="?")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--side")
@@ -257,6 +292,14 @@ def main(argv=None):
         bars = load(ROOT / "output" / "bars_4h.json", []) or []
         out = run_h3(a, bars)
         print(json.dumps(out, ensure_ascii=False, indent=1) if a.json else fmt_h3(out, summary.get("price")))
+    elif a.cmd == "verify":
+        out = run_verify(load(a.file), summary)
+        print(json.dumps(out, ensure_ascii=False, indent=1) if a.json else fmt_verify(out))
+    elif a.cmd == "structure":
+        from . import structure as stc
+        st = summary.get("structure")
+        print(json.dumps(st, ensure_ascii=False, indent=1) if a.json
+              else "\n".join(stc.render(st, summary.get("price"), summary.get("atr4"))))
     else:
         ok, msgs = run_alerts(a.file)
         print("\n".join(msgs))

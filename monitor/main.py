@@ -13,6 +13,7 @@ from . import calc
 from . import plan as pl
 from . import fetch as fx
 from . import indicators as ind
+from . import structure as stc
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, OUT = ROOT / "data", ROOT / "output"
@@ -145,6 +146,12 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         r = (price - daily["box_low"]) / rng if rng else 0
         box_pos = "아래 이탈" if r < 0 else "위 이탈" if r > 1 else "하단 1/3" if r < 1 / 3 else "중앙 1/3" if r < 2 / 3 else "상단 1/3"
 
+    try:
+        struct = stc.compute(done4, cd, atr4, price, now_s, above, below, daily)
+    except Exception as ex:  # noqa: BLE001
+        struct = {"ok": False, "error": f"구조 계산 오류({ex})"}
+        errors.append(f"구조 계산({ex})")
+
     snaps = read_snapshots()
     funding = tk["funding_8h_pct"] if tk else None
     fb = ind.funding_bucket(funding, cfg["funding_pct"]) if funding is not None else None
@@ -213,6 +220,9 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
     (OUT / "bars_4h.json").write_text(json.dumps(
         [{k: (round(b[k], 1) if k in "ohlcv" else b[k]) for k in ("t", "o", "h", "l", "c", "v")} for b in done4]),
         encoding="utf-8")
+    (OUT / "bars_1h.json").write_text(json.dumps(
+        [{k: (round(c[k], 1) if k in "ohlcv" else c[k]) for k in ("t", "o", "h", "l", "c", "v")} for c in c1h]),
+        encoding="utf-8")
     (DATA / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     summary = {
         "generated_utc": datetime.fromtimestamp(now_s, timezone.utc).isoformat(), "generated_et": et(now_s),
@@ -222,7 +232,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "h3": h3, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "h3": h3, "structure": struct, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
@@ -288,6 +298,8 @@ def render_md(s, b4, c1h, b30):
     L.append("## 레벨 (4H 프랙탈, 0.3×ATR 묶음: 가격[범위] 터치·종류)")
     L.append("- 위: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_above"]))
     L.append("- 아래: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_below"]))
+    L.append("")
+    L.extend(stc.render(s.get("structure"), s["price"], s["atr4"]))
     L.append("")
     L.append("## 4H 봉 (ET 시작, O/H/L/C/거래량, *=진행 중)")
     for b in b4[-30:]:
