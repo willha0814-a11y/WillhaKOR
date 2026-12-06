@@ -4,36 +4,36 @@
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 · situation: 상황 · action: 할 일 (텔레그램 문구)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
-generated_ts: 1796565508            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/06 08:58"
+generated_ts: 1796564464            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/06 08:41"
 alerts:
   - id: "reject-47300"
     type: close_4h_above
     level: 47300
     kind: "재평가"
-    situation: "4H 종가 47,300 위 (07시 고점 돌파)"
-    action: "50k 숏 재검토 · 롱 금지"
+    situation: "4H 종가가 07:00 고점 47,268 위 안착 시(47.3k 장애물 해소)"
+    action: "50.0~50.7k 숏 정규 재평가 · 다음 분석 대기, 롱은 역추세라 진입 금지"
     once: true
   - id: "res-50000"
     type: price_above
     level: 50000
     kind: "재평가"
-    situation: "가격 50,000 도달 (저항·풋 벽)"
-    action: "윗꼬리 거부 확인 후 숏 검토"
+    situation: "가격이 저항 50.0~50.7k(4H 저점 50,001·피보 0.382 50,290·풋 벽 50k) 도달 시"
+    action: "4H 윗꼬리 거부 확인 전 진입 금지 · 다음 분석에서 숏 재평가"
     once: true
   - id: "lose-44900"
     type: close_4h_below
     level: 44900
     kind: "재평가"
-    situation: "4H 종가 44,900 아래 (45k 지지 이탈)"
-    action: "43.6k·41.7k 재평가 · 숏 추격 금지"
+    situation: "4H 종가가 지지 44.5~45.3k(44,992 강8) 하회 시"
+    action: "반등 실패 · 43.6k·41.7k 지지 재평가, 숏 추격 금지(43,600 아래)"
     once: true
   - id: "h3-short-40811"
     type: close_4h_below
     level: 40811
     kind: "H3 신호"
-    situation: "4H 종가 40,811 아래 (20일 최저 이탈)"
-    action: "H3 숏 시장가 검토 · 3배·SL 45,269"
+    situation: "4H 종가가 20일 최저가 40,811 이탈 시"
+    action: "신호 후 4시간 안에 시장가 진입 검토"
     once: true
     plan:
       scenario: "[H3] 20일 이탈 숏"
@@ -51,8 +51,8 @@ alerts:
     type: close_4h_above
     level: 65627
     kind: "H3 신호"
-    situation: "4H 종가 65,627 위 (20일 최고 돌파)"
-    action: "H3 롱 섀도만 · 진입 안 함"
+    situation: "4H 종가가 20일 최고가 65,627 돌파 시"
+    action: "섀도 기록만(MA200 역방향) · 진입 안 함"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 롱"

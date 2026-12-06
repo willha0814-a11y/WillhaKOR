@@ -19,7 +19,7 @@ rsi_alert: true                # 15분 RSI 극단 + 핵심 레벨 근접 시 텔
 rsi_alert_low: 30
 rsi_alert_high: 70
 rsi_alert_level_atr: 0.3       # 요약 레벨(위·아래 3개)과 0.3×ATR 이내일 때만
-quiet_hours_et: []               # 비움 = 수면 시간 제한 없음(12/06 사용자 요청). 예: [23, 7]이면 ET 23~07시 RSI 알림 끄고 뉴스는 quiet_min_score 이상만
+quiet_hours_et: [23, 7]        # 이 시간(ET 23시~07시)에는 RSI 알림을 보내지 않음(수면). 다른 경고는 그대로
 h3_auto_alert: false           # true면 H3 신호를 모니터가 바로 텔레그램 발송 (3단계에서 켬)
 # Deribit 펀딩 분위(%/8h, 2023-12~2026-12 3년 기준)
 funding_pct:
