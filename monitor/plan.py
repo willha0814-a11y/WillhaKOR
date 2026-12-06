@@ -6,6 +6,7 @@
   python -m monitor.plan h3 --side 롱 --entry-time "2026-12-05 15:00" --prev-sl 41000   # 보유 H3 트레일링 SL
   python -m monitor.plan alerts 알림.json  # alerts.yaml 검사 후 덮어쓰기
   python -m monitor.plan verify 검증.json  # 분석로그 행별 진입 도달·Q·R(ATR배)·SL/TP 첫 도달 (1H 봉)
+  python -m monitor.plan exits 출구.json   # 같은 진입·SL로 출구 방식별 R 비교 (E0·E2·E3·E4, 일요일 H4)
   python -m monitor.plan structure         # 요약의 자동 구조 계산(추세선·다이버전스·트랩·장애물 점수) 출력
 옵션 --json: 사람이 읽는 표 대신 JSON 출력.
 """
@@ -275,9 +276,39 @@ def fmt_verify(o):
     return "\n".join(L)
 
 
+# ---------------- exits ----------------
+
+def run_exits(inp):
+    from . import exits as ex
+    b1 = load(ROOT / "output" / "bars_1h.json", []) or []
+    b4 = load(ROOT / "output" / "bars_4h.json", []) or []
+    if not b1 or not b4:
+        return {"error": "output/bars_1h.json·bars_4h.json 없음(모니터 갱신 필요)"}
+    rows = []
+    for r in (inp["rows"] if isinstance(inp, dict) else inp):
+        r = dict(r)
+        r["entry_t"] = parse_et(r.pop("entry_time")) if "entry_time" in r else int(r["entry_t"])
+        rows.append(r)
+    out = ex.compare(rows, b1, b4)
+    return {"bars_1h_from": et(b1[0]["t"]), "bars_1h_to": et(b1[-1]["t"]), "rows": out}
+
+
+def fmt_exits(o):
+    if "error" in o:
+        return o["error"]
+    L = [f"1H 봉 {o['bars_1h_from']} ~ {o['bars_1h_to']} ET (E0 현행 · E2 BE 없음 · E3 3×ATR · E4 50/40/10)"]
+    for r in o["rows"]:
+        parts = []
+        for m in ("E0", "E2", "E3", "E4"):
+            x = r[m]
+            parts.append(f"{m} {x['R']:+.2f}" + ("(진행 중)" if x["status"] == "진행 중" else "") if "R" in x else f"{m} {x['status']}")
+        L.append(f"#{r['id']} {r['side']} {r['entry']:,}: " + " · ".join(parts))
+    return "\n".join(L)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="monitor.plan")
-    ap.add_argument("cmd", choices=["plan", "h3", "alerts", "verify", "structure"])
+    ap.add_argument("cmd", choices=["plan", "h3", "alerts", "verify", "structure", "exits"])
     ap.add_argument("file", nargs="?")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--side")
@@ -295,6 +326,9 @@ def main(argv=None):
     elif a.cmd == "verify":
         out = run_verify(load(a.file), summary)
         print(json.dumps(out, ensure_ascii=False, indent=1) if a.json else fmt_verify(out))
+    elif a.cmd == "exits":
+        out = run_exits(load(a.file))
+        print(json.dumps(out, ensure_ascii=False, indent=1) if a.json else fmt_exits(out))
     elif a.cmd == "structure":
         from . import structure as stc
         st = summary.get("structure")

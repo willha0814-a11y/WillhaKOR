@@ -1,7 +1,7 @@
 # 기본 설정 (보통은 바꿀 필요 없음)
 symbol: BTC-USD                # Coinbase 현물(TradingView COINBASE:BTCUSD와 같은 원본)
 hours_1h: 528                  # 1시간봉 22일 (H3 20일 범위용)
-hours_15m: 6                   # 15분봉 6시간
+hours_15m: 24                  # 15분봉 24시간 (15분 RSI 계산용)
 daily_days: 210                # 일봉 210일
 atr_period: 14
 high_vol_pct: 5.0              # 4H ATR/가격 ≥ 5% → 고변동
@@ -15,6 +15,11 @@ fast_move_pct: 5               # 4시간 안에 ±5% 이상 → 급변 알림
 alert_cooldown_hours: 4        # 같은 알림 재전송 최소 간격
 h3_lookback_bars: 120          # H3 20일 = 4H 봉 120개
 analysis_stale_hours: 13.5     # alerts.yaml이 이 시간 넘게 갱신 안 되면 '분석 누락' 경고 (최대 정상 간격 12시간)
+rsi_alert: true                # 15분 RSI 극단 + 핵심 레벨 근접 시 텔레그램 (MJ 운영 방식, 규칙 아님)
+rsi_alert_low: 30
+rsi_alert_high: 70
+rsi_alert_level_atr: 0.3       # 요약 레벨(위·아래 3개)과 0.3×ATR 이내일 때만
+quiet_hours_et: [23, 7]        # 이 시간(ET 23시~07시)에는 RSI 알림을 보내지 않음(수면). 다른 경고는 그대로
 h3_auto_alert: false           # true면 H3 신호를 모니터가 바로 텔레그램 발송 (3단계에서 켬)
 # Deribit 펀딩 분위(%/8h, 2023-12~2026-12 3년 기준)
 funding_pct:

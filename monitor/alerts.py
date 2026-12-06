@@ -157,6 +157,17 @@ def h3_signal_alert(sg):
     return "\n".join(L)
 
 
+def in_quiet_hours(now_s, qh):
+    """qh = [시작시, 끝시] ET. 시작 > 끝이면 자정을 넘는 구간(예: 23~7)."""
+    if not qh:
+        return False
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    h = datetime.fromtimestamp(now_s, ZoneInfo("America/New_York")).hour
+    s, e = qh
+    return (s <= h or h < e) if s > e else (s <= h < e)
+
+
 def system_alerts(ctx, state, now_s, cfg):
     """설정 없이 자동으로 보내는 경고 (같은 종류는 쿨다운)."""
     msgs = []
@@ -180,6 +191,18 @@ def system_alerts(ctx, state, now_s, cfg):
     if ctx.get("move_4h_pct") is not None and abs(ctx["move_4h_pct"]) >= cfg["fast_move_pct"]:
         push("fast", warn("4시간 급변", f"4시간 동안 {ctx['move_4h_pct']:+.1f}% {'급등' if ctx['move_4h_pct'] > 0 else '급락'}",
                           "보유 포지션 SL·청산가 확인"))
+    r15, nl = ctx.get("rsi15"), ctx.get("near_level")
+    if cfg.get("rsi_alert") and r15 is not None and nl and not in_quiet_hours(now_s, cfg.get("quiet_hours_et")):
+        lo, hi = cfg.get("rsi_alert_low", 30), cfg.get("rsi_alert_high", 70)
+        side = "low" if r15 <= lo else "high" if r15 >= hi else None
+        if side:
+            r1 = ctx.get("rsi1h")
+            push(f"rsi_{side}", "\n".join([
+                f"🔔 RSI 극단 | 15분 RSI {r15:.0f}{' (과매도)' if side == 'low' else ' (과매수)'} · 레벨 {nl['price']:,} 근접",
+                f"상황: 현재 {ctx['price']:,.0f} · 레벨까지 {nl['dist_atr']:+.1f}×ATR(터치 {nl['touches']}회)"
+                + (f" · 1H RSI {r1:.0f}" if r1 is not None else ""),
+                "할 일: 차트 확인(지지·저항 반응, 다이버전스) · 미리 건 주문·SL 확인 · 추격 금지, 매매는 분석 기준으로",
+            ]))
     gts, stale_h = ctx.get("alerts_generated_ts"), cfg.get("analysis_stale_hours", 13.5)
     if isinstance(gts, int) and now_s - gts > stale_h * 3600:
         push("stale", warn("분석 누락", f"마지막 분석 반영 후 {(now_s - gts) / 3600:.0f}시간 경과 (예약 분석 실패 또는 지연)",

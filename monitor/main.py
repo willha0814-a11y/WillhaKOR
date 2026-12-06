@@ -147,7 +147,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         box_pos = "아래 이탈" if r < 0 else "위 이탈" if r > 1 else "하단 1/3" if r < 1 / 3 else "중앙 1/3" if r < 2 / 3 else "상단 1/3"
 
     try:
-        struct = stc.compute(done4, cd, atr4, price, now_s, above, below, daily)
+        struct = stc.compute(done4, cd, atr4, price, now_s, above, below, daily, c1h)
     except Exception as ex:  # noqa: BLE001
         struct = {"ok": False, "error": f"구조 계산 오류({ex})"}
         errors.append(f"구조 계산({ex})")
@@ -195,6 +195,15 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "last4_et": et(done4[-1]["t"]) + " 시작" if done4 else "",
         "atr4": atr4, "alerts_generated_ts": alerts_doc.get("generated_ts"),
     }
+    closed15 = [c["c"] for c in c15 if c["t"] + 900 <= now_s]
+    ctx["rsi15"] = ind.rsi(closed15) if len(closed15) > 15 else None
+    closed1h = [c["c"] for c in c1h if c["t"] + 3600 <= now_s]
+    ctx["rsi1h"] = ind.rsi(closed1h) if len(closed1h) > 15 else None
+    if atr4:
+        near = sorted(above[:3] + below[:3], key=lambda l: abs(l["price"] - price))
+        if near and abs(near[0]["price"] - price) <= cfg.get("rsi_alert_level_atr", 0.3) * atr4:
+            ctx["near_level"] = {"price": near[0]["price"], "dist_atr": (near[0]["price"] - price) / atr4,
+                                 "touches": near[0]["touches"]}
     msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
     msgs += al.system_alerts(ctx, state, now_s, cfg)
     if cfg.get("h3_auto_alert") and h3_sig and done4 and h3_sig[-1]["t"] == done4[-1]["t"] \
