@@ -119,7 +119,8 @@ def order_lines(plan):
     if plan.get("app"):
         L.append(f"앱 입력가: {plan['app']}")
     if plan.get("margin"):
-        L.append(f"사이즈: 증거금 ${_n(plan['margin'])} / {LEVERAGE}배")
+        lev = plan.get("leverage") or (3 if "3배" in str(plan.get("order", "")) else LEVERAGE)
+        L.append(f"사이즈: 증거금 ${_n(plan['margin'])} / {lev}배")
     return L
 
 
@@ -199,7 +200,7 @@ def system_alerts(ctx, state, now_s, cfg):
             r1 = ctx.get("rsi1h")
             push(f"rsi_{side}", "\n".join([
                 f"🔔 RSI 극단 | 15분 RSI {r15:.0f}{' (과매도)' if side == 'low' else ' (과매수)'} · 레벨 {nl['price']:,} 근접",
-                f"상황: 현재 {ctx['price']:,.0f} · 레벨까지 {nl['dist_atr']:+.1f}×ATR(터치 {nl['touches']}회)"
+                f"상황: 레벨까지 {nl['dist_atr']:+.1f}×ATR(터치 {nl['touches']}회)"
                 + (f" · 1H RSI {r1:.0f}" if r1 is not None else ""),
                 "할 일: 차트 확인(지지·저항 반응, 다이버전스) · 미리 건 주문·SL 확인 · 추격 금지, 매매는 분석 기준으로",
             ]))
@@ -217,7 +218,7 @@ def system_alerts(ctx, state, now_s, cfg):
     return msgs
 
 
-def telegram(text):
+def telegram(text, silent=False):
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("[telegram 미설정] " + text.replace("\n", " | "))
@@ -225,7 +226,7 @@ def telegram(text):
     try:
         r = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat, "text": text, "disable_web_page_preview": True},
+            json={"chat_id": chat, "text": text, "disable_web_page_preview": True, "disable_notification": bool(silent)},
             timeout=15,
         )
         ok = r.ok and r.json().get("ok")

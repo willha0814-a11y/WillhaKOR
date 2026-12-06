@@ -14,6 +14,7 @@ from . import plan as pl
 from . import fetch as fx
 from . import indicators as ind
 from . import news as nw
+from . import preview as pv
 from . import structure as stc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -205,13 +206,21 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         if near and abs(near[0]["price"] - price) <= cfg.get("rsi_alert_level_atr", 0.3) * atr4:
             ctx["near_level"] = {"price": near[0]["price"], "dist_atr": (near[0]["price"] - price) / atr4,
                                  "touches": near[0]["touches"]}
-    msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
-    msgs += al.system_alerts(ctx, state, now_s, cfg)
+    # msgs 항목: (텍스트, 무음 여부, 현재가 줄 추가 여부)
+    fired_msgs = al.evaluate(rules, ctx, state, now_s, cfg["alert_cooldown_hours"])
+    fired_now = {rid for rid, t in (state.get("fired") or {}).items() if t == now_s}
+    pv.note_confirmed(state, now_s, cfg, [m.split("\n")[0].split("| ", 1)[-1] for m in fired_msgs])
+    msgs = [(m, False, True) for m in fired_msgs]
+    try:
+        msgs += [(m, sil, True) for m, sil in pv.run(rules, b30, done4, atr4, state, now_s, cfg, fired_now)]
+    except Exception as ex:  # noqa: BLE001
+        errors.append(f"예고({ex})")
+    msgs += [(m, False, True) for m in al.system_alerts(ctx, state, now_s, cfg)]
     if cfg.get("h3_auto_alert") and h3_sig and done4 and h3_sig[-1]["t"] == done4[-1]["t"] \
             and state.get("h3_last_sig") != h3_sig[-1]["t"]:
         state["h3_last_sig"] = h3_sig[-1]["t"]
         sg = h3_sig[-1]
-        msgs.append(al.h3_signal_alert(sg))
+        msgs.append((al.h3_signal_alert(sg), False, True))
     # 뉴스 속보 (실제 실행에서만. 테스트의 가짜 fetcher는 news_fetch를 넘길 때만)
     news_cfg, news_errors = cfg.get("news") or {}, []
     if news_cfg.get("enabled") and (news_fetch or fetcher is fx):
@@ -219,16 +228,25 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         try:
             nm, news_errors = nw.run(state, now_s, news_cfg, price, pct(price, open1h),
                                      al.in_quiet_hours(now_s, cfg.get("quiet_hours_et")), news_fetch or nw.fetch_all)
-            msgs += nm
+            msgs += [(m, False, False) for m in nm]  # 뉴스는 기존 형식(현재가 줄 포함) 유지
         except Exception as ex:  # noqa: BLE001
             news_errors = [f"뉴스({ex})"]
     if done4:
         state["last_4h_t_seen"] = done4[-1]["t"]
     state["last_run"] = now_s
     log = state.setdefault("alert_log", [])
-    for m in msgs:
-        send(m + f"\n({et(now_s)} ET)")
-        log.append({"t": now_s, "msg": m.split("\n")[0]})
+    ns = pv.night_summary(state, now_s, cfg, c1h, price, rules)
+    if ns:
+        msgs.append((ns, False, False))
+    final = []
+    for m, silent, add_price in msgs:
+        if add_price:
+            head, _, rest = m.partition("\n")
+            m = f"{head}\n현재: {price:,.0f}" + (f"\n{rest}" if rest else "")
+        text = m + f"\n({et(now_s)} ET)"
+        send(text, silent=True) if silent and send is al.telegram else send(text)
+        log.append({"t": now_s, "msg": m.split("\n")[0], **({"silent": True} if silent else {})})
+        final.append(m)
     state["alert_log"] = log[-20:]
 
     # --- 저장 ---
@@ -259,8 +277,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     }
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     (OUT / "summary.md").write_text(render_md(summary, b4, c1h, b30), encoding="utf-8")
-    print(f"ok {et(now_s)} price {price:,.0f} alerts {len(msgs)} errors {len(errors)}")
-    return summary, msgs
+    print(f"ok {et(now_s)} price {price:,.0f} alerts {len(final)} errors {len(errors)}")
+    return summary, final
 
 
 def f0(x):

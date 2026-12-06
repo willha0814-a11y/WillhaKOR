@@ -82,6 +82,15 @@ Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Cl
 - "결과 저장" 단계에서 permission 오류: **Settings → Actions → General → Workflow permissions**에서 **Read and write permissions** 선택 후 저장
 - 60일 동안 저장소에 변화가 없으면 GitHub가 자동 실행을 끕니다(이 프로그램은 15분마다 기록을 저장하므로 보통 해당 없음)
 
+### 텔레그램 알림 양식과 예고 (`monitor/preview.py`)
+모든 알림은 `제목 / 현재: 가격 / 상황 / 할 일 / (주문·사이즈) / (시각 ET)` 순서. 뉴스 속보만 기존 형식.
+- ⏳ 예고(무음): 4H 종가 확정형 알림의 레벨을 30분봉 종가가 0.2×ATR 넘게 넘으면 4H 마감 전에 알림. 진입 금지·준비만
+  - 대상: 보유 정리(항상) · 진입 검토(탐색 제외) · H3(섀도 제외). 재평가 제외. alerts.yaml `preview: true/false`로 개별 지정 가능
+  - 레벨당 1회, 하루 최대 6건(보유 정리는 예외)
+- ✖ 예고 종료(무음): 예고 후 4H 종가가 미확정이면. 확정이면 기존 확정 알림(소리)이 감
+- 수면 시간(ET 23~07시): 예고·예고 종료는 안 보내고 🌙 밤사이 요약(07시 이후 첫 실행)에 모음. 보유 정리 예고만 소리 있게 발송
+- 설정: `config.yaml`의 `preview:` (끄려면 `enabled: false`)
+
 ### 뉴스 속보 알림 (`monitor/news.py`)
 15분마다 무료 뉴스 피드(CoinDesk·Cointelegraph·The Block·Decrypt·Bitcoin Magazine·Google 뉴스)를 읽고,
 시장을 크게 흔들 만한 것만 골라 텔레그램으로 보낸다. API 키·추가 비용 없음.
