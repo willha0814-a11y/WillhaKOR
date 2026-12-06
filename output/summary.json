@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-06T08:45:40+00:00",
- "generated_et": "12/06 03:45",
- "price": 43934.36,
- "price_time_et": "12/06 03:45",
+ "generated_utc": "2026-12-06T09:00:38+00:00",
+ "generated_et": "12/06 04:00",
+ "price": 43827.51,
+ "price_time_et": "12/06 04:00",
  "range_24h": [
   40810.66,
-  45144.34
+  44936.97
  ],
- "range_24h_pct": 9.863988003922199,
- "move_4h_pct": -0.12026209406996724,
+ "range_24h_pct": 9.414885764671546,
+ "move_4h_pct": -0.22717080266713152,
  "atr4": 2266.841133429061,
- "atr4_pct": 5.159608865200405,
+ "atr4_pct": 5.172187818630492,
  "daily": {
   "ma20": 58740.672,
   "ma50": 69746.489,
@@ -87,24 +87,24 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.018974,
+ "funding_8h_pct": -0.017424000000000002,
  "funding_bucket": "≤p1",
- "oi_usd": 969152880,
+ "oi_usd": 964485630,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.15861008971989055,
-   "price_chg": 0.16246001764581575,
-   "type": "가격↑OI↑"
+   "oi_chg": -0.46601484505717217,
+   "price_chg": -0.2501058323888028,
+   "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -1.0443756685981187,
-   "price_chg": -0.33582563562782886,
+   "oi_chg": -1.5074184859880768,
+   "price_chg": -0.31658050297155294,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -17.849999999998545,
- "dvol": 92.15,
- "dvol_chg_24h_pct": -10.272638753651409,
+ "basis_usd": -16.340000000003783,
+ "dvol": 91.99,
+ "dvol_chg_24h_pct": -4.535076795350768,
  "fear_greed": [
   {
    "value": 8,
@@ -113,33 +113,33 @@
   }
  ],
  "options": {
-  "ts": 1796544033,
+  "ts": 1796547638,
   "puts": [
    {
     "strike": 50000,
-    "oi": 11068,
+    "oi": 11038,
     "main_expiry": "12/25"
    },
    {
     "strike": 40000,
-    "oi": 9376,
+    "oi": 9361,
     "main_expiry": "12/25"
    },
    {
     "strike": 45000,
-    "oi": 8375,
+    "oi": 8366,
     "main_expiry": "12/25"
    }
   ],
   "calls": [
    {
     "strike": 50000,
-    "oi": 2438,
+    "oi": 2434,
     "main_expiry": "12/25"
    },
    {
     "strike": 54000,
-    "oi": 2241,
+    "oi": 2217,
     "main_expiry": "12/11"
    },
    {
@@ -149,10 +149,10 @@
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 197535
+  "biggest_expiry_oi": 197435
  },
  "flows": {
-  "ts": 1796544033,
+  "ts": 1796547638,
   "etf": {
    "last": {
     "date": "2026-12-04",
@@ -198,8 +198,8 @@
    "inflow_x30": 2.72
   },
   "okx": {
-   "funding_8h_pct": 0.0012529598345,
-   "ls_ratio": 2.34,
+   "funding_8h_pct": 0.00016967698017,
+   "ls_ratio": 2.39,
    "ls_ratio_7d_ago": 3.11
   },
   "errors": []
@@ -253,7 +253,7 @@
      "price": 52686
     },
     "slope_per_4h": -614,
-    "now": 45812,
+    "now": 45774,
     "next_run": 45084,
     "next_run_t": 1796563800,
     "status": "무효(두 점 사이 관통)"
@@ -269,7 +269,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 39684,
+    "now": 39670,
     "next_run": 39427,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -287,7 +287,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60513,
+    "now": 60511,
     "next_run": 60479,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -303,7 +303,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63169,
+    "now": 63174,
     "next_run": 63273,
     "next_run_t": 1796563800,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -315,7 +315,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 47.9
+   "rsi_now": 47.5
   },
   "divergence_1d": {
    "items": [],
@@ -484,10 +484,7 @@
  ],
  "news_recent": [],
  "news_errors": [
-  "CoinDesk(HTTPError)",
-  "Decrypt(ReadTimeout)",
-  "Google 뉴스(HTTPError)",
-  "Google 뉴스(거시)(HTTPError)"
+  "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
   {
