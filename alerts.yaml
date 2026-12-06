@@ -4,65 +4,65 @@
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 · situation: 상황 · action: 할 일 (텔레그램 문구)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
-generated_ts: 1796527484            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/05 22:24"
+generated_ts: 1796564464            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/06 08:41"
 alerts:
-  - id: "rebreak-45340"
+  - id: "reject-47300"
     type: close_4h_above
-    level: 45340
+    level: 47300
     kind: "재평가"
-    situation: "4H 종가가 저항 44.6~45.3k(45,340) 돌파 시"
-    action: "44.0~44.6k 리테스트 롱* 성립 검토 · 다음 분석 대기, 46,500 위 추격 금지"
+    situation: "4H 종가가 07:00 고점 47,268 위 안착 시(47.3k 장애물 해소)"
+    action: "50.0~50.7k 숏 정규 재평가 · 다음 분석 대기, 롱은 역추세라 진입 금지"
     once: true
-  - id: "trapfail-41600"
+  - id: "res-50000"
+    type: price_above
+    level: 50000
+    kind: "재평가"
+    situation: "가격이 저항 50.0~50.7k(4H 저점 50,001·피보 0.382 50,290·풋 벽 50k) 도달 시"
+    action: "4H 윗꼬리 거부 확인 전 진입 금지 · 다음 분석에서 숏 재평가"
+    once: true
+  - id: "lose-44900"
     type: close_4h_below
-    level: 41600
+    level: 44900
     kind: "재평가"
-    situation: "4H 종가가 베어트랩 지지 41,679 하회(41,600) 시"
-    action: "롱* 성립 조건 무효 · 신규 롱 금지, 다음 분석 대기"
+    situation: "4H 종가가 지지 44.5~45.3k(44,992 강8) 하회 시"
+    action: "반등 실패 · 43.6k·41.7k 지지 재평가, 숏 추격 금지(43,600 아래)"
     once: true
-  - id: "lowbreak-40800"
-    type: price_below
-    level: 40800
-    kind: "재평가"
-    situation: "가격이 신저점 40,811 재이탈 시"
-    action: "하락 추세 지속 · 숏 추격 금지, 다음 분석 대기"
+  - id: "h3-short-40811"
+    type: close_4h_below
+    level: 40811
+    kind: "H3 신호"
+    situation: "4H 종가가 20일 최저가 40,811 이탈 시"
+    action: "신호 후 4시간 안에 시장가 진입 검토"
     once: true
+    plan:
+      scenario: "[H3] 20일 이탈 숏"
+      side: "숏"
+      order: "4H 종가 확인 후 시장가 · 미리 걸기 불가 · 레버리지 3배"
+      entry: 40811
+      sl: 45269
+      qty: 0.0015
+      margin: 20
+      risk: 7
+      invalid: "4H 마감 후 4시간 경과"
+      chase: "38,582 아래면 진입 금지"
+      as_of: "12/06 08:30"
   - id: "h3-long-65627"
     type: close_4h_above
     level: 65627
     kind: "H3 신호"
     situation: "4H 종가가 20일 최고가 65,627 돌파 시"
-    action: "신호 후 4시간 안에 시장가 진입 검토"
+    action: "섀도 기록만(MA200 역방향) · 진입 안 함"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 롱"
       side: "롱"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 65627
-      sl: 60799
-      qty: 0.0014
-      margin: 18.38
-      risk: 6.96
+      sl: 61169
+      qty: 0.0015
+      margin: 20
+      risk: 7
       invalid: "4H 마감 후 4시간 경과"
-      chase: "68,041 위면 진입 금지"
-      as_of: "12/05 22:23"
-  - id: "h3-short-40811"
-    type: close_4h_below
-    level: 40811
-    kind: "H3 신호"
-    situation: "4H 종가가 20일 최저가 40,811 이탈 시"
-    action: "현재 ATR 기준 SL 11.8%(>7.5%) → 건너뜀 · 섀도 기록만"
-    once: true
-    plan:
-      scenario: "[H3] 20일 이탈 숏"
-      side: "숏"
-      order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
-      entry: 40811
-      sl: 45639
-      qty: 0.0014
-      margin: 11.43
-      risk: 6.88
-      invalid: "4H 마감 후 4시간 경과"
-      chase: "38,397 아래면 진입 금지"
-      as_of: "12/05 22:23"
+      chase: "67,856 위면 진입 금지"
+      as_of: "12/06 08:30"
