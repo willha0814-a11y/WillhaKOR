@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-06T20:30:29+00:00",
- "generated_et": "12/06 15:30",
- "price": 46616.65,
- "price_time_et": "12/06 15:30",
+ "generated_utc": "2026-12-06T20:45:32+00:00",
+ "generated_et": "12/06 15:45",
+ "price": 46787.78,
+ "price_time_et": "12/06 15:45",
  "range_24h": [
   42481.53,
   47267.54
  ],
- "range_24h_pct": 10.266739458970136,
- "move_4h_pct": -0.09851568557445178,
+ "range_24h_pct": 10.229188048674253,
+ "move_4h_pct": 0.26822325878828046,
  "atr4": 2160.731079070957,
- "atr4_pct": 4.6351058668328955,
+ "atr4_pct": 4.618152601108574,
  "daily": {
   "ma20": 58740.672,
   "ma50": 69746.489,
@@ -69,7 +69,7 @@
  ],
  "levels_below": [
   {
-   "price": 46037,
+   "price": 46049,
    "low": 44531,
    "high": 47268,
    "touches": 8,
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.029674999999999997,
+ "funding_8h_pct": -0.030883,
  "funding_bucket": "≤p1",
- "oi_usd": 915916100,
+ "oi_usd": 910211170,
  "oi_change": {
   "1h": {
-   "oi_chg": -1.082677983844893,
-   "price_chg": 1.1294906282540706,
+   "oi_chg": -1.7834575827845978,
+   "price_chg": 1.2124437291384016,
    "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": -3.491773579601476,
-   "price_chg": -0.35792074657842177,
-   "type": "가격↓OI↓"
+   "oi_chg": -4.204878517710875,
+   "price_chg": 0.1686612858335712,
+   "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -8.870710755367439,
-   "price_chg": 5.327177132734895,
+   "oi_chg": -9.438324116558904,
+   "price_chg": 5.713833827772485,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -18.529999999998836,
- "dvol": 91.18,
- "dvol_chg_24h_pct": -8.810881088108802,
+ "basis_usd": -13.119999999995343,
+ "dvol": 89.36,
+ "dvol_chg_24h_pct": -10.631063106310624,
  "fear_greed": [
   {
    "value": 8,
@@ -255,7 +255,7 @@
      "price": 52686
     },
     "slope_per_4h": -614,
-    "now": 44008,
+    "now": 43969,
     "next_run": 43855,
     "next_run_t": 1796592600,
     "status": "무효(두 점 사이 관통)"
@@ -271,7 +271,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 39046,
+    "now": 39033,
     "next_run": 38993,
     "next_run_t": 1796592600,
     "status": "유효"
@@ -289,7 +289,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60429,
+    "now": 60427,
     "next_run": 60422,
     "next_run_t": 1796592600,
     "status": "유효"
@@ -305,7 +305,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63426,
+    "now": 63431,
     "next_run": 63447,
     "next_run_t": 1796592600,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -382,7 +382,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 46037,
+    "price": 46049,
     "score": 6,
     "grade": "중",
     "pts": {
@@ -477,10 +477,6 @@
  "errors": [],
  "alert_log": [
   {
-   "t": 1796558432,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 4)"
-  },
-  {
    "t": 1796559331,
    "msg": "🔔 RSI 극단 | 15분 RSI 73 (과매수) · 레벨 45,018 근접"
   },
@@ -507,6 +503,10 @@
   {
    "t": 1796580932,
    "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
+  },
+  {
+   "t": 1796589932,
+   "msg": "🚨 BTC 속보 [영향 매우 큼] · 금리/거시 지표 (점수 6)"
   }
  ],
  "news_recent": [
@@ -527,6 +527,12 @@
    "title": "Leonie Fiebig helps Kaysha Love-Powell win a medal in her World Cup bobsled debut with US",
    "src": "kens5.com",
    "score": 4
+  },
+  {
+   "t": 1796589932,
+   "title": "Gold Price Outlook: GLD Inflows Rise Ahead of CPI as Trump Urges Rate Cuts",
+   "src": "Benzinga",
+   "score": 6
   }
  ],
  "news_errors": [
