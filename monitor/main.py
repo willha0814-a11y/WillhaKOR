@@ -129,8 +129,6 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     atr4 = ind.atr(b4, cfg["atr_period"])
     atr_pct = atr4 / price * 100 if atr4 else None
     above, below = ind.swing_levels(b4, atr4, price)
-    h3_cur, h3_sig = calc.h3_state(b4, cfg.get("h3_lookback_bars", 120))
-    h3 = {"current": h3_cur, "signals_recent": h3_sig[-3:]}
     b30 = ind.resample_minutes(c15, 30, now_s) if c15 else []
     last24 = [c for c in c1h if c["t"] >= now_s - 86400]
     hi24, lo24 = max(c["h"] for c in last24), min(c["l"] for c in last24)
@@ -142,6 +140,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "box_low": min(c["l"] for c in cd[-21:-1]) if len(cd) > 21 else None,
         "box_high": max(c["h"] for c in cd[-21:-1]) if len(cd) > 21 else None,
     }
+    h3_cur, h3_sig = calc.h3_state(b4, cfg.get("h3_lookback_bars", 120), ma200=daily["ma200"])
+    h3 = {"current": h3_cur, "signals_recent": h3_sig[-3:]}
     box_pos = None
     if daily["box_low"] and daily["box_high"]:
         rng = daily["box_high"] - daily["box_low"]

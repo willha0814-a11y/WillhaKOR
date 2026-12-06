@@ -65,7 +65,10 @@ def run_plan(inp, summary):
         cap = calc.MARGIN_CAP[stage]
         slip = sc.get("slip_pct", inp.get("slip_pct", calc.SLIP_PCT))
         e, sl = sc["entry"], sc["sl"]
-        sz = calc.size(capital, risk, e, sl, cap, slip, fee)
+        lev = sc.get("leverage")
+        if not lev:
+            lev = (calc.h3_leverage(calc.pct_dist(e, sl)) or calc.LEVERAGE) if g == "H3" else calc.LEVERAGE
+        sz = calc.size(capital, risk, e, sl, cap, slip, fee, lev)
         ev = calc.evaluate(sc["side"], e, sl, sc.get("tp1"), sc.get("tp2"), slip, fee, funding,
                            c.get("funding_pct"), calc.HOLD_DAYS.get(g, calc.HOLD_DAYS["default"]))
         bad = calc.checks(g, sc["side"], e, sl, sc.get("tp1"), atr, ev, sz)
@@ -79,7 +82,7 @@ def run_plan(inp, summary):
             "tp1": sc.get("tp1"), "tp2": sc.get("tp2"), "risk_pct": risk, "dd_pct": dd, "notes": notes,
             "margin_cap_pct": cap, "sl_atr": abs(e - sl) / atr if atr else None,
             **{k: v for k, v in sz.items() if k != "sl_pct"}, **ev,
-            "liq": calc.liq_price(e, sc["side"]), "app": app, "fail": bad,
+            "liq": calc.liq_price(e, sc["side"], lev), "app": app, "fail": bad,
         })
     total = (inp.get("open_risk_usd") or 0)
     limit = capital * max([r["risk_pct"] for r in res] + [0]) / 100
@@ -103,6 +106,7 @@ def fmt_plan(out):
         ("손실", lambda r: f"${r['loss']:,.2f} ({r['risk_pct_actual']:.2f}%)"),
         ("증거금", lambda r: f"${r['margin']:,.0f} ({r['margin_pct']:.0f}%/상한 {r['margin_cap_pct']}%)" + (" 상한 적용" if r["capped"] else "")),
         ("수량", lambda r: f"{r['qty']:.4f} BTC"),
+        ("레버리지", lambda r: f"{r['leverage']}배" + (" (앱 변경 필요)" if r["leverage"] != calc.LEVERAGE else "")),
         ("청산가", lambda r: n0(r["liq"])),
         ("앱 입력가", lambda r: " / ".join(f"{k} {v:,}" for k, v in r["app"].items()) if r["app"] else "보정 불필요"),
         ("점검", lambda r: "통과" if not r["fail"] else " · ".join(r["fail"])),
@@ -124,9 +128,9 @@ def parse_et(s):
     return int(datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=ET).timestamp())
 
 
-def run_h3(args, bars):
+def run_h3(args, bars, ma200=None):
     c = cfg()
-    cur, sig = calc.h3_state(bars, c.get("h3_lookback_bars", 120))
+    cur, sig = calc.h3_state(bars, c.get("h3_lookback_bars", 120), ma200=ma200)
     out = {"current": cur, "signals_recent": sig[-3:]}
     if args.side and args.entry_time:
         out["trail"] = calc.h3_trail(bars, parse_et(args.entry_time), args.side, args.prev_sl)
@@ -143,7 +147,8 @@ def fmt_h3(o, price=None):
     L.append(f"H3 20일 최고 {n0(c['hi20'])}{d(c['hi20'])} / 최저 {n0(c['lo20'])}{d(c['lo20'])} · ATR {n0(a)} · 기준 {et(c['last_t'])} 시작 봉")
     for s in o["signals_recent"]:
         L.append(f"- 신호 {et(s['t'] + 14400)} 마감 {s['side']} 종가 {n0(s['close'])} (레벨 {n0(s['level'])}) · SL {n0(s['sl'])} ({s['sl_pct']:.1f}%)"
-                 + (" · SL 7.5% 초과 건너뜀" if s["skip"] else "")
+                 + (f" · SL {calc.H3_MAX_SL_3X:g}% 초과 건너뜀" if s["skip"] else (" · 레버리지 3배 진입" if s.get("lev") == 3 else ""))
+                 + ("" if s.get("ma200_ok") is None else (" · MA200 순방향" if s["ma200_ok"] else " · MA200 역방향(섀도만)"))
                  + f" · 추격 한계 {n0(s['chase_limit'])} · 유효 ~{et(s['valid_until'])}")
     if not o["signals_recent"]:
         L.append("- 신호 기록 없음")
@@ -326,7 +331,7 @@ def main(argv=None):
         print(json.dumps(out, ensure_ascii=False, indent=1) if a.json else fmt_plan(out))
     elif a.cmd == "h3":
         bars = load(ROOT / "output" / "bars_4h.json", []) or []
-        out = run_h3(a, bars)
+        out = run_h3(a, bars, (summary.get("daily") or {}).get("ma200"))
         print(json.dumps(out, ensure_ascii=False, indent=1) if a.json else fmt_h3(out, summary.get("price")))
     elif a.cmd == "verify":
         out = run_verify(load(a.file), summary)

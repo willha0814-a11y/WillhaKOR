@@ -150,10 +150,12 @@ def h3_signal_alert(sg):
     L = [f"⚡ H3 신호 | 20일 {'돌파 롱' if side == '롱' else '이탈 숏'}",
          f"상황: 4H 종가 {_n(sg['close'])}이 20일 {word} {_n(sg['level'])} {'돌파' if side == '롱' else '이탈'}"]
     if sg.get("skip"):
-        L.append("할 일: 진입 안 함 (SL 거리 7.5% 초과 → 건너뜀, 섀도 기록만)")
+        L.append("할 일: 진입 안 함 (SL 거리 12% 초과 → 건너뜀, 섀도 기록만)")
+    elif sg.get("ma200_ok") is False:
+        L.append("할 일: 진입 안 함 (MA200 역방향 → 섀도 기록만)")
     else:
         L.append(f"할 일: 신호 후 4시간 안에 시장가 진입 검토 → \"진입 확인 {side}\" 요청으로 사이즈 확인")
-        L.append(f"주문: 시장가 · SL {_n(sg['sl'])} · TP 없음·트레일링")
+        L.append(f"주문: 시장가 · SL {_n(sg['sl'])} · TP 없음·트레일링" + (" · 앱 레버리지 3배로 변경 후 진입" if sg.get("lev") == 3 else ""))
         L.append(f"추격 금지: {_n(sg['chase_limit'])} {'위' if side == '롱' else '아래'}면 진입하지 않기")
     return "\n".join(L)
 
