@@ -52,6 +52,14 @@ def closes(sym, tries=3):
             ts = res["timestamp"]
             cl = res["indicators"]["quote"][0]["close"]
             rows = [(datetime.fromtimestamp(t, timezone.utc), c) for t, c in zip(ts, cl) if c is not None]
+            # 마지막 봉 종가가 비어 빠진 경우 메타의 최신 정규장 가격으로 보완
+            meta = res.get("meta", {})
+            mp, mt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+            if mp and mt:
+                xtz = ZoneInfo(meta.get("exchangeTimezoneName") or "UTC")
+                mdt = datetime.fromtimestamp(mt, timezone.utc)
+                if not rows or mdt.astimezone(xtz).date() > rows[-1][0].astimezone(xtz).date():
+                    rows.append((mdt, mp))
             return rows or None
         except Exception:  # noqa: BLE001
             time.sleep(1.5 * (i + 1))
