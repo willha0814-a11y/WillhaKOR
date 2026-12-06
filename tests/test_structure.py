@@ -76,3 +76,49 @@ def test_next_run_ts_slots():
     from datetime import datetime
     t = int(datetime(2026, 12, 5, 21, 0, tzinfo=stc.ET).timestamp())
     assert stc.et(stc.next_run_ts(t)) == "12/06 08:30"
+
+
+def test_divergence_tags_zone_double():
+    # 세 번 연속 저점 갱신, 하락 폭은 점점 작아짐 → 더블 강세 다이버전스, RSI 극단(≤30)
+    closes = [100 - i * 3 for i in range(12)]                       # 강한 하락 → RSI 매우 낮음
+    closes += [70, 72, 74, 72, 69, 66.5, 68, 70, 72, 70, 67.5, 65.8, 67, 69, 71, 73]
+    bars = [bar(i * 4 * H, c, c + 0.3, c - 0.3, c) for i, c in enumerate(closes)]
+    d = stc.divergence(bars, window=len(bars))
+    bull = [x for x in d["items"] if x["type"] == "강세"]
+    assert bull and bull[0]["tf"] == "4H" and "zone" in bull[0] and "double" in bull[0]
+
+
+def line_bars(n, hi0, hi_step, lo0, lo_step, vol0=200.0, vol_step=-6.0):
+    """고점은 hi_step, 저점은 lo_step씩 움직이는 지그재그(4봉 주기)."""
+    out = []
+    for i in range(n):
+        hi, lo = hi0 + hi_step * i, lo0 + lo_step * i
+        top = i % 4 == 1
+        bot = i % 4 == 3
+        h = hi if top else hi - (hi - lo) * 0.4
+        l = lo if bot else lo + (hi - lo) * 0.4
+        c = (h + l) / 2
+        out.append(bar(i * 4 * H, c, h, l, c, max(vol0 + vol_step * i, 10)))
+    return out
+
+
+def test_triangle_candidate():
+    bars = line_bars(24, 52000, -60, 48000, 60)
+    atr = 800.0
+    now = bars[-1]["t"] + 4 * H
+    tr4 = [stc.trendline(bars, "H", atr, now, now + 8 * H, 90), stc.trendline(bars, "L", atr, now, now + 8 * H, 90)]
+    tr4 = [t for t in tr4 if t]
+    price = bars[-1]["c"]
+    t = stc.triangle(tr4, bars, atr, price)
+    assert t and t["vol_down"] and t["entrance"] > 0
+    assert t["target_up"] - t["trigger_up"] == t["entrance"] and t["trigger_dn"] - t["target_dn"] == t["entrance"]
+
+
+def test_fib_down_wave():
+    bars = [bar(i * 4 * H, 60000 - i * 100, 60100 - i * 100, 59900 - i * 100, 60000 - i * 100) for i in range(60)]
+    bars += [bar((60 + i) * 4 * H, 54200, 54300, 54100, 54200) for i in range(5)]
+    f = stc.fib_levels(bars, 500.0, [56300])
+    assert f["wave"] == "하락" and f["confirmed"]
+    l618 = next(x for x in f["levels"] if x["ratio"] == 0.618)
+    assert abs(l618["price"] - (f["lo"] + (f["hi"] - f["lo"]) * 0.618)) <= 1
+    assert any(x["confluence"] for x in f["levels"])

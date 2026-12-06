@@ -108,7 +108,12 @@ def trendline(bars, kind, atr, now_s, run_ts, lookback, k=2):
 
 # ---------------- 다이버전스·트랩 ----------------
 
-def divergence(bars, window=40, k=2, min_rsi_gap=2.0):
+def divergence(bars, window=40, k=2, min_rsi_gap=2.0, tf="4H"):
+    """일반 다이버전스(가격 신저점·RSI 고저점 / 가격 신고점·RSI 저고점).
+
+    태그(v2, 기록용): zone = RSI 30 이하(강세)·70 이상(약세) 구간에서 생김,
+    double = 직전 스윙 쌍도 같은 방향 다이버전스(스윙 3개 연속), age = 마지막 스윙 이후 봉 수.
+    """
     rs = rsi_series([b["c"] for b in bars])
     base = len(bars) - window
     out = []
@@ -116,14 +121,23 @@ def divergence(bars, window=40, k=2, min_rsi_gap=2.0):
         sw = [s for s in swings(bars, k) if s[1] == kind and s[0] >= base and rs[s[0]] is not None]
         if len(sw) < 2:
             continue
-        (i1, _, p1, t1), (i2, _, p2, t2) = sw[-2], sw[-1]
+
+        def is_div(a, b):
+            (ia, _, pa, _), (ib, _, pb, _) = a, b
+            if kind == "L":
+                return pb < pa and rs[ib] > rs[ia] + min_rsi_gap
+            return pb > pa and rs[ib] < rs[ia] - min_rsi_gap
+
+        a, b = sw[-2], sw[-1]
+        if not is_div(a, b):
+            continue
+        (i1, _, p1, t1), (i2, _, p2, t2) = a, b
         r1, r2 = rs[i1], rs[i2]
-        if kind == "L" and p2 < p1 and r2 > r1 + min_rsi_gap:
-            out.append({"type": "강세", "p1": round(p1), "p2": round(p2), "t1": t1, "t2": t2,
-                        "rsi1": round(r1, 1), "rsi2": round(r2, 1)})
-        if kind == "H" and p2 > p1 and r2 < r1 - min_rsi_gap:
-            out.append({"type": "약세", "p1": round(p1), "p2": round(p2), "t1": t1, "t2": t2,
-                        "rsi1": round(r1, 1), "rsi2": round(r2, 1)})
+        zone = (min(r1, r2) <= 30) if kind == "L" else (max(r1, r2) >= 70)
+        double = len(sw) >= 3 and is_div(sw[-3], a)
+        out.append({"type": "강세" if kind == "L" else "약세", "tf": tf, "p1": round(p1), "p2": round(p2),
+                    "t1": t1, "t2": t2, "rsi1": round(r1, 1), "rsi2": round(r2, 1),
+                    "zone": zone, "double": double, "age": len(bars) - 1 - i2})
     return {"items": out, "rsi_now": round(rs[-1], 1) if rs and rs[-1] is not None else None}
 
 
@@ -209,9 +223,68 @@ def obstacle_score(bars, level, atr, atrs, vol_med, daily_pts, box, react_bars=6
             "reactions": n_react, "max_react_atr": round(max_size, 2), "vol_x": round(vol_x, 2), "note": note}
 
 
+# ---------------- 삼각수렴 후보·피보나치 (v2, 기록·후보 표시용) ----------------
+
+def triangle(trend4h, bars, atr, price):
+    """4H 저항선 하락 + 지지선 상승 + 둘 다 유효 + 현재가가 두 선 사이 + 거래량 감소 → 삼각수렴 후보.
+
+    트리거 = 두 번째 고점(저항선 B) 위 / 두 번째 저점(지지선 B) 아래 4H 종가, 목표 = 입구 크기(1:1).
+    판정·진입은 분석이 한다(후보 표시만).
+    """
+    res = next((t for t in trend4h if t["kind"] == "저항"), None)
+    sup = next((t for t in trend4h if t["kind"] == "지지"), None)
+    if not (res and sup and atr) or res["status"] != "유효" or sup["status"] != "유효":
+        return None
+    if not (res["slope_per_4h"] < 0 < sup["slope_per_4h"]):
+        return None
+
+    def line(t, x):
+        a, b = t["a"], t["b"]
+        return a["price"] + (b["price"] - a["price"]) * (x - a["t"]) / (b["t"] - a["t"])
+
+    if not (sup["now"] < price < res["now"]):
+        return None
+    start = min(res["a"]["t"], sup["a"]["t"])
+    seg = [b for b in bars if b["t"] >= start]
+    if len(seg) < 8:
+        return None
+    half = len(seg) // 2
+    v1 = sum(b["v"] for b in seg[:half]) / half
+    v2 = sum(b["v"] for b in seg[half:]) / (len(seg) - half)
+    entrance = line(res, start) - line(sup, start)
+    ds = (res["slope_per_4h"] - sup["slope_per_4h"]) / (4 * 3600)  # 폭이 줄어드는 속도($/초, 음수)
+    apex = int(start + entrance / -ds) if ds < 0 else None
+    up, dn = res["b"]["price"], sup["b"]["price"]
+    return {
+        "start_t": start, "entrance": round(entrance), "entrance_atr": round(entrance / atr, 1),
+        "vol_ratio": round(v2 / v1, 2) if v1 else None, "vol_down": bool(v1 and v2 < 0.85 * v1),
+        "trigger_up": up, "target_up": round(up + entrance), "trigger_dn": dn, "target_dn": round(dn - entrance),
+        "apex_t": apex, "width_now": res["now"] - sup["now"],
+    }
+
+
+def fib_levels(bars, atr, levels, lookback=120, ratios=(0.382, 0.5, 0.618)):
+    """20일(4H 120봉) 최고·최저를 한 파동으로 보고 되돌림 레벨. 최근 2봉 안에 극값이면 '파동 미확정'."""
+    seg = bars[-lookback:]
+    if len(seg) < 20 or not atr:
+        return None
+    ih = max(range(len(seg)), key=lambda i: seg[i]["h"])
+    il = min(range(len(seg)), key=lambda i: seg[i]["l"])
+    hi, lo = seg[ih]["h"], seg[il]["l"]
+    down = il > ih  # 고점 뒤에 저점 = 하락 파동 → 위로 되돌림
+    last_ext = max(ih, il)
+    out = []
+    for r in ratios:
+        p = lo + (hi - lo) * r if down else hi - (hi - lo) * r
+        near = [lv for lv in levels if abs(lv - p) <= 0.3 * atr]
+        out.append({"ratio": r, "price": round(p), "confluence": [round(x) for x in near]})
+    return {"wave": "하락" if down else "상승", "hi": round(hi), "lo": round(lo), "hi_t": seg[ih]["t"],
+            "lo_t": seg[il]["t"], "confirmed": last_ext < len(seg) - 2, "levels": out}
+
+
 # ---------------- 종합 ----------------
 
-def compute(done4, cd, atr4, price, now_s, above, below, daily):
+def compute(done4, cd, atr4, price, now_s, above, below, daily, c1h=None):
     """모니터에서 호출. done4 = 마감 4H 봉, cd = 일봉(마지막은 진행 중일 수 있음)."""
     out = {"ok": False}
     if not atr4 or len(done4) < 30:
@@ -228,6 +301,9 @@ def compute(done4, cd, atr4, price, now_s, above, below, daily):
     out["trend_1d"] = [x for x in (trendline(dly, "H", atr_d, now_s, run_ts, 120, k=3),
                                    trendline(dly, "L", atr_d, now_s, run_ts, 120, k=3)) if x] if atr_d else []
     out["divergence_4h"] = divergence(done4)
+    h1 = [c for c in (c1h or []) if c["t"] + 3600 <= now_s]
+    out["divergence_1h"] = divergence(h1, window=60, tf="1H") if len(h1) > 30 else {"items": [], "rsi_now": None}
+    out["divergence_1d"] = divergence(dly, window=60, tf="일봉") if len(dly) > 30 else {"items": [], "rsi_now": None}
     lv = [("요약 레벨", l["price"]) for l in (above[:3] + below[:3])]
     if daily.get("box_low"):
         lv += [("박스 하단", daily["box_low"]), ("박스 상단", daily["box_high"])]
@@ -239,6 +315,8 @@ def compute(done4, cd, atr4, price, now_s, above, below, daily):
     out["obstacles_above"] = [obstacle_score(done4, l, atr4, atrs, vol_med, daily_pts, box) for l in above[:3]]
     out["obstacles_below"] = [obstacle_score(done4, l, atr4, atrs, vol_med, daily_pts, box) for l in below[:3]]
     out["vol_median_4h"] = round(vol_med, 1)
+    out["triangle"] = triangle(out["trend_4h"], done4, atr4, price)
+    out["fib"] = fib_levels(done4, atr4, [l["price"] for l in above + below])
     out["next_run_et"] = et(run_ts)
     out["ok"] = True
     return out
@@ -255,10 +333,14 @@ def render(st, price, atr4):
                      f" · 다음 실행 {t['next_run']:,} · {t['status']}")
         if not st.get(key):
             L.append(f"- {tf} 추세선: 스윙 부족")
-    dv = st["divergence_4h"]
-    L.append("- 4H 다이버전스(RSI14 " + (f"{dv['rsi_now']}" if dv["rsi_now"] is not None else "-") + "): " + (
-        " / ".join(f"{d['type']} {et(d['t1'])} {d['p1']:,}(RSI {d['rsi1']}) → {et(d['t2'])} {d['p2']:,}(RSI {d['rsi2']})"
-                   for d in dv["items"]) or "없음"))
+    for key, tf in (("divergence_4h", "4H"), ("divergence_1h", "1H"), ("divergence_1d", "일봉")):
+        dv = st.get(key)
+        if dv is None:
+            continue
+        tags = lambda d: ("·RSI극단" if d.get("zone") else "") + ("·더블" if d.get("double") else "")
+        L.append(f"- {tf} 다이버전스(RSI14 " + (f"{dv['rsi_now']}" if dv["rsi_now"] is not None else "-") + "): " + (
+            " / ".join(f"{d['type']}{tags(d)} {et(d['t1'])} {d['p1']:,}(RSI {d['rsi1']}) → {et(d['t2'])} {d['p2']:,}(RSI {d['rsi2']})"
+                       for d in dv["items"]) or "없음"))
     L.append("- 트랩(최근 4H 3개): " + (" / ".join(f"{x['type']} {x['level']:,}({x['name']}, {et(x['t'])} 봉, 꼬리 {x['wick_atr']}×ATR)"
                                            for x in st["traps"]) or "없음"))
 
@@ -268,6 +350,18 @@ def render(st, price, atr4):
                 + f"[반응{p['반응']}·크기{p['크기']}·두께{p['두께']}·TF{p['TF']}·거래량{p['거래량']}·소진{p['소진']}]")
     L.append("- 장애물 점수 위: " + (" / ".join(ob(x) for x in st["obstacles_above"]) or "없음"))
     L.append("- 장애물 점수 아래: " + (" / ".join(ob(x) for x in st["obstacles_below"]) or "없음"))
+    tr = st.get("triangle")
+    if tr:
+        L.append(f"- 삼각수렴 후보(4H): 입구 {tr['entrance']:,}({tr['entrance_atr']}×ATR) · 거래량 {'감소' if tr['vol_down'] else '감소 아님'}(후반/전반 {tr['vol_ratio']})"
+                 f" · 위 트리거 4H 종가 > {tr['trigger_up']:,} → 목표 {tr['target_up']:,} / 아래 트리거 < {tr['trigger_dn']:,} → 목표 {tr['target_dn']:,}"
+                 + (f" · 꼭짓점 {et(tr['apex_t'])}" if tr.get("apex_t") else ""))
+    else:
+        L.append("- 삼각수렴 후보(4H): 없음")
+    fb = st.get("fib")
+    if fb:
+        lv = " / ".join(f"{x['ratio']} {x['price']:,}({(x['price'] - price) / atr4:+.1f}×ATR)"
+                        + (f"·레벨 겹침 {','.join(f'{c:,}' for c in x['confluence'])}" if x["confluence"] else "") for x in fb["levels"])
+        L.append(f"- 피보 되돌림(20일 {fb['wave']} 파동 {fb['hi']:,}↔{fb['lo']:,}{'' if fb['confirmed'] else ' · 파동 미확정'}): {lv}")
     L.append(f"- (4H 거래량 중앙값 {st['vol_median_4h']:,} · 점수: 강≥8 중4~7 약≤3 · 자동값, 판단은 분석에서)")
     return L
 
