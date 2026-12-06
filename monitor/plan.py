@@ -158,7 +158,7 @@ def fmt_h3(o, price=None):
 
 TYPES = {"close_4h_above", "close_4h_below", "price_above", "price_below", "funding_above", "funding_below"}
 PLAN_KEYS = {"scenario", "side", "order", "entry", "sl", "tp1", "tp2", "qty", "margin", "risk", "rr",
-             "app", "invalid", "chase", "as_of", "note"}
+             "app", "invalid", "chase", "as_of", "note", "leverage"}
 KINDS = {"진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고"}
 HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (손으로 고쳐도 됨)
 # type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
@@ -166,6 +166,7 @@ HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 · situation: 상황 · action: 할 일 (텔레그램 문구)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
+# preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
 """
 
 
@@ -194,6 +195,8 @@ def validate_alerts(items):
             errs.append(f"{tag}: level은 숫자")
         if "once" in a and not isinstance(a["once"], bool):
             errs.append(f"{tag}: once는 true/false")
+        if "preview" in a and not isinstance(a["preview"], bool):
+            errs.append(f"{tag}: preview는 true/false")
         if a.get("kind") and a["kind"] not in KINDS:
             errs.append(f"{tag}: kind는 {sorted(KINDS)} 중 하나")
         extra = set(a.get("plan") or {}) - PLAN_KEYS
@@ -219,6 +222,8 @@ def dump_alerts(items, now_s=None):
         if a.get("note"):
             L.append(f"    note: {q(a['note'])}")
         L.append(f"    once: {q(a.get('once', True))}")
+        if "preview" in a:
+            L.append(f"    preview: {q(a['preview'])}")
         if a.get("plan"):
             L.append("    plan:")
             for k, v in a["plan"].items():
