@@ -109,9 +109,20 @@ def main():
         assert any("45k" in m or "45,000" in m for m in m2), m2
         s3, m3 = mn.run(NOW + 1800, fake, sent.append)
         assert not any("45,000" in m for m in m3), "once 알림이 반복됨"
+        # 뉴스: 첫 실행은 기록만, 다음 실행에 새 큰 뉴스가 오면 발송·요약에 기록
+        def nf(_feeds, t=[]):  # noqa: B006
+            return t, []
+        nf.__defaults__[0].append({"id": "a", "title": "Exchange hacked, $900M drained from hot wallet", "link": "",
+                                   "source": "CoinDesk", "ts": NOW + 1700, "macro": False})
+        mn.run(NOW + 2700, fake, sent.append, news_fetch=nf)
+        nf.__defaults__[0].append({"id": "b", "title": "SEC sues Binance, charges founder with fraud", "link": "",
+                                   "source": "Reuters", "ts": NOW + 3000, "macro": False})
+        s4, m4 = mn.run(NOW + 3600, fake, sent.append, news_fetch=nf)
+        assert sum("BTC" in m and "SEC sues" in m for m in m4) == 1, m4
+        assert s4["news_recent"][-1]["src"] == "Reuters"
         md = (tmp / "output" / "summary.md").read_text(encoding="utf-8")
         snaps = (tmp / "data" / "snapshots.csv").read_text(encoding="utf-8").splitlines()
-        assert len(snaps) == 4
+        assert len(snaps) == 6
         print(md)
         print("--- 보낸 알림 ---")
         print("\n".join(sent))

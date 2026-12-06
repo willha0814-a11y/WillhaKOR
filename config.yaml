@@ -30,3 +30,15 @@ funding_pct:
   p90: 0.0179
   p95: 0.0268
   p99: 0.0513
+# 뉴스 속보 알림 (monitor/news.py) — 변동성 키울 만한 BTC·거시 뉴스만 텔레그램 발송
+news:
+  enabled: true
+  min_score: 4                 # 이 점수 이상만 발송 (올리면 더 적게, 내리면 더 많이)
+  quiet_min_score: 6           # 수면 시간(quiet_hours_et)에는 이 점수 이상만
+  strong_score: 6              # 이 이상은 🚨 '영향 매우 큼' + 할 일 표시
+  max_age_minutes: 90          # 이보다 오래된 기사는 무시
+  max_per_run: 3               # 15분 1회 최대 발송 수
+  max_per_day: 10              # 24시간 최대 발송 수
+  story_cooldown_hours: 12     # 같은 사건 재발송 금지 시간
+  move_pct: 1.5                # 1시간 가격 ±1.5% 이상이면 +1점
+  move_big_pct: 3              # ±3% 이상이면 +2점

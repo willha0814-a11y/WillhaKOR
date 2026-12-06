@@ -13,6 +13,7 @@ from . import calc
 from . import plan as pl
 from . import fetch as fx
 from . import indicators as ind
+from . import news as nw
 from . import structure as stc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,7 +64,7 @@ def snap_ago(snaps, now_s, hours):
     return best
 
 
-def run(now_s=None, fetcher=fx, send=al.telegram):
+def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     now_s = now_s or int(time.time())
     DATA.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
@@ -211,6 +212,16 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         state["h3_last_sig"] = h3_sig[-1]["t"]
         sg = h3_sig[-1]
         msgs.append(al.h3_signal_alert(sg))
+    # 뉴스 속보 (실제 실행에서만. 테스트의 가짜 fetcher는 news_fetch를 넘길 때만)
+    news_cfg, news_errors = cfg.get("news") or {}, []
+    if news_cfg.get("enabled") and (news_fetch or fetcher is fx):
+        open1h = next((c["o"] for c in c1h if c["t"] >= now_s - 3600), None)
+        try:
+            nm, news_errors = nw.run(state, now_s, news_cfg, price, pct(price, open1h),
+                                     al.in_quiet_hours(now_s, cfg.get("quiet_hours_et")), news_fetch or nw.fetch_all)
+            msgs += nm
+        except Exception as ex:  # noqa: BLE001
+            news_errors = [f"뉴스({ex})"]
     if done4:
         state["last_4h_t_seen"] = done4[-1]["t"]
     state["last_run"] = now_s
@@ -243,6 +254,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
         "options": walls, "flows": flows, "h3": h3, "structure": struct, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "news_recent": (state.get("news") or {}).get("sent", [])[-8:], "news_errors": news_errors,
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
@@ -327,6 +339,8 @@ def render_md(s, b4, c1h, b30):
     L.append("## 알림")
     L.append("- 대기 중: " + (" / ".join(f"{a['id']}({a['type']} {a['level']:,})" for a in s["active_alerts"]) or "없음"))
     L.append("- 최근 발송: " + (" / ".join(f"{et(a['t'])} {a['msg']}" for a in s["alert_log"]) or "없음"))
+    if s.get("news_recent"):
+        L.append("- 최근 뉴스 속보: " + " / ".join(f"{et(n['t'])} [{n.get('src', '')}] {n['title'][:80]}" for n in s["news_recent"][-5:]))
     if s["errors"]:
         L.append("- 조회 실패: " + ", ".join(s["errors"]))
     return "\n".join(L) + "\n"
