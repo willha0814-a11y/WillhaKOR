@@ -1,27 +1,68 @@
-# 알림 목록 — Claude 분석 결과의 "alerts.yaml 교체안"을 통째로 붙여넣으면 됩니다
+# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (손으로 고쳐도 됨)
 # type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
 #       funding_above / funding_below (Deribit 펀딩 %/8h)
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
-# plan: (선택) 있으면 텔레그램에 매매안을 같이 보냄
-#   scenario, side, order, entry, sl, tp1, tp2, qty, margin, risk, rr, app(앱 입력가), invalid(무효 조건), chase(추격 금지), as_of(분석 시각)
+# kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 · situation: 상황 · action: 할 일 (텔레그램 문구)
+# plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
+generated_ts: 1796521317            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/05 20:41"
 alerts:
-  - id: trapfail-41700
-    type: close_4h_below
-    level: 41700
-    note: "베어트랩 실패(4H 종가 41.7k 하회) → 롱* 성립 조건 무효, 신규 롱 금지"
-    once: true
-  - id: breakout-43400
+  - id: "rebreak-45340"
     type: close_4h_above
-    level: 43400
-    note: "43.4k 4H 종가 돌파 → 42.0~43.4k 리테스트 롱* 재평가(44.0k 장애물 확인)"
+    level: 45340
+    kind: "재평가"
+    situation: "4H 종가가 저항 45.0~45.3k(45,340) 돌파 시"
+    action: "44.0~44.4k 리테스트 롱* 성립 검토 · 다음 분석 대기, 46,000 위 추격 금지"
     once: true
-  - id: lowbreak-40800
+  - id: "trapfail-41600"
+    type: close_4h_below
+    level: 41600
+    kind: "재평가"
+    situation: "4H 종가가 베어트랩 지지 41.7~41.9k 하회(41,600) 시"
+    action: "롱* 성립 조건 무효 · 신규 롱 금지, 다음 분석 대기"
+    once: true
+  - id: "lowbreak-40800"
     type: price_below
     level: 40800
-    note: "40,811 신저점 재이탈 → 추세 지속, 추격 금지"
+    kind: "재평가"
+    situation: "가격이 신저점 40,811 재이탈 시"
+    action: "하락 추세 지속 · 숏 추격 금지, 다음 분석 대기"
     once: true
-  - id: trendline-45000
-    type: price_above
-    level: 45000
-    note: "4H 하락 추세선(약 44.5~44.7k)·45k 풋 벽 도달 → 재평가"
+  - id: "h3-long-65627"
+    type: close_4h_above
+    level: 65627
+    kind: "H3 신호"
+    situation: "4H 종가가 20일 최고가 65,627 돌파 시"
+    action: "신호 후 4시간 안에 시장가 진입 검토 · SL 7.5% 초과면 건너뜀(현재 ATR 기준 건너뜀)"
     once: true
+    plan:
+      scenario: "[H3] 20일 돌파 롱"
+      side: "롱"
+      order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
+      entry: 65627
+      sl: 60657
+      qty: 0.0014
+      margin: 18.38
+      risk: 7.16
+      invalid: "4H 마감 후 4시간 경과"
+      chase: "68,112 위면 진입 금지"
+      as_of: "12/05 20:38"
+  - id: "h3-short-40811"
+    type: close_4h_below
+    level: 40811
+    kind: "H3 신호"
+    situation: "4H 종가가 20일 최저가 40,811 이탈 시"
+    action: "신호 후 4시간 안에 시장가 진입 검토 · SL 7.5% 초과면 건너뜀(현재 ATR 기준 건너뜀)"
+    once: true
+    plan:
+      scenario: "[H3] 20일 이탈 숏"
+      side: "숏"
+      order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
+      entry: 40811
+      sl: 45781
+      qty: 0.0014
+      margin: 11.43
+      risk: 7.08
+      invalid: "4H 마감 후 4시간 경과"
+      chase: "38,326 아래면 진입 금지"
+      as_of: "12/05 20:38"
