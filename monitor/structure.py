@@ -97,7 +97,7 @@ def trendline(bars, kind, atr, now_s, run_ts, lookback, k=2):
     broken_between = crosses(a, b)
     broken_after = next((bars[i]["t"] for i in range(ib + 1, len(bars))
                          if (bars[i]["c"] - at(bars[i]["t"])) * s > tol), None)
-    status = "무효(두 점 사이 관통)" if broken_between else (f"돌파됨({et(broken_after)} 봉)" if broken_after else "유효")
+    status = "무효(두 점 사이 관통)" if broken_between else (f"{'돌파됨' if kind == 'H' else '이탈됨'}({et(broken_after)} 봉)" if broken_after else "유효")
     return {
         "kind": "저항" if kind == "H" else "지지",
         "a": {"t": ta, "price": round(pa)}, "b": {"t": tb, "price": round(pb)},

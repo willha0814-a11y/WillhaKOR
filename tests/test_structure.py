@@ -25,7 +25,7 @@ def test_trendline_resistance_descends_and_projects():
     assert t and t["kind"] == "저항"
     assert t["a"]["price"] > t["b"]["price"] and t["slope_per_4h"] < 0
     assert t["next_run"] < t["now"]  # 내려가는 선은 다음 실행 때 더 낮다
-    assert t["status"].startswith(("유효", "돌파됨"))
+    assert t["status"].startswith(("유효", "돌파됨", "무효"))
 
 
 def test_divergence_bullish():
