@@ -8,11 +8,14 @@ import math
 LEVERAGE = 5
 FEE_PCT = 0.02            # 왕복 수수료 가정(%), 2027-01-01 이후 새 수수료 확인 전 0.10(=0.05%/회×2)
 SLIP_PCT = 0.1            # SL 슬리피지(%), 저유동성·돌파 추격 0.2
-LIQ_PCT = 15.0            # 예상 청산가 거리(%) ≈ 진입 × 0.85 / 1.15
+MAINT_PCT = 5.0           # 유지증거금(%), 앱 실측
+LIQ_PCT = 15.0            # 5배 예상 청산가 거리(%) ≈ 진입 × 0.85 / 1.15
+H3_MAX_SL_5X = 7.5        # H3 SL 거리 ≤7.5% → 5배
+H3_MAX_SL_3X = 12.0       # H3 SL 거리 7.5~12% → 3배(격리, 1회 위험 동일), 초과면 건너뜀 (v13.5)
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
 RR_MIN = {"정규": 2.5, "탐색": 2.0}
-RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "정규": 2.0}
+RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "규칙 외 역추세": 0.5, "정규": 2.0}  # 탐색 = v13.5부터 섀도 기록용
 HOLD_DAYS = {"H3": 7, "default": 3}   # 펀딩 비용 추정용 평균 보유일
 
 
@@ -70,27 +73,42 @@ def applied_risk_pct(grade, capital, peak_capital, confirmed_group=False,
 
 # ---------------- 규모 ----------------
 
-def size(capital, risk_pct, entry, sl, margin_cap_pct, slip_pct=SLIP_PCT, fee_pct=FEE_PCT):
+def size(capital, risk_pct, entry, sl, margin_cap_pct, slip_pct=SLIP_PCT, fee_pct=FEE_PCT, leverage=LEVERAGE):
     sl_pct = pct_dist(entry, sl)
     eff = sl_pct + fee_pct + slip_pct
     notional = capital * risk_pct / 100 / (eff / 100)
-    margin = notional / LEVERAGE
+    margin = notional / leverage
     cap = capital * margin_cap_pct / 100
     capped = margin > cap
     if capped:
-        margin, notional = cap, cap * LEVERAGE
+        margin, notional = cap, cap * leverage
     qty = math.floor(notional / entry * 1e4) / 1e4
     notional = qty * entry
     loss = notional * eff / 100
     return {
-        "sl_pct": sl_pct, "eff_pct": eff, "notional": notional, "margin": notional / LEVERAGE,
-        "margin_pct": notional / LEVERAGE / capital * 100, "qty": qty, "loss": loss,
+        "sl_pct": sl_pct, "eff_pct": eff, "notional": notional, "margin": notional / leverage,
+        "margin_pct": notional / leverage / capital * 100, "leverage": leverage, "qty": qty, "loss": loss,
         "risk_pct_actual": loss / capital * 100, "capped": capped,
     }
 
 
-def liq_price(entry, side):
-    return entry * (1 - LIQ_PCT / 100) if side_sign(side) > 0 else entry * (1 + LIQ_PCT / 100)
+def liq_pct(leverage=LEVERAGE):
+    """격리 예상 청산가 거리(%) ≈ 100/레버리지 − 유지증거금. 5배 15%, 3배 28.3%."""
+    return 100 / leverage - MAINT_PCT
+
+
+def liq_price(entry, side, leverage=LEVERAGE):
+    d = liq_pct(leverage)
+    return entry * (1 - d / 100) if side_sign(side) > 0 else entry * (1 + d / 100)
+
+
+def h3_leverage(sl_pct):
+    """H3 SL 거리 → 쓸 레버리지(5 또는 3), 12% 초과면 None(건너뜀)."""
+    if sl_pct <= H3_MAX_SL_5X:
+        return LEVERAGE
+    if sl_pct <= H3_MAX_SL_3X:
+        return 3
+    return None
 
 
 # ---------------- 손익비·기준 EV ----------------
@@ -164,9 +182,15 @@ def win_rate_se(n, p=0.5):
 def checks(grade, side, entry, sl, tp1, atr, ev, sz):
     """규칙 위반 항목 목록(빈 목록이면 통과)."""
     bad = []
+    lev = sz.get("leverage", LEVERAGE)
     if grade == "H3":
-        if sz["sl_pct"] > 7.5:
-            bad.append("H3 SL 거리 >7.5% → 건너뜀")
+        need = h3_leverage(sz["sl_pct"])
+        if need is None:
+            bad.append(f"H3 SL 거리 >{H3_MAX_SL_3X:g}% → 건너뜀")
+        elif lev > need:
+            bad.append(f"H3 SL 거리 >{H3_MAX_SL_5X:g}% → 레버리지 {need}배 필요")
+        if liq_pct(lev) < 2 * sz["sl_pct"]:
+            bad.append("청산가 거리 < SL 거리×2")
         return bad
     sl_d, need = abs(entry - sl), max(atr or 0, entry * 0.01)
     if sl_d < need - 1e-9:
@@ -180,7 +204,7 @@ def checks(grade, side, entry, sl, tp1, atr, ev, sz):
             bad.append("TP1이 SL 거리 3배 초과")
     if grade in RR_MIN and ev.get("rr") is not None and ev["rr"] < RR_MIN[grade]:
         bad.append(f"가중 손익비 {ev['rr']:.2f} < {RR_MIN[grade]}")
-    if LIQ_PCT < 2 * sz["sl_pct"]:
+    if liq_pct(lev) < 2 * sz["sl_pct"]:
         bad.append("청산가 거리 < SL 거리×2")
     return bad
 
@@ -209,10 +233,12 @@ def atr_series(bars, period=14):
     return out
 
 
-def h3_state(bars4, lookback=120, max_sl_pct=7.5, period=14):
+def h3_state(bars4, lookback=120, max_sl_pct=H3_MAX_SL_3X, period=14, ma200=None):
     """완성 4H 봉 목록 → 현재 20일 범위와 신호 목록.
 
     신호: 마감 종가 > 직전 lookback개 봉 최고가(롱) / < 최저가(숏).
+    lev = 쓸 레버리지(SL ≤7.5% 5배, 7.5~12% 3배), skip = 12% 초과(건너뜀).
+    ma200(일봉, 선택)을 주면 ma200_ok = 순방향(롱은 종가>MA200, 숏은 종가<MA200)만 실전(v13.5).
     """
     done = [b for b in bars4 if b.get("done", True)]
     atrs = atr_series(done, period)
@@ -229,6 +255,8 @@ def h3_state(bars4, lookback=120, max_sl_pct=7.5, period=14):
         sig.append({
             "t": b["t"], "side": side, "close": b["c"], "level": hi if s > 0 else lo, "atr": a,
             "sl": sl, "sl_pct": pct_dist(b["c"], sl), "skip": pct_dist(b["c"], sl) > max_sl_pct,
+            "lev": None if pct_dist(b["c"], sl) > max_sl_pct else h3_leverage(pct_dist(b["c"], sl)),
+            "ma200_ok": None if not ma200 else ((b["c"] > ma200) if s > 0 else (b["c"] < ma200)),
             "chase_limit": b["c"] + s * a, "valid_until": b["t"] + 4 * 3600 + 4 * 3600,
         })
     cur = None
