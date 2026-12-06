@@ -82,6 +82,15 @@ Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Cl
 - "결과 저장" 단계에서 permission 오류: **Settings → Actions → General → Workflow permissions**에서 **Read and write permissions** 선택 후 저장
 - 60일 동안 저장소에 변화가 없으면 GitHub가 자동 실행을 끕니다(이 프로그램은 15분마다 기록을 저장하므로 보통 해당 없음)
 
+### 뉴스 속보 알림 (`monitor/news.py`)
+15분마다 무료 뉴스 피드(CoinDesk·Cointelegraph·The Block·Decrypt·Bitcoin Magazine·Google 뉴스)를 읽고,
+시장을 크게 흔들 만한 것만 골라 텔레그램으로 보낸다. API 키·추가 비용 없음.
+- 점수 = 제목 키워드(해킹·파산·규제 소송·ETF 승인/거절·금리 결정·정부 매도·대량 청산 등) + 여러 매체 동시 보도 + 1시간 가격 급변
+- `config.yaml`의 `news:`에서 조절: 알림이 많으면 `min_score`를 5로, 적으면 3으로. 끄려면 `enabled: false`
+- 수면 시간(`quiet_hours_et`)에는 `quiet_min_score`(기본 6) 이상만 발송
+- 점수만 확인(발송 안 함): `python -m monitor.news`
+- 보낸 뉴스는 `output/summary.md` 알림 칸 '최근 뉴스 속보'에도 남아 정기 분석에서 참고
+
 ### Claude 분석용 계산 도구 (`monitor/plan.py`)
 인터넷 없이 저장소 파일(`output/summary.json`, `output/bars_4h.json`, `config.yaml`)만 읽습니다.
 - `python -m monitor.plan plan 입력.json` — 시나리오별 수량·증거금·청산가·가중 손익비·p1·기준 EV(펀딩 비용 반영)·필터 점검
