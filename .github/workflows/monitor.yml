@@ -63,9 +63,9 @@ jobs:
           if [ -n "$DELAY" ]; then
             wait=$DELAY
           else
-            next=$(( (now / 900 + 1) * 900 + 20 ))   # 다음 15분 정각 + 20초
-            wait=$(( next - now - 45 ))               # 새 실행이 뜨는 데 걸리는 시간(약 45초) 감안
-            [ $wait -lt 0 ] && wait=0
+            next=$(( (now / 900 + 1) * 900 + 20 ))   # 다음 15분 정각 + 20초에 요청 → 새 실행은 정각 뒤에 시작
+            wait=$(( next - now ))
+            [ $wait -lt 300 ] && wait=$(( wait + 900 ))   # 정각 직전에 시작한 실행이면 그 다음 정각으로(같은 15분에 두 번 실행 방지)
           fi
           echo "다음 실행까지 ${wait}초 대기"
           sleep $wait
