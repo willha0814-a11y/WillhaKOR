@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-06T03:04:46+00:00",
- "generated_et": "12/05 22:04",
- "price": 43632.1,
+ "generated_utc": "2026-12-06T03:14:55+00:00",
+ "generated_et": "12/05 22:14",
+ "price": 44002.72,
  "price_time_et": "12/05 22:00",
  "range_24h": [
   40810.66,
   45340.02
  ],
- "range_24h_pct": 10.380797623767807,
- "move_4h_pct": 1.4193846512879915,
+ "range_24h_pct": 10.293363682972311,
+ "move_4h_pct": 2.280861690886371,
  "atr4": 2413.6662172014576,
- "atr4_pct": 5.531858923135622,
+ "atr4_pct": 5.485265949926408,
  "daily": {
   "ma20": 58740.672,
   "ma50": 69746.489,
@@ -22,22 +22,13 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 43902,
-   "low": 43838,
-   "high": 43965,
-   "touches": 2,
+   "price": 44624,
+   "low": 43965,
+   "high": 45340,
+   "touches": 4,
    "kinds": "H",
    "last": 1796515200,
-   "round": true
-  },
-  {
-   "price": 45138,
-   "low": 44937,
-   "high": 45340,
-   "touches": 2,
-   "kinds": "H",
-   "last": 1796486400,
-   "round": true
+   "round": false
   },
   {
    "price": 50001,
@@ -65,6 +56,15 @@
    "kinds": "H",
    "last": 1796385600,
    "round": false
+  },
+  {
+   "price": 55057,
+   "low": 55004,
+   "high": 55111,
+   "touches": 2,
+   "kinds": "HL",
+   "last": 1796313600,
+   "round": true
   }
  ],
  "levels_below": [
@@ -96,24 +96,24 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.041854,
+ "funding_8h_pct": -0.041062,
  "funding_bucket": "≤p1",
- "oi_usd": 976700870,
+ "oi_usd": 976983210,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.2497013187443442,
-   "price_chg": -0.25398233325407693,
-   "type": "가격↓OI↓"
+   "oi_chg": -0.22086598113513212,
+   "price_chg": 0.5932807842133236,
+   "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": -1.4032086599704563,
-   "price_chg": 0.4880217041837609,
+   "oi_chg": -1.3747067727273854,
+   "price_chg": 1.3415875560223167,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -21.209999999999127,
- "dvol": 95.74,
- "dvol_chg_24h_pct": -8.914470554657028,
+ "basis_usd": -14.510000000002037,
+ "dvol": 95.13,
+ "dvol_chg_24h_pct": -9.494814955760633,
  "fear_greed": [
   {
    "value": 8,
@@ -274,7 +274,7 @@
      "price": 52686
     },
     "slope_per_4h": -614,
-    "now": 46684,
+    "now": 46658,
     "next_run": 45084,
     "next_run_t": 1796563800,
     "status": "무효(두 점 사이 관통)"
@@ -290,7 +290,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 39992,
+    "now": 39983,
     "next_run": 39427,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -308,7 +308,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60554,
+    "now": 60553,
     "next_run": 60479,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -324,7 +324,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63045,
+    "now": 63049,
     "next_run": 63273,
     "next_run_t": 1796563800,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -352,46 +352,28 @@
    },
    {
     "type": "위 트랩(불트랩)",
-    "level": 43902,
+    "level": 44624,
     "name": "요약 레벨",
     "t": 1796486400,
-    "wick_atr": 0.43
+    "wick_atr": 0.13
    }
   ],
   "obstacles_above": [
    {
-    "price": 43902,
-    "score": 5,
+    "price": 44624,
+    "score": 6,
     "grade": "중",
     "pts": {
      "반응": 0,
      "크기": 0,
-     "두께": 0,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 2
-    },
-    "tests": 1,
-    "reactions": 0,
-    "max_react_atr": 0,
-    "vol_x": 16.25,
-    "note": ""
-   },
-   {
-    "price": 45138,
-    "score": 8,
-    "grade": "강",
-    "pts": {
-     "반응": 1,
-     "크기": 2,
-     "두께": 1,
+     "두께": 2,
      "TF": 1,
      "거래량": 2,
      "소진": 1
     },
     "tests": 2,
-    "reactions": 1,
-    "max_react_atr": 1.07,
+    "reactions": 0,
+    "max_react_atr": 0,
     "vol_x": 16.25,
     "note": ""
    },
@@ -411,6 +393,24 @@
     "reactions": 0,
     "max_react_atr": 0,
     "vol_x": 8.1,
+    "note": ""
+   },
+   {
+    "price": 50730,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 0,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 1
+    },
+    "tests": 2,
+    "reactions": 1,
+    "max_react_atr": 1.49,
+    "vol_x": 11.75,
     "note": ""
    }
   ],
@@ -506,7 +506,6 @@
  },
  "flags": [
   "고변동",
-  "표본 밖",
   "펀딩≤p5",
   "공탐≤15"
  ],
