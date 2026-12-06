@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-06T06:30:30+00:00",
- "generated_et": "12/06 01:30",
- "price": 43897,
- "price_time_et": "12/06 01:30",
+ "generated_utc": "2026-12-06T06:45:32+00:00",
+ "generated_et": "12/06 01:45",
+ "price": 43714.09,
+ "price_time_et": "12/06 01:45",
  "range_24h": [
   40810.66,
   45340.02
  ],
- "range_24h_pct": 10.31815386017266,
- "move_4h_pct": 0.46199656575001136,
+ "range_24h_pct": 10.361327434701245,
+ "move_4h_pct": 0.0433915633160975,
  "atr4": 2358.9222016870676,
- "atr4_pct": 5.373766320448021,
+ "atr4_pct": 5.39625141844899,
  "daily": {
   "ma20": 58740.672,
   "ma50": 69746.489,
@@ -69,9 +69,9 @@
  ],
  "levels_below": [
   {
-   "price": 43719,
-   "low": 43719,
-   "high": 43719,
+   "price": 43651,
+   "low": 43651,
+   "high": 43651,
    "touches": 1,
    "kinds": "L",
    "last": 1796529600,
@@ -105,24 +105,24 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.029536,
+ "funding_8h_pct": -0.028821,
  "funding_bucket": "≤p1",
- "oi_usd": 964942370,
+ "oi_usd": 963557190,
  "oi_change": {
   "1h": {
-   "oi_chg": -1.3251726593048074,
-   "price_chg": -0.12990824519214517,
+   "oi_chg": -1.1168230416166436,
+   "price_chg": -0.515944179441441,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -1.4505949833968024,
-   "price_chg": 0.3515975054408482,
-   "type": "가격↑OI↓"
+   "oi_chg": -1.5920631882191283,
+   "price_chg": -0.06654748623786677,
+   "type": "가격↓OI↓"
   }
  },
- "basis_usd": -17.459999999999127,
- "dvol": 93.12,
- "dvol_chg_24h_pct": -8.283266029744896,
+ "basis_usd": -17.599999999998545,
+ "dvol": 93.34,
+ "dvol_chg_24h_pct": -8.066581306017929,
  "fear_greed": [
   {
    "value": 8,
@@ -283,7 +283,7 @@
      "price": 52686
     },
     "slope_per_4h": -614,
-    "now": 46158,
+    "now": 46119,
     "next_run": 45084,
     "next_run_t": 1796563800,
     "status": "무효(두 점 사이 관통)"
@@ -299,7 +299,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 39806,
+    "now": 39793,
     "next_run": 39427,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -317,7 +317,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60529,
+    "now": 60527,
     "next_run": 60479,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -333,7 +333,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63120,
+    "now": 63125,
     "next_run": 63273,
     "next_run_t": 1796563800,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -354,17 +354,17 @@
   "traps": [
    {
     "type": "위 트랩(불트랩)",
-    "level": 43719,
+    "level": 43651,
     "name": "요약 레벨",
     "t": 1796486400,
-    "wick_atr": 0.52
+    "wick_atr": 0.55
    },
    {
     "type": "위 트랩(불트랩)",
-    "level": 43719,
+    "level": 43651,
     "name": "요약 레벨",
     "t": 1796500800,
-    "wick_atr": 0.1
+    "wick_atr": 0.13
    },
    {
     "type": "아래 트랩(베어트랩)",
@@ -432,7 +432,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 43719,
+    "price": 43651,
     "score": 5,
     "grade": "중",
     "pts": {
@@ -554,9 +554,7 @@
  ],
  "news_recent": [],
  "news_errors": [
-  "CoinDesk(HTTPError)",
-  "Google 뉴스(HTTPError)",
-  "Google 뉴스(거시)(ReadTimeout)"
+  "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
   {
