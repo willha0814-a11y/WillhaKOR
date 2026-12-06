@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-06T06:15:31+00:00",
- "generated_et": "12/06 01:15",
- "price": 44000.63,
- "price_time_et": "12/06 01:15",
+ "generated_utc": "2026-12-06T06:30:30+00:00",
+ "generated_et": "12/06 01:30",
+ "price": 43897,
+ "price_time_et": "12/06 01:30",
  "range_24h": [
   40810.66,
   45340.02
  ],
- "range_24h_pct": 10.293852610746695,
- "move_4h_pct": 0.6991625840225169,
+ "range_24h_pct": 10.31815386017266,
+ "move_4h_pct": 0.46199656575001136,
  "atr4": 2358.9222016870676,
- "atr4_pct": 5.361110060667467,
+ "atr4_pct": 5.373766320448021,
  "daily": {
   "ma20": 58740.672,
   "ma50": 69746.489,
@@ -105,24 +105,24 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.030128000000000002,
+ "funding_8h_pct": -0.029536,
  "funding_bucket": "≤p1",
- "oi_usd": 965292760,
+ "oi_usd": 964942370,
  "oi_change": {
   "1h": {
-   "oi_chg": -1.4430940480381627,
-   "price_chg": 0.3821997531545662,
-   "type": "가격↑OI↓"
+   "oi_chg": -1.3251726593048074,
+   "price_chg": -0.12990824519214517,
+   "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -1.4148097105169621,
-   "price_chg": 0.588502898736265,
+   "oi_chg": -1.4505949833968024,
+   "price_chg": 0.3515975054408482,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": 0.0900000000037835,
- "dvol": 93.04,
- "dvol_chg_24h_pct": -8.362060474736522,
+ "basis_usd": -17.459999999999127,
+ "dvol": 93.12,
+ "dvol_chg_24h_pct": -8.283266029744896,
  "fear_greed": [
   {
    "value": 8,
@@ -283,7 +283,7 @@
      "price": 52686
     },
     "slope_per_4h": -614,
-    "now": 46196,
+    "now": 46158,
     "next_run": 45084,
     "next_run_t": 1796563800,
     "status": "무효(두 점 사이 관통)"
@@ -299,7 +299,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 39820,
+    "now": 39806,
     "next_run": 39427,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -317,7 +317,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60531,
+    "now": 60529,
     "next_run": 60479,
     "next_run_t": 1796563800,
     "status": "유효"
@@ -333,7 +333,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63114,
+    "now": 63120,
     "next_run": 63273,
     "next_run_t": 1796563800,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -554,7 +554,9 @@
  ],
  "news_recent": [],
  "news_errors": [
-  "CoinDesk(HTTPError)"
+  "CoinDesk(HTTPError)",
+  "Google 뉴스(HTTPError)",
+  "Google 뉴스(거시)(ReadTimeout)"
  ],
  "active_alerts": [
   {
