@@ -1,12 +1,25 @@
 name: BTC monitor
 
+# 실행 방식 (2026-12-05 변경):
+#  GitHub 예약 실행(schedule)이 몇 시간씩 누락되는 일이 있어, 실행이 끝날 때마다
+#  다음 15분 정각(:00·:15·:30·:45) 직후까지 기다렸다가 자기 자신을 다시 실행한다(이어 달리기).
+#  - schedule은 이어 달리기가 끊겼을 때 다시 살리는 예비용으로 남겨 둔다.
+#  - 동시 실행 그룹 덕분에 실행 중 1개 + 대기 1개까지만 존재 → 이어 달리기가 겹쳐도 하나로 합쳐진다.
+#  - 멈추려면: 저장소에 .github/STOP_CHAIN 파일을 만든다(내용 상관없음). 지우고 Actions에서 수동 실행하면 다시 시작.
+#  - 공개 저장소라 Actions 사용 시간은 무료(대기 시간 포함).
 on:
   schedule:
-    - cron: "*/15 * * * *"   # 15분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
-  workflow_dispatch: {}        # Actions 탭에서 수동 실행 버튼
+    - cron: "*/15 * * * *"   # 예비용 (누락이 잦음)
+  workflow_dispatch:
+    inputs:
+      chain_delay:
+        description: "다음 실행까지 대기 초(비우면 다음 15분 정각 직후, 시험용)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write            # 자기 자신을 다시 실행(workflow_dispatch)하는 데 필요
 
 concurrency:
   group: btc-monitor
@@ -15,7 +28,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,11 +37,13 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: 수집·계산·알림
+        if: github.ref == 'refs/heads/main'     # 다른 브랜치 시험 실행에서는 알림·저장 안 함
         run: python -m monitor.main
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: 결과 저장
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "btc-monitor-bot"
           git config user.email "btc-monitor-bot@users.noreply.github.com"
@@ -36,3 +51,27 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "update $(date -u +%Y-%m-%dT%H:%MZ)" -q
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: 다음 실행 이어 달리기
+        if: always()                 # 위 단계가 실패해도 이어 달리기는 끊지 않는다
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELAY: ${{ github.event.inputs.chain_delay }}
+        run: |
+          git fetch -q origin main && git show origin/main:.github/STOP_CHAIN >/dev/null 2>&1 \
+            && { echo "STOP_CHAIN 있음 → 이어 달리기 중지"; exit 0; }
+          now=$(date -u +%s)
+          if [ -n "$DELAY" ]; then
+            wait=$DELAY
+          else
+            next=$(( (now / 900 + 1) * 900 + 20 ))   # 다음 15분 정각 + 20초
+            wait=$(( next - now - 45 ))               # 새 실행이 뜨는 데 걸리는 시간(약 45초) 감안
+            [ $wait -lt 0 ] && wait=0
+          fi
+          echo "다음 실행까지 ${wait}초 대기"
+          sleep $wait
+          for i in 1 2 3; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/monitor.yml/dispatches" -f ref=main \
+              && { echo "다음 실행 요청 완료"; exit 0; }
+            sleep 10
+          done
+          echo "다음 실행 요청 실패(예비 schedule에 의존)"; exit 1

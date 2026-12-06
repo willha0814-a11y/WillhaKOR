@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: btc-monitor          # 모니터와 같은 그룹 → 동시에 push하지 않음
+  group: sector-data          # 모니터와 다른 그룹(모니터 이어 달리기 대기열과 섞이지 않게). push 충돌은 pull --rebase 재시도로 처리
   cancel-in-progress: false
 
 jobs:
