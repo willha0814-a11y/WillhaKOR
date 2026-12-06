@@ -87,8 +87,9 @@ def main():
 
     # 2) 전체 흐름 (임시 폴더에서)
     tmp = Path(tempfile.mkdtemp())
-    for f in ("config.yaml", "alerts.yaml"):
-        shutil.copy(mn.ROOT / f, tmp / f)
+    shutil.copy(mn.ROOT / "config.yaml", tmp / "config.yaml")
+    # 실제 alerts.yaml은 분석마다 바뀌므로 테스트 전용 고정 파일을 쓴다
+    shutil.copy(Path(__file__).resolve().parent / "fixtures" / "alerts_test.yaml", tmp / "alerts.yaml")
     old = (mn.ROOT, mn.DATA, mn.OUT)
     mn.ROOT, mn.DATA, mn.OUT = tmp, tmp / "data", tmp / "output"
     sent = []
@@ -118,6 +119,11 @@ def main():
         print("ALL TESTS PASSED")
     finally:
         mn.ROOT, mn.DATA, mn.OUT = old
+
+
+def test_full_flow():
+    """pytest용: 지표 단위 검사 + 가짜 데이터 전체 흐름(수집→계산→알림→요약)."""
+    main()
 
 
 if __name__ == "__main__":

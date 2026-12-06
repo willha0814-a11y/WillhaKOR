@@ -221,7 +221,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram):
         [{k: (round(b[k], 1) if k in "ohlcv" else b[k]) for k in ("t", "o", "h", "l", "c", "v")} for b in done4]),
         encoding="utf-8")
     (OUT / "bars_1h.json").write_text(json.dumps(
-        [{k: (round(c[k], 1) if k in "ohlcv" else c[k]) for k in ("t", "o", "h", "l", "c", "v")} for c in c1h]),
+        [{k: (round(c[k], 1) if k in "ohlcv" else c[k]) for k in ("t", "o", "h", "l", "c", "v")}
+         for c in c1h if c["t"] + 3600 <= now_s]),  # 마감된 1H 봉만 → 1시간에 한 번만 바뀜(저장소 용량)
         encoding="utf-8")
     (DATA / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     summary = {

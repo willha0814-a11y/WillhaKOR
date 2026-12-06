@@ -1,0 +1,28 @@
+# 테스트 전용 고정 알림 (tests/test_core.py가 사용). 실제 alerts.yaml과 별개이며 분석이 바꾸지 않는다.
+# 알림 목록 — Claude 분석 결과의 "alerts.yaml 교체안"을 통째로 붙여넣으면 됩니다
+# type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
+#       funding_above / funding_below (Deribit 펀딩 %/8h)
+# once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
+# plan: (선택) 있으면 텔레그램에 매매안을 같이 보냄
+#   scenario, side, order, entry, sl, tp1, tp2, qty, margin, risk, rr, app(앱 입력가), invalid(무효 조건), chase(추격 금지), as_of(분석 시각)
+alerts:
+  - id: trapfail-41700
+    type: close_4h_below
+    level: 41700
+    note: "베어트랩 실패(4H 종가 41.7k 하회) → 롱* 성립 조건 무효, 신규 롱 금지"
+    once: true
+  - id: breakout-43400
+    type: close_4h_above
+    level: 43400
+    note: "43.4k 4H 종가 돌파 → 42.0~43.4k 리테스트 롱* 재평가(44.0k 장애물 확인)"
+    once: true
+  - id: lowbreak-40800
+    type: price_below
+    level: 40800
+    note: "40,811 신저점 재이탈 → 추세 지속, 추격 금지"
+    once: true
+  - id: trendline-45000
+    type: price_above
+    level: 45000
+    note: "4H 하락 추세선(약 44.5~44.7k)·45k 풋 벽 도달 → 재평가"
+    once: true
