@@ -1,5 +1,5 @@
 {
- "ts": 1796608831,
+ "ts": 1796612432,
  "etf": {
   "last": {
    "date": "2026-12-04",
@@ -37,16 +37,16 @@
   "streak": -2
  },
  "exch": {
-  "date": "2026-12-05",
-  "net_btc": -2170,
-  "net7_btc": 64100,
-  "z30": -0.41,
-  "inflow_btc": 79739,
-  "inflow_x30": 2.72
+  "date": "2026-12-06",
+  "net_btc": -345204,
+  "net7_btc": -279758,
+  "z30": -42.39,
+  "inflow_btc": 24173,
+  "inflow_x30": 0.78
  },
  "okx": {
-  "funding_8h_pct": -0.00114335591873,
-  "ls_ratio": 2.27,
+  "funding_8h_pct": -0.00068806643262,
+  "ls_ratio": 2.36,
   "ls_ratio_7d_ago": 3.41
  },
  "errors": []
