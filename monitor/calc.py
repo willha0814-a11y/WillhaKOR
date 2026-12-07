@@ -11,10 +11,11 @@ SLIP_PCT = 0.1            # SL 슬리피지(%), 저유동성·돌파 추격 0.2
 LIQ_PCT = 15.0            # 예상 청산가 거리(%) ≈ 진입 × 0.85 / 1.15
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
-RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5}
-RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "재량": 1.0, "정규": 2.0, "단기": 0.5}  # 재량 = 규칙 외(v13.8.1 용어)
-HOLD_DAYS = {"H3": 7, "단기": 1.5, "default": 3}   # 펀딩 비용 추정용 평균 보유일
+RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5, "S3": 1.8}  # S3 TP = 2R(수수료·슬리피지 차감 후 약 1.9)
+RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "재량": 1.0, "정규": 2.0, "단기": 0.5, "S3": 0.5}  # 재량 = 규칙 외(v13.8.1 용어)
+HOLD_DAYS = {"H3": 7, "단기": 1.5, "S3": 2, "default": 3}   # 펀딩 비용 추정용 평균 보유일
 SHORT_SL_MIN_PCT, SHORT_SL_MAX_PCT = 1.0, 2.5   # 단기(S1) SL 거리 범위(%): 로빈후드 TP·SL 최소 1% 제약, 1H ATR 기준은 분석이 판단
+S3_SL_MIN_PCT, S3_SL_MAX_PCT = 2.0, 6.0   # S3 SL = max(2%, 4H ATR), 6% 초과면 건너뜀(short.md)
 
 
 def side_sign(side):
@@ -185,6 +186,16 @@ def win_rate_se(n, p=0.5):
 def checks(grade, side, entry, sl, tp1, atr, ev, sz):
     """규칙 위반 항목 목록(빈 목록이면 통과)."""
     bad = []
+    if grade == "S3":
+        if sz["sl_pct"] < S3_SL_MIN_PCT - 0.05:
+            bad.append(f"S3 SL {sz['sl_pct']:.2f}% < {S3_SL_MIN_PCT}%")
+        if sz["sl_pct"] > S3_SL_MAX_PCT + 1e-9:
+            bad.append(f"S3 SL {sz['sl_pct']:.2f}% > {S3_SL_MAX_PCT}% → 건너뜀")
+        if ev.get("rr") is not None and ev["rr"] < RR_MIN["S3"]:
+            bad.append(f"S3 손익비 {ev['rr']:.2f} < {RR_MIN['S3']}")
+        if LIQ_PCT < 2 * sz["sl_pct"]:
+            bad.append("청산가 거리 < SL 거리×2")
+        return bad
     if grade == "단기":
         if sz["sl_pct"] < SHORT_SL_MIN_PCT - 1e-9:
             bad.append(f"단기 SL {sz['sl_pct']:.2f}% < {SHORT_SL_MIN_PCT}%")
