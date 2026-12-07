@@ -71,7 +71,8 @@ alerts:
 
 type 종류: `close_4h_above`, `close_4h_below`, `price_above`, `price_below`, `funding_above`, `funding_below`
 텔레그램 알림은 `종류 | 시나리오` / `상황` / `할 일` / (진입 관련만) `주문`·`사이즈: 증거금 $ / 5배` 형식입니다.
-`kind`(진입 검토·보유 정리·보유 관리·재평가·H3 신호), `situation`(상황), `action`(할 일)을 적으면 그대로 쓰고, 없으면 type·level·note로 만듭니다.
+`kind`(진입 검토·보유 정리·보유 관리·재평가·H3 신호·단기), `situation`(상황), `action`(할 일)을 적으면 그대로 쓰고, 없으면 type·level·note로 만듭니다.
+단기(S1, 🔵) 항목에 `announce: true`를 넣으면 다음 모니터 실행(15분 안)에 '🔵 단기 | 새 주문안'(지정가·SL·TP·증거금·유효 시간)을 한 번 바로 보냅니다. 요약 `## 단기 (1H)`에 1H ATR·EMA20·RSI·48시간 스윙 고·저점이 있습니다.
 Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Claude에게 "alerts.yaml로 만들어줘"라고 하면 바로 붙여넣을 수 있게 만들어 줍니다.
 
 ### 멈추기 / 다시 켜기
@@ -81,6 +82,24 @@ Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Cl
 - 실행이 빨간 X: 실행 기록을 눌러 빨간 단계 내용을 캡처해서 Claude에게 보내 주세요
 - "결과 저장" 단계에서 permission 오류: **Settings → Actions → General → Workflow permissions**에서 **Read and write permissions** 선택 후 저장
 - 60일 동안 저장소에 변화가 없으면 GitHub가 자동 실행을 끕니다(이 프로그램은 15분마다 기록을 저장하므로 보통 해당 없음)
+
+### 텔레그램 알림 양식과 예고 (`monitor/preview.py`)
+모든 알림은 `제목 / 현재: 가격 / 상황 / 할 일 / (주문·사이즈) / (시각 ET)` 순서. 뉴스 속보만 기존 형식.
+- ⏳ 예고(무음): 4H 종가 확정형 알림의 레벨을 30분봉 종가가 0.2×ATR 넘게 넘으면 4H 마감 전에 알림. 진입 금지·준비만
+  - 대상: 보유 정리(항상) · 진입 검토(탐색 제외) · H3(섀도 제외). 재평가 제외. alerts.yaml `preview: true/false`로 개별 지정 가능
+  - 레벨당 1회, 하루 최대 6건(보유 정리는 예외)
+- ✖ 예고 종료(무음): 예고 후 4H 종가가 미확정이면. 확정이면 기존 확정 알림(소리)이 감
+- 수면 시간(ET 23~07시): 예고·예고 종료는 안 보내고 🌙 밤사이 요약(07시 이후 첫 실행)에 모음. 보유 정리 예고만 소리 있게 발송
+- 설정: `config.yaml`의 `preview:` (끄려면 `enabled: false`)
+
+### 뉴스 속보 알림 (`monitor/news.py`)
+15분마다 무료 뉴스 피드(CoinDesk·Cointelegraph·The Block·Decrypt·Bitcoin Magazine·Google 뉴스)를 읽고,
+시장을 크게 흔들 만한 것만 골라 텔레그램으로 보낸다. API 키·추가 비용 없음.
+- 점수 = 제목 키워드(해킹·파산·규제 소송·ETF 승인/거절·금리 결정·정부 매도·대량 청산 등) + 여러 매체 동시 보도 + 1시간 가격 급변
+- `config.yaml`의 `news:`에서 조절: 알림이 많으면 `min_score`를 5로, 적으면 3으로. 끄려면 `enabled: false`
+- 수면 시간(`quiet_hours_et`)에는 `quiet_min_score`(기본 6) 이상만 발송
+- 점수만 확인(발송 안 함): `python -m monitor.news`
+- 보낸 뉴스는 `output/summary.md` 알림 칸 '최근 뉴스 속보'에도 남아 정기 분석에서 참고
 
 ### Claude 분석용 계산 도구 (`monitor/plan.py`)
 인터넷 없이 저장소 파일(`output/summary.json`, `output/bars_4h.json`, `config.yaml`)만 읽습니다.

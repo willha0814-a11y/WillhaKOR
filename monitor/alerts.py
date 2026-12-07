@@ -80,7 +80,8 @@ def context_lines(ctx):
     return L
 
 
-KIND_ICON = {"진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠"}
+KIND_ICON = {"진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠",
+             "단기": "🔵"}
 LEVERAGE = 5
 
 
@@ -115,11 +116,14 @@ def order_lines(plan):
     elif plan.get("entry") and plan.get("sl") and not plan.get("tp1"):
         o.append("TP 없음·트레일링")
     if o and plan.get("entry"):
+        if str(plan.get("scenario", "")).startswith("[단기]") and plan.get("tp1") and not plan.get("tp2"):
+            o = [x.replace("(30%)", "(전량)") for x in o]
         L.append("주문: " + " · ".join(o))
     if plan.get("app"):
         L.append(f"앱 입력가: {plan['app']}")
     if plan.get("margin"):
-        L.append(f"사이즈: 증거금 ${_n(plan['margin'])} / {LEVERAGE}배")
+        lev = plan.get("leverage") or (3 if "3배" in str(plan.get("order", "")) else LEVERAGE)
+        L.append(f"사이즈: 증거금 ${_n(plan['margin'])} / {lev}배")
     return L
 
 
@@ -134,9 +138,37 @@ def format_alert(r, ctx):
     action = r.get("action") or r.get("note") or plan.get("order") or "다음 분석 확인"
     L = [f"{KIND_ICON[kind]} {kind} | {title}", f"상황: {situation}", f"할 일: {action}"]
     L += order_lines(plan)
-    if plan.get("chase") and kind in ("진입 검토", "H3 신호"):
+    if plan.get("chase") and kind in ("진입 검토", "H3 신호", "단기"):
         L.append(f"추격 금지: {plan['chase']}")
     return "\n".join(L)
+
+
+def short_announcements(rules, state, now_s):
+    """단기(kind 단기, announce: true) 새 주문안을 모니터 다음 실행에 1회 바로 보냄.
+
+    분석이 alerts.yaml에 쓴 단기 주문안을 사용자가 텔레그램에서 곧바로 지정가로 걸 수 있게 한다.
+    조건 충족 알림(체결·무효화 등)과는 별개이며, 같은 id는 다시 보내지 않는다.
+    """
+    sent = state.setdefault("short_announced", [])
+    out = []
+    for r in rules or []:
+        rid = r.get("id")
+        if r.get("kind") != "단기" or not r.get("announce") or not rid or rid in sent:
+            continue
+        plan = r.get("plan") or {}
+        L = [f"🔵 단기 | 새 주문안 · {plan.get('scenario') or rid}"]
+        if r.get("situation"):
+            L.append(f"상황: {r['situation']}")
+        L.append(f"할 일: {r.get('action') or plan.get('order') or '앱에 지정가·SL·TP 동시 설정'}")
+        L += order_lines(plan)
+        if plan.get("invalid"):
+            L.append(f"유효: {plan['invalid']}")
+        if plan.get("chase"):
+            L.append(f"추격 금지: {plan['chase']}")
+        out.append("\n".join(L))
+        sent.append(rid)
+    state["short_announced"] = sent[-50:]
+    return out
 
 
 def warn(title, situation, action):
@@ -201,7 +233,7 @@ def system_alerts(ctx, state, now_s, cfg):
             r1 = ctx.get("rsi1h")
             push(f"rsi_{side}", "\n".join([
                 f"🔔 RSI 극단 | 15분 RSI {r15:.0f}{' (과매도)' if side == 'low' else ' (과매수)'} · 레벨 {nl['price']:,} 근접",
-                f"상황: 현재 {ctx['price']:,.0f} · 레벨까지 {nl['dist_atr']:+.1f}×ATR(터치 {nl['touches']}회)"
+                f"상황: 레벨까지 {nl['dist_atr']:+.1f}×ATR(터치 {nl['touches']}회)"
                 + (f" · 1H RSI {r1:.0f}" if r1 is not None else ""),
                 "할 일: 차트 확인(지지·저항 반응, 다이버전스) · 미리 건 주문·SL 확인 · 추격 금지, 매매는 분석 기준으로",
             ]))
@@ -219,7 +251,7 @@ def system_alerts(ctx, state, now_s, cfg):
     return msgs
 
 
-def telegram(text):
+def telegram(text, silent=False):
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not token or not chat:
         print("[telegram 미설정] " + text.replace("\n", " | "))
@@ -227,7 +259,7 @@ def telegram(text):
     try:
         r = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat, "text": text, "disable_web_page_preview": True},
+            json={"chat_id": chat, "text": text, "disable_web_page_preview": True, "disable_notification": bool(silent)},
             timeout=15,
         )
         ok = r.ok and r.json().get("ok")

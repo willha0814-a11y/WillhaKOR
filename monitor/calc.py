@@ -14,9 +14,10 @@ H3_MAX_SL_5X = 7.5        # H3 SL 거리 ≤7.5% → 5배
 H3_MAX_SL_3X = 12.0       # H3 SL 거리 7.5~12% → 3배(격리, 1회 위험 동일), 초과면 건너뜀 (v13.5)
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
-RR_MIN = {"정규": 2.5, "탐색": 2.0}
-RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "규칙 외 역추세": 0.5, "정규": 2.0}  # 탐색 = v13.5부터 섀도 기록용
-HOLD_DAYS = {"H3": 7, "default": 3}   # 펀딩 비용 추정용 평균 보유일
+RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5}
+RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "규칙 외 역추세": 0.5, "정규": 2.0, "단기": 0.5}  # 탐색 = v13.5부터 섀도 기록용
+HOLD_DAYS = {"H3": 7, "단기": 1.5, "default": 3}   # 펀딩 비용 추정용 평균 보유일
+SHORT_SL_MIN_PCT, SHORT_SL_MAX_PCT = 1.0, 2.5   # 단기(S1) SL 거리 범위(%): 로빈후드 TP·SL 최소 1% 제약, 1H ATR 기준은 분석이 판단
 
 
 def side_sign(side):
@@ -167,6 +168,26 @@ def evaluate(side, entry, sl, tp1=None, tp2=None, slip_pct=SLIP_PCT, fee_pct=FEE
     return out
 
 
+def evaluate_single(side, entry, sl, tp, slip_pct=SLIP_PCT, fee_pct=FEE_PCT,
+                    funding_8h_pct=None, funding_q=None, hold_days=1.5):
+    """단기(S1): TP 1개(전량)·SL. 손익비 = 순수익%÷실효 위험%, p = SL÷(SL+TP), EV(R)."""
+    s = side_sign(side)
+    sl_pct = pct_dist(entry, sl)
+    if (sl - entry) * s >= 0:
+        raise ValueError("SL이 진입가의 잘못된 쪽에 있음")
+    t = (tp - entry) * s / entry * 100
+    if t <= 0:
+        raise ValueError("TP 방향 오류")
+    eff = sl_pct + fee_pct + slip_pct
+    fund = expected_funding_pct(side, funding_8h_pct, funding_q, hold_days)
+    p = sl_pct / (sl_pct + t)
+    r_win, r_loss = (t - fee_pct) / sl_pct, eff / sl_pct
+    ev = p * r_win - (1 - p) * r_loss
+    return {"sl_pct": sl_pct, "tp1_pct": t, "tp2_pct": t, "rr": (t - fee_pct) / eff, "p1": p, "p2": None,
+            "ev_R": ev, "funding_cost_pct": fund, "funding_cost_R": fund / sl_pct,
+            "ev_net_R": ev - fund / sl_pct, "cost_R": (fee_pct + slip_pct) / sl_pct}
+
+
 def group_ev(n, mean_R, base_ev):
     """그룹 EV 추정 = (n × 실측 평균 R + 30 × 기준 EV) ÷ (n + 30)."""
     return (n * mean_R + 30 * base_ev) / (n + 30)
@@ -183,6 +204,16 @@ def checks(grade, side, entry, sl, tp1, atr, ev, sz):
     """규칙 위반 항목 목록(빈 목록이면 통과)."""
     bad = []
     lev = sz.get("leverage", LEVERAGE)
+    if grade == "단기":
+        if sz["sl_pct"] < SHORT_SL_MIN_PCT - 1e-9:
+            bad.append(f"단기 SL {sz['sl_pct']:.2f}% < {SHORT_SL_MIN_PCT}%")
+        if sz["sl_pct"] > SHORT_SL_MAX_PCT + 1e-9:
+            bad.append(f"단기 SL {sz['sl_pct']:.2f}% > {SHORT_SL_MAX_PCT}% → 건너뜀")
+        if ev.get("rr") is not None and ev["rr"] < RR_MIN["단기"]:
+            bad.append(f"단기 손익비 {ev['rr']:.2f} < {RR_MIN['단기']}")
+        if liq_pct(lev) < 2 * sz["sl_pct"]:
+            bad.append("청산가 거리 < SL 거리×2")
+        return bad
     if grade == "H3":
         need = h3_leverage(sz["sl_pct"])
         if need is None:
