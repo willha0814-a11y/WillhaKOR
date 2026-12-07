@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-07T11:30:30+00:00",
- "generated_et": "12/07 06:30",
- "price": 47676.86,
- "price_time_et": "12/07 06:30",
+ "generated_utc": "2026-12-07T11:45:33+00:00",
+ "generated_et": "12/07 06:45",
+ "price": 47756.17,
+ "price_time_et": "12/07 06:45",
  "range_24h": [
   44806.87,
   48736.65
  ],
- "range_24h_pct": 8.242531072725843,
- "move_4h_pct": -0.3547795758153005,
+ "range_24h_pct": 8.228842472082663,
+ "move_4h_pct": -0.1890207059601523,
  "atr4": 2020.394433235575,
- "atr4_pct": 4.237683507755282,
+ "atr4_pct": 4.230645868870085,
  "daily": {
   "ma20": 57819.35799999999,
   "ma50": 69046.6712,
@@ -105,29 +105,29 @@
    "round": true
   }
  ],
- "funding_8h_pct": -0.008796,
+ "funding_8h_pct": -0.008456,
  "funding_bucket": "≤p5",
- "oi_usd": 885994740,
+ "oi_usd": 882712820,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.9291658227611577,
-   "price_chg": -0.4045079955296016,
-   "type": "가격↓OI↓"
+   "oi_chg": -0.845496938425927,
+   "price_chg": 0.3957921203164183,
+   "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": -3.830351303950952,
-   "price_chg": -1.087610033795905,
-   "type": "가격↓OI↓"
+   "oi_chg": -4.069397061714497,
+   "price_chg": 0.001402979761500056,
+   "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -5.871600791907139,
-   "price_chg": 5.886222557827048,
+   "oi_chg": -6.155629278125396,
+   "price_chg": 5.872140713053731,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -12.230000000003201,
- "dvol": 81.48,
- "dvol_chg_24h_pct": -10.37289627103728,
+ "basis_usd": -9.299999999995634,
+ "dvol": 81.34,
+ "dvol_chg_24h_pct": -10.526894731052682,
  "fear_greed": [
   {
    "value": 6,
@@ -251,7 +251,7 @@
      "price": 47268
     },
     "slope_per_4h": -452,
-    "now": 44614,
+    "now": 44585,
     "next_run": 44389,
     "next_run_t": 1796650200,
     "status": "돌파됨(12/06 19:00 봉)"
@@ -267,7 +267,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 38232,
+    "now": 38219,
     "next_run": 38124,
     "next_run_t": 1796650200,
     "status": "유효"
@@ -285,7 +285,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60322,
+    "now": 60320,
     "next_run": 60307,
     "next_run_t": 1796650200,
     "status": "유효"
@@ -301,7 +301,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63753,
+    "now": 63759,
     "next_run": 63797,
     "next_run_t": 1796650200,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -483,7 +483,7 @@
  "short": {
   "ok": true,
   "atr1h": 758.5513828446725,
-  "atr1h_pct": 1.5910263025809008,
+  "atr1h_pct": 1.5883840409410397,
   "ema20_1h": 46995.4196401484,
   "rsi1h": 58.3250566303477,
   "hi24": 48736.65,
@@ -506,10 +506,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796596229,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
-  },
   {
    "t": 1796607932,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 5)"
@@ -537,15 +533,13 @@
   {
    "t": 1796640333,
    "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
+  },
+  {
+   "t": 1796643933,
+   "msg": "🚨 BTC 속보 [영향 매우 큼] · 금리/거시 지표 (점수 6)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796558432,
-   "title": "Fed expected to raise rates as US hiring stalls",
-   "src": "Antigua News",
-   "score": 4
-  },
   {
    "t": 1796574634,
    "title": "Trump Demands Fed Make ‘Giant’ Rate Cut Ahead of Expected Hike",
@@ -586,6 +580,12 @@
    "t": 1796622332,
    "title": "FACT FOCUS: Trump claims there 'is no real inflation,' demands Fed cut rates",
    "src": "Greenwich Time",
+   "score": 6
+  },
+  {
+   "t": 1796643933,
+   "title": "Jobs report may resurface Fed debate over health of US labor market but won't stop rate hike",
+   "src": "TradingView",
    "score": 6
   }
  ],
