@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-07T12:30:37+00:00",
- "generated_et": "12/07 07:30",
- "price": 47170.97,
- "price_time_et": "12/07 07:30",
+ "generated_utc": "2026-12-07T12:45:37+00:00",
+ "generated_et": "12/07 07:45",
+ "price": 46860.13,
+ "price_time_et": "12/07 07:45",
  "range_24h": [
   45516.17,
   48736.65
  ],
- "range_24h_pct": 6.827249895433575,
- "move_4h_pct": -2.849117092313469,
+ "range_24h_pct": 6.872537485491405,
+ "move_4h_pct": -3.4893070320799358,
  "atr4": 1983.7719737187483,
- "atr4_pct": 4.205493280546803,
+ "atr4_pct": 4.23338982140841,
  "daily": {
   "ma20": 57819.35799999999,
   "ma50": 69046.6712,
@@ -22,8 +22,8 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 47289,
-   "low": 47051,
+   "price": 47219,
+   "low": 46770,
    "high": 47608,
    "touches": 4,
    "kinds": "HL",
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.006827,
+ "funding_8h_pct": -0.006368,
  "funding_bucket": "≤p5",
- "oi_usd": 875356850,
+ "oi_usd": 873776340,
  "oi_change": {
   "1h": {
-   "oi_chg": -1.2006719136955613,
-   "price_chg": -1.0611637921089656,
+   "oi_chg": -1.0123881513355637,
+   "price_chg": -1.8763427575895886,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -2.794056837275505,
-   "price_chg": -2.647733206202185,
+   "oi_chg": -2.8488268244565407,
+   "price_chg": -3.2231396424677095,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -7.060978785744809,
-   "price_chg": 3.2766057134850257,
-   "type": "가격↑OI↓"
+   "oi_chg": -7.211005561214412,
+   "price_chg": -0.3849179017542115,
+   "type": "가격↓OI↓"
   }
  },
- "basis_usd": -19.69000000000233,
- "dvol": 82.68,
- "dvol_chg_24h_pct": -7.6716917922948,
+ "basis_usd": -16.089999999996508,
+ "dvol": 83.45,
+ "dvol_chg_24h_pct": -6.811836962590723,
  "fear_greed": [
   {
    "value": 6,
@@ -242,7 +242,7 @@
      "price": 47268
     },
     "slope_per_4h": -452,
-    "now": 44501,
+    "now": 44472,
     "next_run": 44389,
     "next_run_t": 1796650200,
     "status": "돌파됨(12/06 19:00 봉)"
@@ -258,7 +258,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 38178,
+    "now": 38164,
     "next_run": 38124,
     "next_run_t": 1796650200,
     "status": "유효"
@@ -276,7 +276,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60314,
+    "now": 60313,
     "next_run": 60307,
     "next_run_t": 1796650200,
     "status": "유효"
@@ -292,7 +292,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63775,
+    "now": 63781,
     "next_run": 63797,
     "next_run_t": 1796650200,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -310,16 +310,24 @@
    "items": [],
    "rsi_now": 22.7
   },
-  "traps": [],
+  "traps": [
+   {
+    "type": "위 트랩(불트랩)",
+    "level": 47219,
+    "name": "요약 레벨",
+    "t": 1796601600,
+    "wick_atr": 0.12
+   }
+  ],
   "obstacles_above": [
    {
-    "price": 47289,
-    "score": 4,
+    "price": 47219,
+    "score": 5,
     "grade": "중",
     "pts": {
      "반응": 0,
      "크기": 0,
-     "두께": 1,
+     "두께": 2,
      "TF": 1,
      "거래량": 2,
      "소진": 0
@@ -466,14 +474,15 @@
  "short": {
   "ok": true,
   "atr1h": 746.491284070053,
-  "atr1h_pct": 1.582522649142159,
+  "atr1h_pct": 1.593020087801833,
   "ema20_1h": 47049.75681727713,
   "rsi1h": 58.16000964191939,
   "hi24": 48736.65,
   "lo24": 44806.87,
   "swing_above": [
-   47268,
-   48737
+   46923,
+   46973,
+   47268
   ],
   "swing_below": [
    45910,
@@ -492,10 +501,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796612432,
-   "msg": "🌙 취침 전 점검 (22:00)"
-  },
   {
    "t": 1796622332,
    "msg": "🚨 BTC 속보 [영향 매우 큼] · 금리/트럼프 (점수 6)"
@@ -523,15 +528,13 @@
   {
    "t": 1796646637,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 5)"
+  },
+  {
+   "t": 1796647537,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796574634,
-   "title": "Leonie Fiebig helps Kaysha Love-Powell win a medal in her World Cup bobsled debut with US",
-   "src": "kens5.com",
-   "score": 4
-  },
   {
    "t": 1796589932,
    "title": "Gold Price Outlook: GLD Inflows Rise Ahead of CPI as Trump Urges Rate Cuts",
@@ -573,11 +576,16 @@
    "title": "AM Markets Need to Know: Trump demands Fed rate cuts, Blue Origin raises $10B, and more",
    "src": "TradingView",
    "score": 5
+  },
+  {
+   "t": 1796647537,
+   "title": "Trump Pushes for 'Giant' Rate Cut Days Before Fed Set to Hike Again",
+   "src": "BigGo Finance",
+   "score": 4
   }
  ],
  "news_errors": [
-  "CoinDesk(HTTPError)",
-  "Google 뉴스(HTTPError)"
+  "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
   {
