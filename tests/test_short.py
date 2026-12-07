@@ -16,7 +16,7 @@ def test_short_grade():
     ev2 = calc.evaluate_single("롱", 46000, 45770, 46400)  # SL 0.5% → 미달
     sz2 = calc.size(2000, 0.5, 46000, 45770, 45)
     bad = calc.checks("단기", "롱", 46000, 45770, 46400, 2000, ev2, sz2)
-    assert any("0.8%" in b for b in bad)
+    assert any("1.0%" in b for b in bad)
 
 
 def test_short_plan_and_alert():

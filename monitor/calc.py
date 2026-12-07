@@ -14,7 +14,7 @@ MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
 RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5}
 RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "정규": 2.0, "단기": 0.5}
 HOLD_DAYS = {"H3": 7, "단기": 1, "default": 3}   # 펀딩 비용 추정용 평균 보유일
-SHORT_SL_MIN_PCT, SHORT_SL_MAX_PCT = 0.8, 2.5   # 단기(S1) SL 거리 범위(%), 1H ATR 기준은 분석이 판단
+SHORT_SL_MIN_PCT, SHORT_SL_MAX_PCT = 1.0, 2.5   # 단기(S1) SL 거리 범위(%): 로빈후드 TP·SL 최소 1% 제약, 1H ATR 기준은 분석이 판단
 
 
 def side_sign(side):
