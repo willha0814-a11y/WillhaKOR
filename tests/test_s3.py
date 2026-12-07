@@ -78,8 +78,26 @@ def test_bedtime_and_meta():
     assert 's3_block: "스윙 보유 중"' in txt
 
 
+
+
+def test_plan_grade_s3():
+    """grade 'S3': SL 2~6%·TP 2R 점검(S1의 2.5% 상한을 쓰지 않음)."""
+    from monitor import calc
+    e, sl = 40700, 42807                       # SL 5.18%
+    tp = e - 2 * (sl - e)
+    sz = calc.size(2881.94, 0.25, e, sl, 45, 0.1, 0.02)
+    ev = calc.evaluate_single("숏", e, sl, tp, 0.1, 0.02, None, None, 2)
+    assert calc.checks("S3", "숏", e, sl, tp, 2107, ev, sz) == []
+    sl2 = 43500                                 # 6.9% → 건너뜀
+    sz2 = calc.size(2881.94, 0.25, e, sl2, 45, 0.1, 0.02)
+    ev2 = calc.evaluate_single("숏", e, sl2, e - 2 * (sl2 - e), 0.1, 0.02, None, None, 2)
+    assert any("건너뜀" in b for b in calc.checks("S3", "숏", e, sl2, None, 2107, ev2, sz2))
+    assert calc.RISK_BY_GRADE["S3"] == 0.5
+
+
 if __name__ == "__main__":
     test_signal_and_messages()
     test_run_pending_touch_cancel_block()
     test_bedtime_and_meta()
+    test_plan_grade_s3()
     print("ok")

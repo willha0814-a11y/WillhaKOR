@@ -69,10 +69,10 @@ def run_plan(inp, summary):
         if not lev:
             lev = (calc.h3_leverage(calc.pct_dist(e, sl)) or calc.LEVERAGE) if g == "H3" else calc.LEVERAGE
         sz = calc.size(capital, risk, e, sl, cap, slip, fee, lev)
-        if g == "단기":  # TP 1개(전량): tp1만 쓰고 tp2는 무시
+        if g in ("단기", "S3"):  # TP 1개(전량): tp1만 쓰고 tp2는 무시
             sc = {**sc, "tp2": None}
             ev = calc.evaluate_single(sc["side"], e, sl, sc["tp1"], slip, fee, funding,
-                                      c.get("funding_pct"), calc.HOLD_DAYS["단기"])
+                                      c.get("funding_pct"), calc.HOLD_DAYS[g])
         else:
             ev = calc.evaluate(sc["side"], e, sl, sc.get("tp1"), sc.get("tp2"), slip, fee, funding,
                                c.get("funding_pct"), calc.HOLD_DAYS.get(g, calc.HOLD_DAYS["default"]))
