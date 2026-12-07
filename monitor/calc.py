@@ -9,6 +9,8 @@ LEVERAGE = 5
 FEE_PCT = 0.02            # 왕복 수수료 가정(%), 2027-01-01 이후 새 수수료 확인 전 0.10(=0.05%/회×2)
 SLIP_PCT = 0.1            # SL 슬리피지(%), 저유동성·돌파 추격 0.2
 LIQ_PCT = 15.0            # 예상 청산가 거리(%) ≈ 진입 × 0.85 / 1.15
+LIQ_PCT_BY_LEV = {5: 15.0, 3: 28.3}  # H3 SL 7.5~12%는 3배 격리(롱 ×0.717·숏 ×1.283)
+H3_SL_3X_PCT, H3_SL_MAX_PCT = 7.5, 12.0
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
 RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5, "S3": 1.8}  # S3 TP = 2R(수수료·슬리피지 차감 후 약 1.9)
@@ -72,27 +74,32 @@ def applied_risk_pct(grade, capital, peak_capital, confirmed_group=False,
 
 # ---------------- 규모 ----------------
 
-def size(capital, risk_pct, entry, sl, margin_cap_pct, slip_pct=SLIP_PCT, fee_pct=FEE_PCT):
+def size(capital, risk_pct, entry, sl, margin_cap_pct, slip_pct=SLIP_PCT, fee_pct=FEE_PCT, leverage=LEVERAGE):
     sl_pct = pct_dist(entry, sl)
     eff = sl_pct + fee_pct + slip_pct
     notional = capital * risk_pct / 100 / (eff / 100)
-    margin = notional / LEVERAGE
+    margin = notional / leverage
     cap = capital * margin_cap_pct / 100
     capped = margin > cap
     if capped:
-        margin, notional = cap, cap * LEVERAGE
+        margin, notional = cap, cap * leverage
     qty = math.floor(notional / entry * 1e4) / 1e4
     notional = qty * entry
     loss = notional * eff / 100
     return {
-        "sl_pct": sl_pct, "eff_pct": eff, "notional": notional, "margin": notional / LEVERAGE,
-        "margin_pct": notional / LEVERAGE / capital * 100, "qty": qty, "loss": loss,
+        "sl_pct": sl_pct, "eff_pct": eff, "notional": notional, "margin": notional / leverage,
+        "margin_pct": notional / leverage / capital * 100, "leverage": leverage, "qty": qty, "loss": loss,
         "risk_pct_actual": loss / capital * 100, "capped": capped,
     }
 
 
-def liq_price(entry, side):
-    return entry * (1 - LIQ_PCT / 100) if side_sign(side) > 0 else entry * (1 + LIQ_PCT / 100)
+def liq_pct(leverage=LEVERAGE):
+    return LIQ_PCT_BY_LEV.get(leverage, 100 / leverage - 5.0)
+
+
+def liq_price(entry, side, leverage=LEVERAGE):
+    d = liq_pct(leverage)
+    return entry * (1 - d / 100) if side_sign(side) > 0 else entry * (1 + d / 100)
 
 
 # ---------------- 손익비·기준 EV ----------------
@@ -207,8 +214,13 @@ def checks(grade, side, entry, sl, tp1, atr, ev, sz):
             bad.append("청산가 거리 < SL 거리×2")
         return bad
     if grade == "H3":
-        if sz["sl_pct"] > 7.5:
-            bad.append("H3 SL 거리 >7.5% → 건너뜀")
+        lev = sz.get("leverage", LEVERAGE)
+        if sz["sl_pct"] > H3_SL_MAX_PCT + 1e-9:
+            bad.append(f"H3 SL 거리 >{H3_SL_MAX_PCT:g}% → 건너뜀")
+        elif sz["sl_pct"] > H3_SL_3X_PCT + 1e-9 and lev > 3:
+            bad.append("H3 SL 7.5~12% → 레버리지 3배 필요(leverage 3)")
+        elif liq_pct(lev) < 2 * sz["sl_pct"]:
+            bad.append("청산가 거리 < SL 거리×2")
         return bad
     sl_d, need = abs(entry - sl), max(atr or 0, entry * 0.01)
     if sl_d < need - 1e-9:

@@ -65,7 +65,8 @@ def run_plan(inp, summary):
         cap = calc.MARGIN_CAP[stage]
         slip = sc.get("slip_pct", inp.get("slip_pct", calc.SLIP_PCT))
         e, sl = sc["entry"], sc["sl"]
-        sz = calc.size(capital, risk, e, sl, cap, slip, fee)
+        lev = sc.get("leverage", calc.LEVERAGE)
+        sz = calc.size(capital, risk, e, sl, cap, slip, fee, lev)
         if g in ("단기", "S3"):  # TP 1개(전량): tp1만 쓰고 tp2는 무시
             sc = {**sc, "tp2": None}
             ev = calc.evaluate_single(sc["side"], e, sl, sc["tp1"], slip, fee, funding,
@@ -84,7 +85,7 @@ def run_plan(inp, summary):
             "tp1": sc.get("tp1"), "tp2": sc.get("tp2"), "risk_pct": risk, "dd_pct": dd, "notes": notes,
             "margin_cap_pct": cap, "sl_atr": abs(e - sl) / atr if atr else None,
             **{k: v for k, v in sz.items() if k != "sl_pct"}, **ev,
-            "liq": calc.liq_price(e, sc["side"]), "app": app, "fail": bad,
+            "liq": calc.liq_price(e, sc["side"], lev), "app": app, "fail": bad,
         })
     total = (inp.get("open_risk_usd") or 0)
     limit = capital * max([r["risk_pct"] for r in res] + [0]) / 100

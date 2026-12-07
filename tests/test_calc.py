@@ -64,6 +64,20 @@ def test_checks():
     assert any("SL 최소" in b for b in bad) and any("TP1 거리" in b for b in bad) and any("손익비" in b for b in bad)
 
 
+def test_h3_leverage():
+    # v13.5: H3 SL 7.5~12%는 3배 격리(청산가 ×1.283), 12% 초과만 건너뜀
+    ev = {"rr": None}
+    sz5 = calc.size(2881.94, 0.25, 40811, 44779, 45)
+    assert any("3배 필요" in b for b in calc.checks("H3", "숏", 40811, 44779, None, 1984, ev, sz5))
+    sz3 = calc.size(2881.94, 0.25, 40811, 44779, 45, leverage=3)
+    assert calc.checks("H3", "숏", 40811, 44779, None, 1984, ev, sz3) == []
+    assert abs(sz3["margin"] - sz3["notional"] / 3) < 1e-9
+    assert abs(calc.liq_price(40811, "숏", 3) - 40811 * 1.283) < 1
+    assert abs(calc.liq_price(40000, "롱") - 34000) < 1e-6
+    sz_far = calc.size(2881.94, 0.25, 40000, 45200, 45, leverage=3)
+    assert any("건너뜀" in b for b in calc.checks("H3", "숏", 40000, 45200, None, 1984, ev, sz_far))
+
+
 def bars(n, start=60000, step=0.0, t0=1_700_000_000):
     out, p = [], start
     for i in range(n):
