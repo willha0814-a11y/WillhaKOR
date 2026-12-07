@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-07T16:30:32+00:00",
- "generated_et": "12/07 11:30",
- "price": 47411.03,
- "price_time_et": "12/07 11:30",
+ "generated_utc": "2026-12-07T16:45:29+00:00",
+ "generated_et": "12/07 11:45",
+ "price": 47529.47,
+ "price_time_et": "12/07 11:45",
  "range_24h": [
   45516.17,
   48736.65
  ],
- "range_24h_pct": 6.792680943653837,
- "move_4h_pct": 1.2039615762030387,
+ "range_24h_pct": 6.775754074261722,
+ "move_4h_pct": 1.4567845418522962,
  "atr4": 1986.1693817748971,
- "atr4_pct": 4.189255921617601,
+ "atr4_pct": 4.178816598996153,
  "daily": {
   "ma20": 57819.35799999999,
   "ma50": 69046.6712,
@@ -69,9 +69,9 @@
  ],
  "levels_below": [
   {
-   "price": 47334,
+   "price": 47289,
    "low": 47268,
-   "high": 47400,
+   "high": 47310,
    "touches": 2,
    "kinds": "HL",
    "last": 1796659200,
@@ -105,29 +105,29 @@
    "round": true
   }
  ],
- "funding_8h_pct": -0.007657,
+ "funding_8h_pct": -0.00781,
  "funding_bucket": "≤p5",
- "oi_usd": 822344570,
+ "oi_usd": 804187910,
  "oi_change": {
   "1h": {
-   "oi_chg": -1.3616370149285406,
-   "price_chg": 0.7675467960611915,
-   "type": "가격↑OI↓"
+   "oi_chg": -3.47382428102162,
+   "price_chg": -0.20603599593512767,
+   "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -6.05607644470938,
-   "price_chg": 0.5088507769604123,
+   "oi_chg": -7.964100973482524,
+   "price_chg": 1.4284433878715586,
    "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -13.35121638636414,
-   "price_chg": 1.3400492902503114,
+   "oi_chg": -15.363290330706237,
+   "price_chg": 1.7565565522704496,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -43.049999999995634,
- "dvol": 80.35,
- "dvol_chg_24h_pct": -13.125743323602556,
+ "basis_usd": -19.840000000003783,
+ "dvol": 80.51,
+ "dvol_chg_24h_pct": -12.952751648826888,
  "fear_greed": [
   {
    "value": 6,
@@ -251,7 +251,7 @@
      "price": 47268
     },
     "slope_per_4h": -452,
-    "now": 44049,
+    "now": 44021,
     "next_run": 43937,
     "next_run_t": 1796664600,
     "status": "돌파됨(12/06 19:00 봉)"
@@ -267,7 +267,7 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 37961,
+    "now": 37947,
     "next_run": 37907,
     "next_run_t": 1796664600,
     "status": "유효"
@@ -285,7 +285,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60286,
+    "now": 60284,
     "next_run": 60279,
     "next_run_t": 1796664600,
     "status": "유효"
@@ -301,7 +301,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63863,
+    "now": 63868,
     "next_run": 63884,
     "next_run_t": 1796664600,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -336,10 +336,10 @@
    },
    {
     "type": "아래 트랩(베어트랩)",
-    "level": 47334,
+    "level": 47289,
     "name": "요약 레벨",
     "t": 1796644800,
-    "wick_atr": 0.65
+    "wick_atr": 0.62
    }
   ],
   "obstacles_above": [
@@ -403,7 +403,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 47334,
+    "price": 47289,
     "score": 3,
     "grade": "약",
     "pts": {
@@ -496,7 +496,7 @@
  "short": {
   "ok": true,
   "atr1h": 800.1978530905043,
-  "atr1h_pct": 1.6877883755963627,
+  "atr1h_pct": 1.6835825290930115,
   "ema20_1h": 47005.83181660097,
   "rsi1h": 57.35102260218823,
   "hi24": 48736.65,
@@ -521,10 +521,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796625044,
-   "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
-  },
   {
    "t": 1796630432,
    "msg": "🟡 재평가 | reject-47300"
@@ -552,15 +548,13 @@
   {
    "t": 1796649333,
    "msg": "🔔 RSI 극단 | 15분 RSI 26 (과매도) · 레벨 46,424 근접"
+  },
+  {
+   "t": 1796661929,
+   "msg": "📰 BTC 뉴스 [영향 큼] · ETF 수급/주요 기업 (점수 5)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796589932,
-   "title": "Gold Price Outlook: GLD Inflows Rise Ahead of CPI as Trump Urges Rate Cuts",
-   "src": "Benzinga",
-   "score": 6
-  },
   {
    "t": 1796596229,
    "title": "The Week Ahead: Fed Meeting, US CPI, Broadcom Earnings",
@@ -602,6 +596,12 @@
    "title": "Trump Pushes for 'Giant' Rate Cut Days Before Fed Set to Hike Again",
    "src": "BigGo Finance",
    "score": 4
+  },
+  {
+   "t": 1796661929,
+   "title": "What BlackRock and Coinbase signed up for in Bitcoin’s quantum plan",
+   "src": "Crypto News",
+   "score": 5
   }
  ],
  "news_errors": [
