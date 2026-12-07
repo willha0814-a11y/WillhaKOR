@@ -149,6 +149,12 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         box_pos = "아래 이탈" if r < 0 else "위 이탈" if r > 1 else "하단 1/3" if r < 1 / 3 else "중앙 1/3" if r < 2 / 3 else "상단 1/3"
 
     try:
+        short = short_block(c1h, now_s, price, cfg["atr_period"])
+    except Exception as ex:  # noqa: BLE001
+        short = {"ok": False, "error": f"단기 계산 오류({ex})"}
+        errors.append(f"단기 계산({ex})")
+
+    try:
         struct = stc.compute(done4, cd, atr4, price, now_s, above, below, daily, c1h)
     except Exception as ex:  # noqa: BLE001
         struct = {"ok": False, "error": f"구조 계산 오류({ex})"}
@@ -211,6 +217,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     fired_now = {rid for rid, t in (state.get("fired") or {}).items() if t == now_s}
     pv.note_confirmed(state, now_s, cfg, [m.split("\n")[0].split("| ", 1)[-1] for m in fired_msgs])
     msgs = [(m, False, True) for m in fired_msgs]
+    msgs += [(m, False, True) for m in al.short_announcements(rules, state, now_s)]
     try:
         msgs += [(m, sil, True) for m, sil in pv.run(rules, b30, done4, atr4, state, now_s, cfg, fired_now)]
     except Exception as ex:  # noqa: BLE001
@@ -271,7 +278,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "h3": h3, "structure": struct, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "h3": h3, "structure": struct, "short": short, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "news_recent": (state.get("news") or {}).get("sent", [])[-8:], "news_errors": news_errors,
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
@@ -279,6 +286,46 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     (OUT / "summary.md").write_text(render_md(summary, b4, c1h, b30), encoding="utf-8")
     print(f"ok {et(now_s)} price {price:,.0f} alerts {len(final)} errors {len(errors)}")
     return summary, final
+
+
+def ema(vals, n):
+    if len(vals) < n:
+        return None
+    k, e = 2 / (n + 1), sum(vals[:n]) / n
+    for v in vals[n:]:
+        e = v * k + (1 - k) * e
+    return e
+
+
+def short_block(c1h, now_s, price, period=14):
+    """단기(S1) 참고값: 마감된 1H 봉 기준 ATR·EMA20·RSI, 최근 48시간 1H 프랙탈 고·저점(현재가 위·아래 3개)."""
+    done = [c for c in c1h if c["t"] + 3600 <= now_s]
+    if len(done) < 50:
+        return {"ok": False, "error": "1H 봉 부족"}
+    closes = [c["c"] for c in done]
+    a1 = ind.atr(done, period)
+    recent = done[-48:]
+    sw = stc.swings(recent, k=2)
+    hs = sorted({round(x[2]) for x in sw if x[1] == "H" and x[2] > price})[:3]
+    ls = sorted({round(x[2]) for x in sw if x[1] == "L" and x[2] < price}, reverse=True)[:3]
+    return {"ok": True, "atr1h": a1, "atr1h_pct": a1 / price * 100 if a1 else None,
+            "ema20_1h": ema(closes, 20), "rsi1h": ind.rsi(closes),
+            "hi24": max(c["h"] for c in done[-24:]), "lo24": min(c["l"] for c in done[-24:]),
+            "swing_above": hs, "swing_below": ls, "last_close_t": done[-1]["t"]}
+
+
+def render_short(sh, price):
+    if not sh or not sh.get("ok"):
+        return ["## 단기 (1H, S1 참고값)", f"- 계산 불가: {(sh or {}).get('error', '-')}"]
+    L = ["## 단기 (1H, S1 참고값 · 마감 봉 기준)"]
+    e = sh["ema20_1h"]
+    L.append(f"- 1H ATR {f0(sh['atr1h'])} ({sh['atr1h_pct']:.2f}%) · EMA20 {f0(e)}"
+             + (f" (현재가 {'위' if price >= e else '아래'} {abs(price - e) / sh['atr1h']:.1f}×ATR)" if e and sh["atr1h"] else "")
+             + (f" · RSI {sh['rsi1h']:.1f}" if sh.get("rsi1h") is not None else ""))
+    L.append(f"- 1H 스윙(48h) 위: {' / '.join(f'{x:,}' for x in sh['swing_above']) or '없음'}"
+             f" · 아래: {' / '.join(f'{x:,}' for x in sh['swing_below']) or '없음'}"
+             f" · 24h {f0(sh['lo24'])}~{f0(sh['hi24'])}")
+    return L
 
 
 def f0(x):
@@ -340,6 +387,8 @@ def render_md(s, b4, c1h, b30):
     L.append("- 아래: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_below"]))
     L.append("")
     L.extend(stc.render(s.get("structure"), s["price"], s["atr4"]))
+    L.append("")
+    L.extend(render_short(s.get("short"), s["price"]))
     L.append("")
     L.append("## 4H 봉 (ET 시작, O/H/L/C/거래량, *=진행 중)")
     for b in b4[-30:]:

@@ -80,7 +80,8 @@ def context_lines(ctx):
     return L
 
 
-KIND_ICON = {"진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠"}
+KIND_ICON = {"진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠",
+             "단기": "🔵"}
 LEVERAGE = 5
 
 
@@ -115,6 +116,8 @@ def order_lines(plan):
     elif plan.get("entry") and plan.get("sl") and not plan.get("tp1"):
         o.append("TP 없음·트레일링")
     if o and plan.get("entry"):
+        if str(plan.get("scenario", "")).startswith("[단기]") and plan.get("tp1") and not plan.get("tp2"):
+            o = [x.replace("(30%)", "(전량)") for x in o]
         L.append("주문: " + " · ".join(o))
     if plan.get("app"):
         L.append(f"앱 입력가: {plan['app']}")
@@ -135,9 +138,37 @@ def format_alert(r, ctx):
     action = r.get("action") or r.get("note") or plan.get("order") or "다음 분석 확인"
     L = [f"{KIND_ICON[kind]} {kind} | {title}", f"상황: {situation}", f"할 일: {action}"]
     L += order_lines(plan)
-    if plan.get("chase") and kind in ("진입 검토", "H3 신호"):
+    if plan.get("chase") and kind in ("진입 검토", "H3 신호", "단기"):
         L.append(f"추격 금지: {plan['chase']}")
     return "\n".join(L)
+
+
+def short_announcements(rules, state, now_s):
+    """단기(kind 단기, announce: true) 새 주문안을 모니터 다음 실행에 1회 바로 보냄.
+
+    분석이 alerts.yaml에 쓴 단기 주문안을 사용자가 텔레그램에서 곧바로 지정가로 걸 수 있게 한다.
+    조건 충족 알림(체결·무효화 등)과는 별개이며, 같은 id는 다시 보내지 않는다.
+    """
+    sent = state.setdefault("short_announced", [])
+    out = []
+    for r in rules or []:
+        rid = r.get("id")
+        if r.get("kind") != "단기" or not r.get("announce") or not rid or rid in sent:
+            continue
+        plan = r.get("plan") or {}
+        L = [f"🔵 단기 | 새 주문안 · {plan.get('scenario') or rid}"]
+        if r.get("situation"):
+            L.append(f"상황: {r['situation']}")
+        L.append(f"할 일: {r.get('action') or plan.get('order') or '앱에 지정가·SL·TP 동시 설정'}")
+        L += order_lines(plan)
+        if plan.get("invalid"):
+            L.append(f"유효: {plan['invalid']}")
+        if plan.get("chase"):
+            L.append(f"추격 금지: {plan['chase']}")
+        out.append("\n".join(L))
+        sent.append(rid)
+    state["short_announced"] = sent[-50:]
+    return out
 
 
 def warn(title, situation, action):
