@@ -115,3 +115,8 @@ Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Cl
 - `data/` 기록: `snapshots.csv`(15분마다 가격·펀딩·OI·DVOL), `state.json`(알림 상태), `options.json`(옵션 벽)
 - `output/summary.md` Claude가 읽는 요약, `summary.json` 같은 내용의 데이터 형식
 - `tests/` 인터넷 없이 돌려보는 테스트 (`python -m tests.test_core`)
+
+## S3 실시간 모드·취침 전 점검 (2026-12-06)
+- `monitor/s3.py`: ET 08~22시에 1H 봉이 마감될 때 5일(120봉) 돌파를 확인해 '🔵 S3 | 5일 돌파 리테스트' 지정가·SL·TP·증거금(자본 %)을 보냄. 도달·선행 이탈 취소도 알림. 설정은 `config.yaml`의 `s3`
+- 매일 22시 첫 실행에 '🌙 취침 전 점검'(미체결 지정가 정리, SL·TP 전체 수량 확인, 분석 메모)
+- alerts.yaml 상위 항목 `s3_block`(S3 발송 중지 사유)·`bedtime_note`(점검 메모)는 분석이 씀. 공개 저장소라 자본·금액은 쓰지 않음
