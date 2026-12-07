@@ -8,10 +8,10 @@ import math
 LEVERAGE = 5
 FEE_PCT = 0.02            # 왕복 수수료 가정(%), 2027-01-01 이후 새 수수료 확인 전 0.10(=0.05%/회×2)
 SLIP_PCT = 0.1            # SL 슬리피지(%), 저유동성·돌파 추격 0.2
-MAINT_PCT = 5.0           # 유지증거금(%), 앱 실측
-LIQ_PCT = 15.0            # 5배 예상 청산가 거리(%) ≈ 진입 × 0.85 / 1.15
-H3_MAX_SL_5X = 7.5        # H3 SL 거리 ≤7.5% → 5배
-H3_MAX_SL_3X = 12.0       # H3 SL 거리 7.5~12% → 3배(격리, 1회 위험 동일), 초과면 건너뜀 (v13.5)
+LIQ_PCT = 15.0            # 예상 청산가 거리(%) ≈ 진입 × 0.85 / 1.15
+LIQ_PCT_BY_LEV = {5: 15.0, 3: 28.3}  # H3 SL 7.5~12%는 3배 격리(롱 ×0.717·숏 ×1.283)
+H3_SL_3X_PCT, H3_SL_MAX_PCT = 7.5, 12.0
+H3_MAX_SL_5X, H3_MAX_SL_3X = H3_SL_3X_PCT, H3_SL_MAX_PCT   # 별칭(v13.5 PR #4)
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
 RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5, "S3": 1.8}  # S3 TP = 2R(수수료·슬리피지 차감 후 약 1.9)
@@ -96,8 +96,7 @@ def size(capital, risk_pct, entry, sl, margin_cap_pct, slip_pct=SLIP_PCT, fee_pc
 
 
 def liq_pct(leverage=LEVERAGE):
-    """격리 예상 청산가 거리(%) ≈ 100/레버리지 − 유지증거금. 5배 15%, 3배 28.3%."""
-    return 100 / leverage - MAINT_PCT
+    return LIQ_PCT_BY_LEV.get(leverage, 100 / leverage - 5.0)
 
 
 def liq_price(entry, side, leverage=LEVERAGE):
@@ -227,12 +226,12 @@ def checks(grade, side, entry, sl, tp1, atr, ev, sz):
             bad.append("청산가 거리 < SL 거리×2")
         return bad
     if grade == "H3":
-        need = h3_leverage(sz["sl_pct"])
-        if need is None:
-            bad.append(f"H3 SL 거리 >{H3_MAX_SL_3X:g}% → 건너뜀")
-        elif lev > need:
-            bad.append(f"H3 SL 거리 >{H3_MAX_SL_5X:g}% → 레버리지 {need}배 필요")
-        if liq_pct(lev) < 2 * sz["sl_pct"]:
+        lev = sz.get("leverage", LEVERAGE)
+        if sz["sl_pct"] > H3_SL_MAX_PCT + 1e-9:
+            bad.append(f"H3 SL 거리 >{H3_SL_MAX_PCT:g}% → 건너뜀")
+        elif sz["sl_pct"] > H3_SL_3X_PCT + 1e-9 and lev > 3:
+            bad.append("H3 SL 7.5~12% → 레버리지 3배 필요(leverage 3)")
+        elif liq_pct(lev) < 2 * sz["sl_pct"]:
             bad.append("청산가 거리 < SL 거리×2")
         return bad
     sl_d, need = abs(entry - sl), max(atr or 0, entry * 0.01)

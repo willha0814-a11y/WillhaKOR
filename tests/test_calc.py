@@ -65,6 +65,20 @@ def test_checks():
     assert any("SL 최소" in b for b in bad) and any("TP1 거리" in b for b in bad) and any("손익비" in b for b in bad)
 
 
+def test_h3_leverage():
+    # v13.5: H3 SL 7.5~12%는 3배 격리(청산가 ×1.283), 12% 초과만 건너뜀
+    ev = {"rr": None}
+    sz5 = calc.size(2881.94, 0.25, 40811, 44779, 45)
+    assert any("3배 필요" in b for b in calc.checks("H3", "숏", 40811, 44779, None, 1984, ev, sz5))
+    sz3 = calc.size(2881.94, 0.25, 40811, 44779, 45, leverage=3)
+    assert calc.checks("H3", "숏", 40811, 44779, None, 1984, ev, sz3) == []
+    assert abs(sz3["margin"] - sz3["notional"] / 3) < 1e-9
+    assert abs(calc.liq_price(40811, "숏", 3) - 40811 * 1.283) < 1
+    assert abs(calc.liq_price(40000, "롱") - 34000) < 1e-6
+    sz_far = calc.size(2881.94, 0.25, 40000, 45200, 45, leverage=3)
+    assert any("건너뜀" in b for b in calc.checks("H3", "숏", 40000, 45200, None, 1984, ev, sz_far))
+
+
 def bars(n, start=60000, step=0.0, t0=1_700_000_000):
     out, p = [], start
     for i in range(n):
@@ -146,8 +160,8 @@ def test_telegram_format():
 
 
 def test_h3_leverage_v135():
-    close(calc.liq_pct(5), 15.0); close(calc.liq_pct(3), 100 / 3 - 5)
-    close(calc.liq_price(40000, "숏", 3), 40000 * (1 + (100 / 3 - 5) / 100))
+    close(calc.liq_pct(5), 15.0); close(calc.liq_pct(3), 28.3)
+    close(calc.liq_price(40000, "숏", 3), 40000 * 1.283)
     assert calc.h3_leverage(7.0) == 5 and calc.h3_leverage(10.0) == 3 and calc.h3_leverage(12.5) is None
     # SL 11.8% 숏(12/4 사례): 5배면 레버리지 3배 필요 + 청산가 거리 미달, 3배면 통과
     sz5 = calc.size(2882, 0.25, 40811, 45639, 45)
