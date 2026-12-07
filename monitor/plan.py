@@ -66,8 +66,13 @@ def run_plan(inp, summary):
         slip = sc.get("slip_pct", inp.get("slip_pct", calc.SLIP_PCT))
         e, sl = sc["entry"], sc["sl"]
         sz = calc.size(capital, risk, e, sl, cap, slip, fee)
-        ev = calc.evaluate(sc["side"], e, sl, sc.get("tp1"), sc.get("tp2"), slip, fee, funding,
-                           c.get("funding_pct"), calc.HOLD_DAYS.get(g, calc.HOLD_DAYS["default"]))
+        if g == "단기":  # TP 1개(전량): tp1만 쓰고 tp2는 무시
+            sc = {**sc, "tp2": None}
+            ev = calc.evaluate_single(sc["side"], e, sl, sc["tp1"], slip, fee, funding,
+                                      c.get("funding_pct"), calc.HOLD_DAYS["단기"])
+        else:
+            ev = calc.evaluate(sc["side"], e, sl, sc.get("tp1"), sc.get("tp2"), slip, fee, funding,
+                               c.get("funding_pct"), calc.HOLD_DAYS.get(g, calc.HOLD_DAYS["default"]))
         bad = calc.checks(g, sc["side"], e, sl, sc.get("tp1"), atr, ev, sz)
         if risk == 0:
             bad.append("신규 진입 중지 상태")
@@ -159,12 +164,13 @@ def fmt_h3(o, price=None):
 TYPES = {"close_4h_above", "close_4h_below", "price_above", "price_below", "funding_above", "funding_below"}
 PLAN_KEYS = {"scenario", "side", "order", "entry", "sl", "tp1", "tp2", "qty", "margin", "risk", "rr",
              "app", "invalid", "chase", "as_of", "note", "leverage"}
-KINDS = {"진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고"}
+KINDS = {"진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고", "단기"}
 HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (손으로 고쳐도 됨)
 # type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
 #       funding_above / funding_below (Deribit 펀딩 %/8h)
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
-# kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 · situation: 상황 · action: 할 일 (텔레그램 문구)
+# kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 / 단기 · situation: 상황 · action: 할 일 (텔레그램 문구)
+# announce: (선택, 단기만) true → 다음 모니터 실행 때 '🔵 단기 | 새 주문안'을 바로 1회 보냄(조건 충족 알림과 별개)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
 """
@@ -197,6 +203,10 @@ def validate_alerts(items):
             errs.append(f"{tag}: once는 true/false")
         if "preview" in a and not isinstance(a["preview"], bool):
             errs.append(f"{tag}: preview는 true/false")
+        if "announce" in a and not isinstance(a["announce"], bool):
+            errs.append(f"{tag}: announce는 true/false")
+        if a.get("announce") and a.get("kind") != "단기":
+            errs.append(f"{tag}: announce는 kind 단기에만")
         if a.get("kind") and a["kind"] not in KINDS:
             errs.append(f"{tag}: kind는 {sorted(KINDS)} 중 하나")
         extra = set(a.get("plan") or {}) - PLAN_KEYS
@@ -224,6 +234,8 @@ def dump_alerts(items, now_s=None):
         L.append(f"    once: {q(a.get('once', True))}")
         if "preview" in a:
             L.append(f"    preview: {q(a['preview'])}")
+        if "announce" in a:
+            L.append(f"    announce: {q(a['announce'])}")
         if a.get("plan"):
             L.append("    plan:")
             for k, v in a["plan"].items():

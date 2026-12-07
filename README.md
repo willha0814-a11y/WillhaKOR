@@ -71,7 +71,8 @@ alerts:
 
 type 종류: `close_4h_above`, `close_4h_below`, `price_above`, `price_below`, `funding_above`, `funding_below`
 텔레그램 알림은 `종류 | 시나리오` / `상황` / `할 일` / (진입 관련만) `주문`·`사이즈: 증거금 $ / 5배` 형식입니다.
-`kind`(진입 검토·보유 정리·보유 관리·재평가·H3 신호), `situation`(상황), `action`(할 일)을 적으면 그대로 쓰고, 없으면 type·level·note로 만듭니다.
+`kind`(진입 검토·보유 정리·보유 관리·재평가·H3 신호·단기), `situation`(상황), `action`(할 일)을 적으면 그대로 쓰고, 없으면 type·level·note로 만듭니다.
+단기(S1, 🔵) 항목에 `announce: true`를 넣으면 다음 모니터 실행(15분 안)에 '🔵 단기 | 새 주문안'(지정가·SL·TP·증거금·유효 시간)을 한 번 바로 보냅니다. 요약 `## 단기 (1H)`에 1H ATR·EMA20·RSI·48시간 스윙 고·저점이 있습니다.
 Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Claude에게 "alerts.yaml로 만들어줘"라고 하면 바로 붙여넣을 수 있게 만들어 줍니다.
 
 ### 멈추기 / 다시 켜기
