@@ -16,6 +16,7 @@ from . import indicators as ind
 from . import news as nw
 from . import preview as pv
 from . import structure as stc
+from . import s3 as s3m
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, OUT = ROOT / "data", ROOT / "output"
@@ -218,6 +219,18 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     pv.note_confirmed(state, now_s, cfg, [m.split("\n")[0].split("| ", 1)[-1] for m in fired_msgs])
     msgs = [(m, False, True) for m in fired_msgs]
     msgs += [(m, False, True) for m in al.short_announcements(rules, state, now_s)]
+    s3_info = {}
+    try:
+        s3_msgs, s3_info = s3m.run(c1h, now_s, atr4, daily, ctx, state, cfg, alerts_doc)
+        msgs += [(m, False, True) for m in s3_msgs]
+    except Exception as ex:  # noqa: BLE001
+        errors.append(f"S3({ex})")
+    try:
+        bt = s3m.bedtime(now_s, state, cfg, rules, alerts_doc, price)
+        if bt:
+            msgs.append((bt, False, False))
+    except Exception as ex:  # noqa: BLE001
+        errors.append(f"취침 점검({ex})")
     try:
         msgs += [(m, sil, True) for m, sil in pv.run(rules, b30, done4, atr4, state, now_s, cfg, fired_now)]
     except Exception as ex:  # noqa: BLE001
@@ -278,7 +291,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "h3": h3, "structure": struct, "short": short, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "news_recent": (state.get("news") or {}).get("sent", [])[-8:], "news_errors": news_errors,
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
@@ -404,6 +417,9 @@ def render_md(s, b4, c1h, b30):
             L.append(f"{et(b['t'])}{'' if b['done'] else '*'} {b['o']:.0f}/{b['h']:.0f}/{b['l']:.0f}/{b['c']:.0f}")
     L.append("")
     L.append("## 알림")
+    p3 = (s.get("s3") or {}).get("pending")
+    L.append("- S3 대기 지정가: " + (f"{p3['side']} {p3['level']:,.0f} · SL {p3['sl']:,.0f} · TP {p3['tp']:,.0f} · 유효 ~{et(p3['exp'])}" if p3 else "없음")
+             + " · 최근 S3: " + (" / ".join(f"{et(x['t'])} {x['side']} {x['level']:,.0f} {x.get('result', '발송')}" for x in (s.get("s3") or {}).get("recent", [])[-4:]) or "없음"))
     L.append("- 대기 중: " + (" / ".join(f"{a['id']}({a['type']} {a['level']:,})" for a in s["active_alerts"]) or "없음"))
     L.append("- 최근 발송: " + (" / ".join(f"{et(a['t'])} {a['msg']}" for a in s["alert_log"]) or "없음"))
     if s.get("news_recent"):
