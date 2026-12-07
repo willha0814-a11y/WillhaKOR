@@ -5,16 +5,26 @@
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 / 단기 · situation: 상황 · action: 할 일 (텔레그램 문구)
 # announce: (선택, 단기만) true → 다음 모니터 실행 때 '🔵 단기 | 새 주문안'을 바로 1회 보냄(조건 충족 알림과 별개)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
+# 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
+#   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1796607494            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/06 20:38"
+generated_ts: 1796650697            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/07 08:38"
+bedtime_note: "보유 없음 · 유지 주문 없음 · 밤사이 이벤트 없음(FOMC 12/9 14:00)"
 alerts:
-  - id: "reject-47300"
-    type: close_4h_above
-    level: 47300
+  - id: "lose-44900"
+    type: close_4h_below
+    level: 44900
     kind: "재평가"
-    situation: "4H 종가 47,300 위 안착 (47.0k 저항 3회 돌파)"
-    action: "50,000~50,700 숏 재검토 · 추격 롱 금지"
+    situation: "4H 종가 44,900 아래 (45.1k 강지지 이탈)"
+    action: "45,000~45,500 리테스트 숏 정규 재평가 · 추격 숏 금지(43,900 아래)"
+    once: true
+  - id: "hold-48800"
+    type: close_4h_above
+    level: 48800
+    kind: "재평가"
+    situation: "4H 종가 48,800 위 안착 (48.7k 고점 돌파)"
+    action: "50,000~50,700 거부 숏 재평가 · 추격 롱 금지"
     once: true
   - id: "res-50000"
     type: price_above
@@ -22,13 +32,6 @@ alerts:
     kind: "재평가"
     situation: "50,000 도달 (50.0~50.7k 저항·피보 0.382)"
     action: "4H 거부 확인 시 숏 재평가 · 추격 금지"
-    once: true
-  - id: "lose-44900"
-    type: close_4h_below
-    level: 44900
-    kind: "재평가"
-    situation: "4H 종가 44,900 아래 (45.2k 강지지 이탈)"
-    action: "반등 실패 · 다음 분석 재평가 · 롱 금지"
     once: true
   - id: "h3-short-40811"
     type: close_4h_below
@@ -42,14 +45,14 @@ alerts:
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가 · 레버리지 3배"
       entry: 40811
-      sl: 45025
-      qty: 0.0016
-      margin: 22
+      sl: 44779
+      qty: 0.0017
+      margin: 23
       risk: 7
       leverage: 3
       invalid: "4H 마감 후 4시간 경과"
-      chase: "38,704 아래면 진입 금지"
-      as_of: "12/06 20:30"
+      chase: "38,827 아래면 진입 금지"
+      as_of: "12/07 08:30"
   - id: "h3-long-65379"
     type: close_4h_above
     level: 65379
@@ -62,10 +65,10 @@ alerts:
       side: "롱"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 65379
-      sl: 61165
-      qty: 0.0016
-      margin: 21
+      sl: 61411
+      qty: 0.0017
+      margin: 22
       risk: 7
       invalid: "4H 마감 후 4시간 경과"
-      chase: "67,486 위면 진입 금지"
-      as_of: "12/06 20:30"
+      chase: "67,363 위면 진입 금지"
+      as_of: "12/07 08:30"
