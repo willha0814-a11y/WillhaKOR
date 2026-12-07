@@ -37,6 +37,19 @@ funding_pct:
   p95: 0.0268
   p99: 0.0513
 # 뉴스 속보 알림 (monitor/news.py) — 변동성 키울 만한 BTC·거시 뉴스만 텔레그램 발송
+# S3 실시간 모드 (monitor/s3.py) — 5일 돌파 리테스트 지정가, ET 08~22시 1H 마감 때만
+s3:
+  enabled: true
+  lookback_bars: 120           # 1H 120봉 = 5일
+  hours_et: [8, 22]            # 1H 봉 마감 시각(ET) 범위
+  sl_min_pct: 2.0              # SL 거리 = max(2%, 4H ATR)
+  sl_max_pct: 6.0              # 넘으면 건너뜀
+  tp_r: 2.0                    # TP = 2R 전량
+  risk_pct: 0.5                # 1회 위험(자본 %), 증거금 % 표시용
+  cost_pct: 0.12               # 수수료 왕복 0.02 + SL 슬리피지 0.1 (2027 새 수수료 확인 후 0.2로)
+  valid_hours: 12              # 지정가 유효 시간(23시 전 취소가 우선)
+  max_per_day: 2
+bedtime_hour_et: 22            # 취침 전 점검 텔레그램 시각(ET)
 news:
   enabled: true
   min_score: 4                 # 이 점수 이상만 발송 (올리면 더 적게, 내리면 더 많이)

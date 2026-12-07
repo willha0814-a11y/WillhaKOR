@@ -122,3 +122,16 @@ def test_fib_down_wave():
     l618 = next(x for x in f["levels"] if x["ratio"] == 0.618)
     assert abs(l618["price"] - (f["lo"] + (f["hi"] - f["lo"]) * 0.618)) <= 1
     assert any(x["confluence"] for x in f["levels"])
+
+
+def test_obstacle_exhaustion_wick_pierce():
+    """한 번 테스트 중 꼬리가 레벨을 0.3×ATR 넘게 관통하면 소진 0점(테스트 2회 이하여도)."""
+    atr = 1000.0
+    lv = {"price": 50000.0, "low": 50000.0, "high": 50000.0}
+    bars = [bar(i * 4 * H, 52000, 52200, 51800, 52000) for i in range(5)]
+    bars.append(bar(5 * 4 * H, 52000, 52000, 50000, 50500))      # 첫 테스트(위에서 접근)
+    bars += [bar((6 + i) * 4 * H, 51500, 52500, 51200, 52000) for i in range(4)]
+    bars.append(bar(10 * 4 * H, 52000, 52000, 49200, 50800))      # 두 번째 테스트, 꼬리 관통(−0.8 ATR)
+    bars += [bar((11 + i) * 4 * H, 51500, 52500, 51200, 52000) for i in range(4)]
+    x = stc.obstacle_score(bars, lv, atr, [atr] * len(bars), 100, [], (None, None))
+    assert x["tests"] == 2 and x["pierced"] and x["pts"]["소진"] == 0

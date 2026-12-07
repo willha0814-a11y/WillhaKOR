@@ -202,13 +202,22 @@ def obstacle_score(bars, level, atr, atrs, vol_med, daily_pts, box, react_bars=6
     vols = [bars[i]["v"] for s, e in tests for i in range(s, e + 1)]
     vol_x = (max(vols) / vol_med) if vols and vol_med else 0
     n_tests = len(tests)
+    # 꼬리 관통: 테스트 중 어떤 봉이 접근한 반대쪽으로 tol 넘게 뚫고 나간 적이 있으면 소진(0점)
+    pierced = False
+    for s, e in tests:
+        if s == 0:
+            continue
+        side = 1 if bars[s - 1]["c"] > lv else -1
+        for b in bars[s:e + 1]:
+            if (side > 0 and b["l"] < lv - tol) or (side < 0 and b["h"] > lv + tol):
+                pierced = True
     pts = {
         "반응": 0 if n_react == 0 else 1 if n_react == 1 else 2,
         "크기": 0 if max_size < 0.5 else 1 if max_size < 1 else 2,
         "두께": 0 if width < 0.1 else 1 if width < 0.3 else 2,
         "TF": 2 if on_daily else 1,
         "거래량": 0 if vol_x < 1 else 1 if vol_x < 2 else 2,
-        "소진": 0 if n_tests >= 3 else 1 if n_tests == 2 else 2,
+        "소진": 0 if (n_tests >= 3 or pierced) else 1 if n_tests == 2 else 2,
     }
     score = sum(pts.values())
     grade = "강" if score >= 8 else "중" if score >= 4 else "약"
@@ -219,7 +228,7 @@ def obstacle_score(bars, level, atr, atrs, vol_med, daily_pts, box, react_bars=6
         orig = grade
         grade = {"강": "중", "중": "약", "약": "약"}[grade]
         note = f"소진 하향(원래 {orig})"
-    return {"price": lv, "score": score, "grade": grade, "pts": pts, "tests": n_tests,
+    return {"price": lv, "score": score, "grade": grade, "pts": pts, "tests": n_tests, "pierced": pierced,
             "reactions": n_react, "max_react_atr": round(max_size, 2), "vol_x": round(vol_x, 2), "note": note}
 
 

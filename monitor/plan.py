@@ -177,6 +177,8 @@ HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 / 단기 · situation: 상황 · action: 할 일 (텔레그램 문구)
 # announce: (선택, 단기만) true → 다음 모니터 실행 때 '🔵 단기 | 새 주문안'을 바로 1회 보냄(조건 충족 알림과 별개)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
+# 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
+#   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
 """
 
@@ -220,13 +222,29 @@ def validate_alerts(items):
     return errs
 
 
-def dump_alerts(items, now_s=None):
+META_KEYS = ("s3_block", "bedtime_note")
+
+
+def validate_meta(meta):
+    errs = []
+    for k, v in (meta or {}).items():
+        if k not in META_KEYS:
+            errs.append(f"모르는 상위 항목 {k} (허용: {', '.join(META_KEYS)})")
+        elif v is not None and not isinstance(v, str):
+            errs.append(f"{k}는 문자열")
+    return errs
+
+
+def dump_alerts(items, now_s=None, meta=None):
     import time
     now_s = int(now_s or time.time())
     L = [HEADER.rstrip("\n"),
          f"generated_ts: {now_s}            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)",
-         f"generated_et: {q(et(now_s))}",
-         "alerts:"]
+         f"generated_et: {q(et(now_s))}"]
+    for k in META_KEYS:
+        if (meta or {}).get(k):
+            L.append(f"{k}: {q(meta[k])}")
+    L.append("alerts:")
     for a in items:
         L.append(f"  - id: {q(a['id'])}")
         L.append(f"    type: {a['type']}")
@@ -251,10 +269,11 @@ def dump_alerts(items, now_s=None):
 def run_alerts(path):
     data = load(path)
     items = data.get("alerts") if isinstance(data, dict) else data
-    errs = validate_alerts(items)
+    meta = {k: v for k, v in data.items() if k != "alerts"} if isinstance(data, dict) else {}
+    errs = validate_alerts(items) + validate_meta(meta)
     if errs:
         return False, errs
-    text = dump_alerts(items)
+    text = dump_alerts(items, meta=meta)
     doc = yaml.safe_load(text) or {}
     back = doc.get("alerts")
     if not isinstance(doc.get("generated_ts"), int):

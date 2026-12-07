@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-07T01:15:32+00:00",
- "generated_et": "12/06 20:15",
- "price": 46183.07,
- "price_time_et": "12/06 20:15",
+ "generated_utc": "2026-12-07T02:45:32+00:00",
+ "generated_et": "12/06 21:45",
+ "price": 46964.76,
+ "price_time_et": "12/06 21:45",
  "range_24h": [
   43370.56,
-  47267.54
+  47400
  ],
- "range_24h_pct": 8.438113793647766,
- "move_4h_pct": -0.6678342833213335,
+ "range_24h_pct": 8.579709552438896,
+ "move_4h_pct": 2.611095950659026,
  "atr4": 2106.85761737627,
- "atr4_pct": 4.561969607859048,
+ "atr4_pct": 4.486039356692698,
  "daily": {
   "ma20": 57819.35799999999,
   "ma50": 69046.6712,
@@ -22,13 +22,13 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 46951,
-   "low": 46661,
-   "high": 47268,
+   "price": 47197,
+   "low": 46923,
+   "high": 47400,
    "touches": 3,
    "kinds": "H",
    "last": 1796601600,
-   "round": true
+   "round": false
   },
   {
    "price": 50001,
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.022096,
+ "funding_8h_pct": -0.020617,
  "funding_bucket": "≤p1",
- "oi_usd": 918729570,
+ "oi_usd": 918491710,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.49989638762892863,
-   "price_chg": -0.6634115913661698,
-   "type": "가격↓OI↓"
+   "oi_chg": 0.13960470000344838,
+   "price_chg": 1.785310244684779,
+   "type": "가격↑OI↑"
   },
   "4h": {
-   "oi_chg": -0.04087997316520875,
-   "price_chg": -0.5984145876873348,
-   "type": "가격↓OI↓"
+   "oi_chg": -0.9973958361403135,
+   "price_chg": 2.3730439161131933,
+   "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -7.255342455868741,
-   "price_chg": 6.3630982814450565,
+   "oi_chg": -6.194593224067413,
+   "price_chg": 7.364710400702301,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -31.089999999996508,
- "dvol": 85.71,
- "dvol_chg_24h_pct": -16.266119577960147,
+ "basis_usd": -85.47000000000116,
+ "dvol": 83.12,
+ "dvol_chg_24h_pct": -18.748778103616804,
  "fear_greed": [
   {
    "value": 6,
@@ -127,11 +127,11 @@
   }
  ],
  "options": {
-  "ts": 1796605232,
+  "ts": 1796608831,
   "puts": [
    {
     "strike": 50000,
-    "oi": 10993,
+    "oi": 10982,
     "main_expiry": "12/25"
    },
    {
@@ -141,32 +141,32 @@
    },
    {
     "strike": 45000,
-    "oi": 8371,
+    "oi": 8372,
     "main_expiry": "12/25"
    }
   ],
   "calls": [
    {
     "strike": 55000,
-    "oi": 4993,
+    "oi": 4981,
+    "main_expiry": "12/25"
+   },
+   {
+    "strike": 58000,
+    "oi": 3428,
     "main_expiry": "12/25"
    },
    {
     "strike": 50000,
     "oi": 3240,
     "main_expiry": "12/11"
-   },
-   {
-    "strike": 52000,
-    "oi": 2578,
-    "main_expiry": "12/25"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 198584
+  "biggest_expiry_oi": 198545
  },
  "flows": {
-  "ts": 1796605232,
+  "ts": 1796608831,
   "etf": {
    "last": {
     "date": "2026-12-04",
@@ -212,8 +212,8 @@
    "inflow_x30": 2.72
   },
   "okx": {
-   "funding_8h_pct": -0.00095481846606,
-   "ls_ratio": 2.36,
+   "funding_8h_pct": -0.00114335591873,
+   "ls_ratio": 2.27,
    "ls_ratio_7d_ago": 3.41
   },
   "errors": []
@@ -242,9 +242,9 @@
      "price": 47268
     },
     "slope_per_4h": -452,
-    "now": 45771,
-    "next_run": 45744,
-    "next_run_t": 1796607000,
+    "now": 45601,
+    "next_run": 44389,
+    "next_run_t": 1796650200,
     "status": "유효"
    },
    {
@@ -258,9 +258,9 @@
      "price": 40811
     },
     "slope_per_4h": -217,
-    "now": 38789,
-    "next_run": 38775,
-    "next_run_t": 1796607000,
+    "now": 38707,
+    "next_run": 38124,
+    "next_run_t": 1796650200,
     "status": "유효"
    }
   ],
@@ -276,9 +276,9 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60395,
-    "next_run": 60393,
-    "next_run_t": 1796607000,
+    "now": 60384,
+    "next_run": 60307,
+    "next_run_t": 1796650200,
     "status": "유효"
    },
    {
@@ -292,9 +292,9 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 63530,
-    "next_run": 63535,
-    "next_run_t": 1796607000,
+    "now": 63562,
+    "next_run": 63797,
+    "next_run_t": 1796650200,
     "status": "이탈됨(11/30 19:00 봉)"
    }
   ],
@@ -304,24 +304,16 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 55.5
+   "rsi_now": 58.5
   },
   "divergence_1d": {
    "items": [],
    "rsi_now": 22.7
   },
-  "traps": [
-   {
-    "type": "위 트랩(불트랩)",
-    "level": 46951,
-    "name": "요약 레벨",
-    "t": 1796558400,
-    "wick_atr": 0.15
-   }
-  ],
+  "traps": [],
   "obstacles_above": [
    {
-    "price": 46951,
+    "price": 47197,
     "score": 5,
     "grade": "중",
     "pts": {
@@ -463,7 +455,30 @@
     }
    ]
   },
-  "next_run_et": "12/06 20:30"
+  "next_run_et": "12/07 08:30"
+ },
+ "short": {
+  "ok": true,
+  "atr1h": 835.8346890939968,
+  "atr1h_pct": 1.7797060798223958,
+  "ema20_1h": 45789.43929148225,
+  "rsi1h": 58.49997720958516,
+  "hi24": 47267.54,
+  "lo24": 43370.56,
+  "swing_above": [
+   46973,
+   47268
+  ],
+  "swing_below": [
+   45910,
+   45516,
+   43371
+  ],
+  "last_close_t": 1796605200
+ },
+ "s3": {
+  "pending": null,
+  "recent": []
  },
  "flags": [
   "펀딩≤p5",
@@ -471,14 +486,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796566532,
-   "msg": "🌙 밤사이 요약 (23:00~07:00 ET)"
-  },
-  {
-   "t": 1796574634,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 5)"
-  },
   {
    "t": 1796574634,
    "msg": "📰 BTC 뉴스 [영향 큼] · 거시 지표 (점수 4)"
@@ -502,6 +509,14 @@
   {
    "t": 1796596229,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
+  },
+  {
+   "t": 1796607932,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 5)"
+  },
+  {
+   "t": 1796610632,
+   "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
   }
  ],
  "news_recent": [
@@ -540,6 +555,12 @@
    "title": "Trump Says Fed Needs Big Rate Cuts, Not Small Ones, and Must Move Quickly",
    "src": "bloomingbit",
    "score": 4
+  },
+  {
+   "t": 1796607932,
+   "title": "Gold steadies as traders assess Fed’s appetite for rate hikes",
+   "src": "TradingView",
+   "score": 5
   }
  ],
  "news_errors": [
@@ -551,8 +572,8 @@
    "type": "close_4h_above",
    "level": 47300,
    "kind": "재평가",
-   "situation": "4H 종가가 07:00 고점 47,268 위 안착 시(47.3k 저항 돌파)",
-   "action": "50.0~50.7k 숏 정규 재평가 · 다음 분석 대기, 롱은 역추세라 진입 금지",
+   "situation": "4H 종가 47,300 위 안착 (47.0k 저항 3회 돌파)",
+   "action": "50,000~50,700 숏 재검토 · 추격 롱 금지",
    "once": true
   },
   {
@@ -560,8 +581,8 @@
    "type": "price_above",
    "level": 50000,
    "kind": "재평가",
-   "situation": "가격이 저항 50.0~50.7k(4H 저점 50,001·50,730·피보 0.382 50,233·풋 벽 50k) 도달 시",
-   "action": "4H 윗꼬리 거부 확인 전 진입 금지 · 다음 분석에서 숏 재평가",
+   "situation": "50,000 도달 (50.0~50.7k 저항·피보 0.382)",
+   "action": "4H 거부 확인 시 숏 재평가 · 추격 금지",
    "once": true
   },
   {
@@ -569,8 +590,8 @@
    "type": "close_4h_below",
    "level": 44900,
    "kind": "재평가",
-   "situation": "4H 종가가 지지 44.5~46.0k(46,041 레벨 하단 44,531) 하회 시",
-   "action": "반등 실패 · 41.7k(강8)·40.8k(강9) 지지 재평가, 숏 추격 금지(43,600 아래)",
+   "situation": "4H 종가 44,900 아래 (45.2k 강지지 이탈)",
+   "action": "반등 실패 · 다음 분석 재평가 · 롱 금지",
    "once": true
   },
   {
@@ -586,37 +607,36 @@
     "side": "숏",
     "order": "4H 종가 확인 후 시장가 · 미리 걸기 불가 · 레버리지 3배",
     "entry": 40811,
-    "sl": 45133,
+    "sl": 45025,
     "qty": 0.0016,
     "margin": 22,
     "risk": 7,
     "leverage": 3,
     "invalid": "4H 마감 후 4시간 경과",
-    "chase": "38,650 아래면 진입 금지",
-    "as_of": "12/06 16:30"
+    "chase": "38,704 아래면 진입 금지",
+    "as_of": "12/06 20:30"
    }
   },
   {
-   "id": "h3-long-65476",
+   "id": "h3-long-65379",
    "type": "close_4h_above",
-   "level": 65476,
+   "level": 65379,
    "kind": "H3 신호",
-   "situation": "4H 종가가 20일 최고가 65,476 돌파 시",
+   "situation": "4H 종가가 20일 최고가 65,379 돌파 시",
    "action": "섀도 기록만(MA200 역방향) · 진입 안 함",
    "once": true,
-   "preview": false,
    "plan": {
     "scenario": "[H3] 20일 돌파 롱",
     "side": "롱",
     "order": "4H 종가 확인 후 시장가 · 미리 걸기 불가",
-    "entry": 65476,
-    "sl": 61154,
+    "entry": 65379,
+    "sl": 61165,
     "qty": 0.0016,
     "margin": 21,
     "risk": 7,
     "invalid": "4H 마감 후 4시간 경과",
-    "chase": "67,637 위면 진입 금지",
-    "as_of": "12/06 16:30"
+    "chase": "67,486 위면 진입 금지",
+    "as_of": "12/06 20:30"
    }
   }
  ]
