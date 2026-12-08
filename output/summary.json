@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-08T16:30:31+00:00",
- "generated_et": "12/08 11:30",
- "price": 46344.21,
- "price_time_et": "12/08 11:30",
+ "generated_utc": "2026-12-08T16:45:32+00:00",
+ "generated_et": "12/08 11:45",
+ "price": 46450.82,
+ "price_time_et": "12/08 11:45",
  "range_24h": [
   46159.55,
   48264.72
  ],
- "range_24h_pct": 4.542466038368112,
- "move_4h_pct": -2.6623646528035727,
+ "range_24h_pct": 4.532040553858894,
+ "move_4h_pct": -2.4384496199577277,
  "atr4": 1655.5952917186555,
- "atr4_pct": 3.572388636506384,
+ "atr4_pct": 3.564189591741665,
  "daily": {
   "ma20": 56945.652,
   "ma50": 68354.5156,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.001165,
+ "funding_8h_pct": -0.001168,
  "funding_bucket": "≤p10",
- "oi_usd": 814101610,
+ "oi_usd": 814511070,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.08129668420293612,
-   "price_chg": -0.8438207391748942,
+   "oi_chg": 0.06797404076690494,
+   "price_chg": -0.41586629163380406,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": -0.3040628224482478,
-   "price_chg": -3.060593129933864,
+   "oi_chg": -0.2167038324276893,
+   "price_chg": -2.66555469177272,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -1.0023730077040605,
-   "price_chg": -2.2500896416443483,
-   "type": "가격↓OI↓"
+   "oi_chg": 1.283675105237525,
+   "price_chg": -2.269495786827125,
+   "type": "가격↓OI↑"
   }
  },
- "basis_usd": -4.879999999997381,
- "dvol": 77.6,
- "dvol_chg_24h_pct": -11.637440218629013,
+ "basis_usd": 1.4400000000023283,
+ "dvol": 77.69,
+ "dvol_chg_24h_pct": -11.534957868367112,
  "fear_greed": [
   {
    "value": 7,
@@ -136,7 +136,7 @@
   }
  ],
  "options": {
-  "ts": 1796744733,
+  "ts": 1796748332,
   "puts": [
    {
     "strike": 50000,
@@ -145,19 +145,19 @@
    },
    {
     "strike": 45000,
-    "oi": 8554,
+    "oi": 8552,
     "main_expiry": "12/25"
    },
    {
     "strike": 40000,
-    "oi": 8411,
+    "oi": 8412,
     "main_expiry": "12/25"
    }
   ],
   "calls": [
    {
     "strike": 55000,
-    "oi": 5229,
+    "oi": 5233,
     "main_expiry": "12/11"
    },
    {
@@ -167,15 +167,15 @@
    },
    {
     "strike": 50000,
-    "oi": 3095,
+    "oi": 3098,
     "main_expiry": "12/25"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 203309
+  "biggest_expiry_oi": 203361
  },
  "flows": {
-  "ts": 1796744733,
+  "ts": 1796748332,
   "etf": {
    "last": {
     "date": "2026-12-08",
@@ -221,9 +221,9 @@
    "inflow_x30": 1.35
   },
   "okx": {
-   "funding_8h_pct": -0.00021401730255,
-   "ls_ratio": 2.02,
-   "ls_ratio_7d_ago": 2.11
+   "funding_8h_pct": 0.00301795173852,
+   "ls_ratio": 2.07,
+   "ls_ratio_7d_ago": 2.93
   },
   "errors": []
  },
@@ -251,7 +251,7 @@
      "price": 48737
     },
     "slope_per_4h": -232,
-    "now": 46849,
+    "now": 46834,
     "next_run": 46791,
     "next_run_t": 1796751000,
     "status": "돌파됨(12/08 03:00 봉)"
@@ -267,7 +267,7 @@
      "price": 46513
     },
     "slope_per_4h": 155,
-    "now": 47152,
+    "now": 47162,
     "next_run": 47191,
     "next_run_t": 1796751000,
     "status": "이탈됨(12/08 07:00 봉)"
@@ -285,7 +285,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60114,
+    "now": 60112,
     "next_run": 60107,
     "next_run_t": 1796751000,
     "status": "유효"
@@ -301,7 +301,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 64387,
+    "now": 64393,
     "next_run": 64409,
     "next_run_t": 1796751000,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -474,7 +474,7 @@
  "short": {
   "ok": true,
   "atr1h": 594.1913442267548,
-  "atr1h_pct": 1.282126384777634,
+  "atr1h_pct": 1.2791837565553306,
   "ema20_1h": 47273.30073204741,
   "rsi1h": 37.13119320294208,
   "hi24": 48264.72,
@@ -500,10 +500,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796695243,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
-  },
   {
    "t": 1796698837,
    "msg": "🌙 취침 전 점검 (22:00)"
@@ -531,15 +527,13 @@
   {
    "t": 1796742933,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
+  },
+  {
+   "t": 1796748332,
+   "msg": "🚨 BTC 속보 [영향 매우 큼] · 금리/트럼프 (점수 6)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796679356,
-   "title": "Trump renews pressure on Fed to cut interest rates",
-   "src": "KATU",
-   "score": 4
-  },
   {
    "t": 1796686240,
    "title": "US jobs report fuels speculation on January 2027 Fed rate cut",
@@ -581,6 +575,12 @@
    "title": "FACT FOCUS: Trump claims there ‘is no real inflation,’ demands Fed cut rates",
    "src": "Times Leader",
    "score": 4
+  },
+  {
+   "t": 1796748332,
+   "title": "Fed poised to raise interest rates despite Trump's demands for cuts",
+   "src": "KMVT",
+   "score": 6
   }
  ],
  "news_errors": [
