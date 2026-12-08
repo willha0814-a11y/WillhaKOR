@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-08T13:15:32+00:00",
- "generated_et": "12/08 08:15",
- "price": 47484.65,
- "price_time_et": "12/08 08:15",
+ "generated_utc": "2026-12-08T13:30:31+00:00",
+ "generated_et": "12/08 08:30",
+ "price": 47438.5,
+ "price_time_et": "12/08 08:30",
  "range_24h": [
   46048.81,
   48264.72
  ],
- "range_24h_pct": 4.666581726937028,
- "move_4h_pct": -0.04891819022061483,
+ "range_24h_pct": 4.671121557384832,
+ "move_4h_pct": -0.14605994920001697,
  "atr4": 1644.0327040935326,
- "atr4_pct": 3.462240332599129,
+ "atr4_pct": 3.465608533350618,
  "daily": {
   "ma20": 56945.652,
   "ma50": 68354.5156,
@@ -69,9 +69,9 @@
  ],
  "levels_below": [
   {
-   "price": 47305,
+   "price": 47290,
    "low": 47238,
-   "high": 47411,
+   "high": 47363,
    "touches": 3,
    "kinds": "HL",
    "last": 1796731200,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.000306,
+ "funding_8h_pct": -0.00039099999999999996,
  "funding_bucket": "중간",
- "oi_usd": 818780750,
+ "oi_usd": 818539230,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.2582322417288285,
-   "price_chg": -1.0602477418817147,
+   "oi_chg": 0.23937386813617234,
+   "price_chg": -0.7716378635943433,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": -0.11492787001030624,
-   "price_chg": -0.6480884789849872,
+   "oi_chg": -0.04072671952330964,
+   "price_chg": -0.9651195804663004,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -3.742287592688731,
-   "price_chg": 2.219306535324428,
+   "oi_chg": -3.460874414325432,
+   "price_chg": 1.6865408977593699,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -7.870000000002619,
- "dvol": 74.8,
- "dvol_chg_24h_pct": -8.501529051987767,
+ "basis_usd": -13.169999999998254,
+ "dvol": 75.12,
+ "dvol_chg_24h_pct": -8.110091743119263,
  "fear_greed": [
   {
    "value": 7,
@@ -260,9 +260,9 @@
      "price": 48737
     },
     "slope_per_4h": -232,
-    "now": 47037,
-    "next_run": 47023,
-    "next_run_t": 1796736600,
+    "now": 47023,
+    "next_run": 46791,
+    "next_run_t": 1796751000,
     "status": "돌파됨(12/08 03:00 봉)"
    },
    {
@@ -276,9 +276,9 @@
      "price": 46513
     },
     "slope_per_4h": 155,
-    "now": 47026,
-    "next_run": 47036,
-    "next_run_t": 1796736600,
+    "now": 47036,
+    "next_run": 47191,
+    "next_run_t": 1796751000,
     "status": "유효"
    }
   ],
@@ -294,9 +294,9 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60137,
-    "next_run": 60135,
-    "next_run_t": 1796736600,
+    "now": 60135,
+    "next_run": 60107,
+    "next_run_t": 1796751000,
     "status": "유효"
    },
    {
@@ -310,9 +310,9 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 64316,
-    "next_run": 64321,
-    "next_run_t": 1796736600,
+    "now": 64322,
+    "next_run": 64409,
+    "next_run_t": 1796751000,
     "status": "이탈됨(11/30 19:00 봉)"
    }
   ],
@@ -390,13 +390,13 @@
   ],
   "obstacles_below": [
    {
-    "price": 47305,
-    "score": 4,
-    "grade": "중",
+    "price": 47290,
+    "score": 3,
+    "grade": "약",
     "pts": {
      "반응": 0,
      "크기": 0,
-     "두께": 1,
+     "두께": 0,
      "TF": 1,
      "거래량": 2,
      "소진": 0
@@ -480,12 +480,12 @@
     }
    ]
   },
-  "next_run_et": "12/08 08:30"
+  "next_run_et": "12/08 12:30"
  },
  "short": {
   "ok": true,
   "atr1h": 564.2779465444763,
-  "atr1h_pct": 1.1883375923471613,
+  "atr1h_pct": 1.1894936529284785,
   "ema20_1h": 47428.446295304144,
   "rsi1h": 54.86964065609968,
   "hi24": 48264.72,
@@ -511,10 +511,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796661929,
-   "msg": "📰 BTC 뉴스 [영향 큼] · ETF 수급/주요 기업 (점수 5)"
-  },
   {
    "t": 1796664633,
    "msg": "📰 BTC 뉴스 [영향 큼] · 파산·붕괴 (점수 4)"
@@ -542,15 +538,13 @@
   {
    "t": 1796731235,
    "msg": "🌙 밤사이 요약 (23:00~07:00 ET)"
+  },
+  {
+   "t": 1796736631,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 규제·소송 (점수 5)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796646637,
-   "title": "AM Markets Need to Know: Trump demands Fed rate cuts, Blue Origin raises $10B, and more",
-   "src": "TradingView",
-   "score": 5
-  },
   {
    "t": 1796647537,
    "title": "Trump Pushes for 'Giant' Rate Cut Days Before Fed Set to Hike Again",
@@ -592,6 +586,12 @@
    "title": "US President Donald Trump: If Fed hikes rates, I would respond unhappily",
    "src": "FXStreet",
    "score": 4
+  },
+  {
+   "t": 1796736631,
+   "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions",
+   "src": "CoinDesk",
+   "score": 5
   }
  ],
  "news_errors": [
