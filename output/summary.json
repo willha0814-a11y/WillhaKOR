@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-08T01:45:44+00:00",
- "generated_et": "12/07 20:45",
- "price": 46887.65,
- "price_time_et": "12/07 20:30",
+ "generated_utc": "2026-12-08T02:00:43+00:00",
+ "generated_et": "12/07 21:00",
+ "price": 46878.68,
+ "price_time_et": "12/07 21:00",
  "range_24h": [
   46048.81,
   48736.65
  ],
- "range_24h_pct": 5.73251165285529,
- "move_4h_pct": -1.6393425427913333,
+ "range_24h_pct": 5.733608540172215,
+ "move_4h_pct": -1.6561998617106277,
  "atr4": 1841.1352940820182,
- "atr4_pct": 3.926695609786411,
+ "atr4_pct": 3.9274469632720423,
  "daily": {
   "ma20": 56945.652,
   "ma50": 68354.5156,
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.0012670000000000001,
+ "funding_8h_pct": -0.001677,
  "funding_bucket": "≤p10",
- "oi_usd": 822719540,
+ "oi_usd": 822714120,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.6972756593379037,
-   "price_chg": 0.021438810860630042,
+   "oi_chg": 0.5866643714016018,
+   "price_chg": 0.06356606024902067,
    "type": "가격↑OI↑"
   },
   "4h": {
-   "oi_chg": 2.7564349142560562,
-   "price_chg": -1.2296877698993458,
+   "oi_chg": 2.7903663378535004,
+   "price_chg": -1.545989902299294,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -10.302065203649269,
-   "price_chg": 1.6181920634576574,
+   "oi_chg": -10.29443582410854,
+   "price_chg": 0.664343247590149,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -25.19000000000233,
- "dvol": 83.12,
- "dvol_chg_24h_pct": -6.406936155838306,
+ "basis_usd": -17.5199999999968,
+ "dvol": 83.08,
+ "dvol_chg_24h_pct": -3.1814473837548096,
  "fear_greed": [
   {
    "value": 7,
@@ -242,7 +242,7 @@
      "price": 48737
     },
     "slope_per_4h": -232,
-    "now": 47705,
+    "now": 47691,
     "next_run": 47023,
     "next_run_t": 1796736600,
     "status": "유효"
@@ -258,7 +258,7 @@
      "price": 46049
     },
     "slope_per_4h": 437,
-    "now": 47551,
+    "now": 47578,
     "next_run": 48832,
     "next_run_t": 1796736600,
     "status": "유효"
@@ -276,7 +276,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60219,
+    "now": 60218,
     "next_run": 60135,
     "next_run_t": 1796736600,
     "status": "유효"
@@ -292,7 +292,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 64065,
+    "now": 64070,
     "next_run": 64321,
     "next_run_t": 1796736600,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -304,7 +304,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 47.7
+   "rsi_now": 46.7
   },
   "divergence_1d": {
    "items": [],
@@ -486,12 +486,12 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 699.7172161948125,
-  "atr1h_pct": 1.4923273318129882,
-  "ema20_1h": 47265.58213946978,
-  "rsi1h": 47.67479379129796,
+  "atr1h": 673.3588436094691,
+  "atr1h_pct": 1.4363861004820722,
+  "ema20_1h": 47225.545745234565,
+  "rsi1h": 46.6802828367687,
   "hi24": 48736.65,
-  "lo24": 45828.59,
+  "lo24": 46048.81,
   "swing_above": [
    46923,
    46973,
@@ -502,7 +502,7 @@
    45910,
    45516
   ],
-  "last_close_t": 1796688000
+  "last_close_t": 1796691600
  },
  "s3": {
   "pending": null,
@@ -513,10 +513,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796646637,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 5)"
-  },
   {
    "t": 1796647537,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
@@ -544,15 +540,13 @@
   {
    "t": 1796694344,
    "msg": "📰 BTC 뉴스 [영향 큼] · 파산·붕괴 (점수 4)"
+  },
+  {
+   "t": 1796695243,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796643933,
-   "title": "Jobs report may resurface Fed debate over health of US labor market but won't stop rate hike",
-   "src": "TradingView",
-   "score": 6
-  },
   {
    "t": 1796646637,
    "title": "AM Markets Need to Know: Trump demands Fed rate cuts, Blue Origin raises $10B, and more",
@@ -593,6 +587,12 @@
    "t": 1796694344,
    "title": "Bitcoin Faces Worse Volatility Than FTX Collapse as Quantum Threats Loom",
    "src": "PYMNTS.com",
+   "score": 4
+  },
+  {
+   "t": 1796695243,
+   "title": "US President Donald Trump: If Fed hikes rates, I would respond unhappily",
+   "src": "FXStreet",
    "score": 4
   }
  ],
