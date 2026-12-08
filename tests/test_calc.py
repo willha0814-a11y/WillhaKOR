@@ -154,6 +154,14 @@ def test_telegram_format():
     # 옛 형식(note만)도 동작: 상황은 레벨 문구, 할 일은 note
     old = al.format_alert({"id": "trapfail-41700", "type": "close_4h_below", "level": 41700, "note": "롱 무효"}, ctx)
     assert old.startswith("🟡 재평가 | trapfail-41700") and "41,700" in old and "할 일: 롱 무효" in old
+    # 방향 표시: plan 없는 재평가도 상위 side가 있으면 제목에 방향
+    sd = al.format_alert({"id": "lose-44900", "type": "close_4h_below", "level": 44900, "kind": "재평가", "side": "숏",
+                          "situation": "4H 종가 44,900 아래", "action": "리테스트 숏 재평가"}, ctx)
+    assert sd.splitlines()[0] == "🟡 재평가 | 숏 · lose-44900"
+    from monitor import plan as pl
+    assert pl.validate_alerts([{"id": "a-1", "type": "price_above", "level": 1, "side": "롱"}]) == []
+    assert pl.validate_alerts([{"id": "a-1", "type": "price_above", "level": 1, "side": "long"}])
+    assert "    side: \"숏\"" in pl.dump_alerts([{"id": "a-1", "type": "price_above", "level": 1, "side": "숏"}], now_s=1)
     h = al.h3_signal_alert({"side": "롱", "close": 66100, "level": 65627, "sl": 61130, "chase_limit": 68600, "skip": False})
     assert "⚡ H3 신호" in h and "SL 61,130" in h and "68,600 위" in h
 

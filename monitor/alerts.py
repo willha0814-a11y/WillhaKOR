@@ -134,6 +134,9 @@ def format_alert(r, ctx):
     plan = r.get("plan") or {}
     kind = alert_kind(r)
     title = plan.get("scenario") or r.get("id")
+    side = plan.get("side") or r.get("side")
+    if side in ("롱", "숏") and side not in str(title):
+        title = f"{side} · {title}"
     situation = r.get("situation") or TYPE_KO.get(typ, typ).format(lv=lv)
     action = r.get("action") or r.get("note") or plan.get("order") or "다음 분석 확인"
     L = [f"{KIND_ICON[kind]} {kind} | {title}", f"상황: {situation}", f"할 일: {action}"]

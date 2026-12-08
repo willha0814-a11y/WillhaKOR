@@ -3,19 +3,21 @@
 #       funding_above / funding_below (Deribit 펀딩 %/8h)
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 / 단기 · situation: 상황 · action: 할 일 (텔레그램 문구)
+# side: (선택) 롱 / 숏 — 이 알림이 검토하는 진입 방향, 텔레그램 제목에 표시(plan.side가 있으면 그것을 씀)
 # announce: (선택, 단기만) true → 다음 모니터 실행 때 '🔵 단기 | 새 주문안'을 바로 1회 보냄(조건 충족 알림과 별개)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
 # 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1796693806            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/07 20:36"
+generated_ts: 1796697457            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/07 21:37"
 bedtime_note: "보유 없음 · 유지 주문 없음 · 밤사이 이벤트 없음(FOMC 12/9 14:00)"
 alerts:
   - id: "lose-44900"
     type: close_4h_below
     level: 44900
     kind: "재평가"
+    side: "숏"
     situation: "4H 종가 44,900 아래 (45.3k 강지지 이탈)"
     action: "45,000~45,500 리테스트 숏 정규 재평가 · 추격 숏 금지(43,900 아래)"
     once: true
@@ -23,6 +25,7 @@ alerts:
     type: close_4h_above
     level: 48800
     kind: "재평가"
+    side: "숏"
     situation: "4H 종가 48,800 위 안착 (48.7k 고점·불트랩 47.7k 3회 돌파)"
     action: "50,000~50,700 거부 숏 재평가 · 추격 롱 금지"
     once: true
@@ -30,6 +33,7 @@ alerts:
     type: price_above
     level: 50000
     kind: "재평가"
+    side: "숏"
     situation: "50,000 도달 (50.0~50.7k 저항·피보 0.382)"
     action: "4H 거부 확인 시 숏 재평가 · 추격 금지"
     once: true

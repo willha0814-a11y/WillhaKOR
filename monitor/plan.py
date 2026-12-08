@@ -165,12 +165,14 @@ def fmt_h3(o, price=None):
 TYPES = {"close_4h_above", "close_4h_below", "price_above", "price_below", "funding_above", "funding_below"}
 PLAN_KEYS = {"scenario", "side", "order", "entry", "sl", "tp1", "tp2", "qty", "margin", "risk", "rr",
              "app", "invalid", "chase", "as_of", "note", "leverage"}
+SIDES = ("롱", "숏")  # 알림 상위 side: 진입 방향(plan 없는 재평가 알림도 제목에 방향 표시)
 KINDS = {"진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고", "단기"}
 HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (손으로 고쳐도 됨)
 # type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
 #       funding_above / funding_below (Deribit 펀딩 %/8h)
 # once: true → 한 번 울리면 끝 / false → 조건이 계속되면 4시간마다 다시
 # kind: 진입 검토 / 보유 정리 / 보유 관리 / 재평가 / H3 신호 / 단기 · situation: 상황 · action: 할 일 (텔레그램 문구)
+# side: (선택) 롱 / 숏 — 이 알림이 검토하는 진입 방향, 텔레그램 제목에 표시(plan.side가 있으면 그것을 씀)
 # announce: (선택, 단기만) true → 다음 모니터 실행 때 '🔵 단기 | 새 주문안'을 바로 1회 보냄(조건 충족 알림과 별개)
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
 # 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
@@ -210,6 +212,8 @@ def validate_alerts(items):
             errs.append(f"{tag}: announce는 true/false")
         if a.get("announce") and a.get("kind") != "단기":
             errs.append(f"{tag}: announce는 kind 단기에만")
+        if "side" in a and a["side"] not in SIDES:
+            errs.append(f"{tag}: side는 {'/'.join(SIDES)} 중 하나")
         if a.get("kind") and a["kind"] not in KINDS:
             errs.append(f"{tag}: kind는 {sorted(KINDS)} 중 하나")
         extra = set(a.get("plan") or {}) - PLAN_KEYS
@@ -245,7 +249,7 @@ def dump_alerts(items, now_s=None, meta=None):
         L.append(f"  - id: {q(a['id'])}")
         L.append(f"    type: {a['type']}")
         L.append(f"    level: {q(a['level'])}")
-        for k in ("kind", "situation", "action"):
+        for k in ("kind", "side", "situation", "action"):
             if a.get(k):
                 L.append(f"    {k}: {q(a[k])}")
         if a.get("note"):
