@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-08T14:00:34+00:00",
- "generated_et": "12/08 09:00",
- "price": 47584.62,
- "price_time_et": "12/08 09:00",
+ "generated_utc": "2026-12-08T14:15:34+00:00",
+ "generated_et": "12/08 09:15",
+ "price": 47542.44,
+ "price_time_et": "12/08 09:15",
  "range_24h": [
   46481.96,
   48264.72
  ],
- "range_24h_pct": 3.7465046479303648,
- "move_4h_pct": 0.08444725538008235,
+ "range_24h_pct": 3.7498285742170614,
+ "move_4h_pct": -0.004269686884716961,
  "atr4": 1644.0327040935326,
- "atr4_pct": 3.4549665503129634,
+ "atr4_pct": 3.45803182187017,
  "daily": {
   "ma20": 56945.652,
   "ma50": 68354.5156,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.0005290000000000001,
+ "funding_8h_pct": -0.000569,
  "funding_bucket": "≤p10",
- "oi_usd": 817007910,
+ "oi_usd": 816635210,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.1449513655716661,
-   "price_chg": 0.0822790800391271,
-   "type": "가격↑OI↑"
-  },
-  "4h": {
-   "oi_chg": -0.15170683016207942,
-   "price_chg": 0.21380238442731958,
+   "oi_chg": -0.2620408454888534,
+   "price_chg": 0.12159706179044605,
    "type": "가격↑OI↓"
   },
+  "4h": {
+   "oi_chg": 0.10717478351378595,
+   "price_chg": 0.04532742435434667,
+   "type": "가격↑OI↑"
+  },
   "24h": {
-   "oi_chg": -3.6037182741759044,
-   "price_chg": 2.0769943624990406,
+   "oi_chg": -3.5288980276136916,
+   "price_chg": 2.0103635836972167,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -10.889999999999418,
- "dvol": 75.21,
- "dvol_chg_24h_pct": -10.10040640688501,
+ "basis_usd": -14.690000000002328,
+ "dvol": 75.29,
+ "dvol_chg_24h_pct": -10.004781257470707,
  "fear_greed": [
   {
    "value": 7,
@@ -260,7 +260,7 @@
      "price": 48737
     },
     "slope_per_4h": -232,
-    "now": 46994,
+    "now": 46979,
     "next_run": 46791,
     "next_run_t": 1796751000,
     "status": "돌파됨(12/08 03:00 봉)"
@@ -276,7 +276,7 @@
      "price": 46513
     },
     "slope_per_4h": 155,
-    "now": 47055,
+    "now": 47065,
     "next_run": 47191,
     "next_run_t": 1796751000,
     "status": "유효"
@@ -294,7 +294,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60132,
+    "now": 60130,
     "next_run": 60107,
     "next_run_t": 1796751000,
     "status": "유효"
@@ -310,7 +310,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 64333,
+    "now": 64338,
     "next_run": 64409,
     "next_run_t": 1796751000,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -485,7 +485,7 @@
  "short": {
   "ok": true,
   "atr1h": 554.2838075055852,
-  "atr1h_pct": 1.1648381504477394,
+  "atr1h_pct": 1.1658716033623542,
   "ema20_1h": 47446.372362418035,
   "rsi1h": 54.94447074715366,
   "hi24": 48264.72,
@@ -511,10 +511,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796664633,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 파산·붕괴 (점수 4)"
-  },
   {
    "t": 1796679356,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
@@ -542,15 +538,13 @@
   {
    "t": 1796736631,
    "msg": "📰 BTC 뉴스 [영향 큼] · 규제·소송 (점수 5)"
+  },
+  {
+   "t": 1796739334,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 관세/트럼프 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796647537,
-   "title": "Trump Pushes for 'Giant' Rate Cut Days Before Fed Set to Hike Again",
-   "src": "BigGo Finance",
-   "score": 4
-  },
   {
    "t": 1796661929,
    "title": "What BlackRock and Coinbase signed up for in Bitcoin’s quantum plan",
@@ -592,6 +586,12 @@
    "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions",
    "src": "CoinDesk",
    "score": 5
+  },
+  {
+   "t": 1796739334,
+   "title": "Vietnam fast-tracks $920M Trump Tower in Hanoi as US tariff talks continue",
+   "src": "kens5.com",
+   "score": 4
   }
  ],
  "news_errors": [
