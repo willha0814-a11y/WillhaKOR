@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-08T15:00:33+00:00",
- "generated_et": "12/08 10:00",
- "price": 46693.09,
- "price_time_et": "12/08 10:00",
+ "generated_utc": "2026-12-08T15:15:33+00:00",
+ "generated_et": "12/08 10:15",
+ "price": 46611.86,
+ "price_time_et": "12/08 10:15",
  "range_24h": [
   46513.24,
   48264.72
  ],
- "range_24h_pct": 3.7510475318724965,
- "move_4h_pct": -2.4208640437888063,
- "atr4": 1644.0327040935326,
- "atr4_pct": 3.520933620142794,
+ "range_24h_pct": 3.7575844431009684,
+ "move_4h_pct": -2.59061835248251,
+ "atr4": 1644.0341603123984,
+ "atr4_pct": 3.5270726384066164,
  "daily": {
   "ma20": 56945.652,
   "ma50": 68354.5156,
@@ -69,9 +69,9 @@
  ],
  "levels_below": [
   {
-   "price": 46391,
+   "price": 46377,
    "low": 46049,
-   "high": 46611,
+   "high": 46568,
    "touches": 3,
    "kinds": "L",
    "last": 1796731200,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.001158,
+ "funding_8h_pct": -0.001206,
  "funding_bucket": "≤p10",
- "oi_usd": 813755550,
+ "oi_usd": 813657460,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.39808182518086266,
-   "price_chg": -1.8735263089318832,
+   "oi_chg": -0.3646364941820246,
+   "price_chg": -1.9572844450427396,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -0.2885100884242209,
-   "price_chg": -1.9888708370591535,
+   "oi_chg": -0.3937376862864217,
+   "price_chg": -2.444422119807954,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -2.2298494901425103,
-   "price_chg": 0.24945842252275252,
-   "type": "가격↑OI↓"
+   "oi_chg": -2.395531067446144,
+   "price_chg": -1.30565230739913,
+   "type": "가격↓OI↓"
   }
  },
- "basis_usd": -13.339999999996508,
- "dvol": 76.51,
- "dvol_chg_24h_pct": -15.486579034574167,
+ "basis_usd": -12.809999999997672,
+ "dvol": 76.4,
+ "dvol_chg_24h_pct": -15.608085717441721,
  "fear_greed": [
   {
    "value": 7,
@@ -231,9 +231,9 @@
   "current": {
    "hi20": 64520.28,
    "lo20": 40810.66,
-   "atr": 1644.0327040935326,
+   "atr": 1644.0341603123984,
    "last_t": 1796716800,
-   "bars": 132
+   "bars": 131
   },
   "signals_recent": []
  },
@@ -251,7 +251,7 @@
      "price": 48737
     },
     "slope_per_4h": -232,
-    "now": 46936,
+    "now": 46921,
     "next_run": 46791,
     "next_run_t": 1796751000,
     "status": "돌파됨(12/08 03:00 봉)"
@@ -267,7 +267,7 @@
      "price": 46513
     },
     "slope_per_4h": 155,
-    "now": 47094,
+    "now": 47104,
     "next_run": 47191,
     "next_run_t": 1796751000,
     "status": "유효"
@@ -285,7 +285,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60125,
+    "now": 60123,
     "next_run": 60107,
     "next_run_t": 1796751000,
     "status": "유효"
@@ -301,7 +301,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 64354,
+    "now": 64360,
     "next_run": 64409,
     "next_run_t": 1796751000,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -381,7 +381,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 46391,
+    "price": 46377,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -395,7 +395,7 @@
     "tests": 4,
     "pierced": true,
     "reactions": 2,
-    "max_react_atr": 0.94,
+    "max_react_atr": 0.95,
     "vol_x": 14.4,
     "note": ""
    },
@@ -474,7 +474,7 @@
  "short": {
   "ok": true,
   "atr1h": 592.7506783980433,
-  "atr1h_pct": 1.2694612380505197,
+  "atr1h_pct": 1.2716735148480307,
   "ema20_1h": 47371.93975647346,
   "rsi1h": 40.70806621598821,
   "hi24": 48264.72,
@@ -500,10 +500,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796694344,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 파산·붕괴 (점수 4)"
-  },
   {
    "t": 1796695243,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
@@ -531,15 +527,13 @@
   {
    "t": 1796742033,
    "msg": "🔔 RSI 극단 | 15분 RSI 29 (과매도) · 레벨 46,391 근접"
+  },
+  {
+   "t": 1796742933,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796664633,
-   "title": "Bitcoin hovers below $50K as Tesla stock slides after SpaceX merger talks collapse",
-   "src": "Cointelegraph",
-   "score": 4
-  },
   {
    "t": 1796679356,
    "title": "Trump renews pressure on Fed to cut interest rates",
@@ -580,6 +574,12 @@
    "t": 1796740232,
    "title": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent",
    "src": "Orange County Register",
+   "score": 4
+  },
+  {
+   "t": 1796742933,
+   "title": "FACT FOCUS: Trump claims there ‘is no real inflation,’ demands Fed cut rates",
+   "src": "Times Leader",
    "score": 4
   }
  ],
