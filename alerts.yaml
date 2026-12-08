@@ -9,8 +9,8 @@
 # 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1796697457            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/07 21:37"
+generated_ts: 1796737013            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/08 08:36"
 bedtime_note: "보유 없음 · 유지 주문 없음 · 밤사이 이벤트 없음(FOMC 12/9 14:00)"
 alerts:
   - id: "lose-44900"
@@ -18,7 +18,7 @@ alerts:
     level: 44900
     kind: "재평가"
     side: "숏"
-    situation: "4H 종가 44,900 아래 (45.3k 강지지 이탈)"
+    situation: "4H 종가 44,900 아래 (45.1k 강지지 이탈)"
     action: "45,000~45,500 리테스트 숏 정규 재평가 · 추격 숏 금지(43,900 아래)"
     once: true
   - id: "hold-48800"
@@ -26,7 +26,7 @@ alerts:
     level: 48800
     kind: "재평가"
     side: "숏"
-    situation: "4H 종가 48,800 위 안착 (48.7k 고점·불트랩 47.7k 3회 돌파)"
+    situation: "4H 종가 48,800 위 안착 (48.3k 저항 4회·48.7k 고점 돌파)"
     action: "50,000~50,700 거부 숏 재평가 · 추격 롱 금지"
     once: true
   - id: "res-50000"
@@ -41,6 +41,7 @@ alerts:
     type: close_4h_below
     level: 40811
     kind: "H3 신호"
+    side: "숏"
     situation: "4H 종가가 20일 최저가 40,811 이탈 시"
     action: "신호 후 4시간 안에 시장가 진입 검토 · 앱 레버리지 3배로 변경 후 진입"
     once: true
@@ -49,30 +50,31 @@ alerts:
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가 · 레버리지 3배"
       entry: 40811
-      sl: 44493
-      qty: 0.0019
-      margin: 26
+      sl: 44099
+      qty: 0.0021
+      margin: 29
       risk: 7
       leverage: 3
       invalid: "4H 마감 후 4시간 경과"
-      chase: "38,970 아래면 진입 금지"
-      as_of: "12/07 20:35"
-  - id: "h3-long-64933"
+      chase: "39,167 아래면 진입 금지"
+      as_of: "12/08 08:35"
+  - id: "h3-long-64520"
     type: close_4h_above
-    level: 64933
+    level: 64520
     kind: "H3 신호"
-    situation: "4H 종가가 20일 최고가 64,933 돌파 시"
+    side: "롱"
+    situation: "4H 종가가 20일 최고가 64,520 돌파 시"
     action: "섀도 기록만(MA200 역방향) · 진입 안 함"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 롱"
       side: "롱"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
-      entry: 64933
-      sl: 61251
-      qty: 0.0018
-      margin: 23
+      entry: 64520
+      sl: 61232
+      qty: 0.0021
+      margin: 27
       risk: 7
       invalid: "4H 마감 후 4시간 경과"
-      chase: "66,774 위면 진입 금지"
-      as_of: "12/07 20:35"
+      chase: "66,164 위면 진입 금지"
+      as_of: "12/08 08:35"
