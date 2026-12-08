@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-08T01:30:34+00:00",
- "generated_et": "12/07 20:30",
- "price": 46925.25,
- "price_time_et": "12/07 20:15",
+ "generated_utc": "2026-12-08T01:45:44+00:00",
+ "generated_et": "12/07 20:45",
+ "price": 46887.65,
+ "price_time_et": "12/07 20:30",
  "range_24h": [
   46048.81,
   48736.65
  ],
- "range_24h_pct": 5.727918338208116,
- "move_4h_pct": -1.560465467049832,
+ "range_24h_pct": 5.73251165285529,
+ "move_4h_pct": -1.6393425427913333,
  "atr4": 1841.1352940820182,
- "atr4_pct": 3.923549249246447,
+ "atr4_pct": 3.926695609786411,
  "daily": {
   "ma20": 56945.652,
   "ma50": 68354.5156,
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.001027,
+ "funding_8h_pct": -0.0012670000000000001,
  "funding_bucket": "≤p10",
- "oi_usd": 822141090,
+ "oi_usd": 822719540,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.8514882290936887,
-   "price_chg": -0.431478974550481,
-   "type": "가격↓OI↑"
+   "oi_chg": 0.6972756593379037,
+   "price_chg": 0.021438810860630042,
+   "type": "가격↑OI↑"
   },
   "4h": {
-   "oi_chg": 2.762707493641847,
-   "price_chg": -1.4071856287425133,
+   "oi_chg": 2.7564349142560562,
+   "price_chg": -1.2296877698993458,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -10.464332982762969,
-   "price_chg": 1.797858839608213,
+   "oi_chg": -10.302065203649269,
+   "price_chg": 1.6181920634576574,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -45.23999999999796,
- "dvol": 83.02,
- "dvol_chg_24h_pct": -6.519536088278355,
+ "basis_usd": -25.19000000000233,
+ "dvol": 83.12,
+ "dvol_chg_24h_pct": -6.406936155838306,
  "fear_greed": [
   {
    "value": 7,
@@ -127,7 +127,7 @@
   }
  ],
  "options": {
-  "ts": 1796690739,
+  "ts": 1796694344,
   "puts": [
    {
     "strike": 50000,
@@ -136,44 +136,44 @@
    },
    {
     "strike": 45000,
-    "oi": 8632,
+    "oi": 8639,
     "main_expiry": "12/25"
    },
    {
     "strike": 40000,
-    "oi": 8515,
+    "oi": 8507,
     "main_expiry": "12/25"
    }
   ],
   "calls": [
    {
     "strike": 55000,
-    "oi": 5279,
+    "oi": 5274,
     "main_expiry": "12/11"
    },
    {
     "strike": 58000,
-    "oi": 3914,
+    "oi": 3918,
     "main_expiry": "12/25"
    },
    {
     "strike": 50000,
-    "oi": 3141,
+    "oi": 3452,
     "main_expiry": "12/25"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 203219
+  "biggest_expiry_oi": 203488
  },
  "flows": {
-  "ts": 1796690739,
+  "ts": 1796694344,
   "etf": {
    "last": {
     "date": "2026-12-07",
-    "total": 0.0,
+    "total": 343.8,
     "ibit": null
    },
-   "sum5": -1375.5,
+   "sum5": -1031.7,
    "days": [
     {
      "date": "2026-12-01",
@@ -197,11 +197,11 @@
     },
     {
      "date": "2026-12-07",
-     "total": 0.0,
+     "total": 343.8,
      "ibit": null
     }
    ],
-   "streak": 0
+   "streak": 1
   },
   "exch": {
    "date": "2026-12-06",
@@ -212,8 +212,8 @@
    "inflow_x30": 0.78
   },
   "okx": {
-   "funding_8h_pct": -0.00027492667207,
-   "ls_ratio": 2.0,
+   "funding_8h_pct": -0.00058088135286,
+   "ls_ratio": 1.89,
    "ls_ratio_7d_ago": 2.11
   },
   "errors": []
@@ -242,7 +242,7 @@
      "price": 48737
     },
     "slope_per_4h": -232,
-    "now": 47720,
+    "now": 47705,
     "next_run": 47023,
     "next_run_t": 1796736600,
     "status": "유효"
@@ -258,7 +258,7 @@
      "price": 46049
     },
     "slope_per_4h": 437,
-    "now": 47523,
+    "now": 47551,
     "next_run": 48832,
     "next_run_t": 1796736600,
     "status": "유효"
@@ -276,7 +276,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60221,
+    "now": 60219,
     "next_run": 60135,
     "next_run_t": 1796736600,
     "status": "유효"
@@ -292,7 +292,7 @@
      "price": 57209
     },
     "slope_per_4h": 87,
-    "now": 64059,
+    "now": 64065,
     "next_run": 64321,
     "next_run_t": 1796736600,
     "status": "이탈됨(11/30 19:00 봉)"
@@ -487,15 +487,15 @@
  "short": {
   "ok": true,
   "atr1h": 699.7172161948125,
-  "atr1h_pct": 1.491131568174517,
+  "atr1h_pct": 1.4923273318129882,
   "ema20_1h": 47265.58213946978,
   "rsi1h": 47.67479379129796,
   "hi24": 48736.65,
   "lo24": 45828.59,
   "swing_above": [
+   46923,
    46973,
-   47268,
-   48265
+   47268
   ],
   "swing_below": [
    46049,
@@ -513,10 +513,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796644833,
-   "msg": "🌙 밤사이 요약 (23:00~07:00 ET)"
-  },
   {
    "t": 1796646637,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 5)"
@@ -544,15 +540,13 @@
   {
    "t": 1796686240,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리/거시 지표 (점수 5)"
+  },
+  {
+   "t": 1796694344,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 파산·붕괴 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796622332,
-   "title": "FACT FOCUS: Trump claims there 'is no real inflation,' demands Fed cut rates",
-   "src": "Greenwich Time",
-   "score": 6
-  },
   {
    "t": 1796643933,
    "title": "Jobs report may resurface Fed debate over health of US labor market but won't stop rate hike",
@@ -594,6 +588,12 @@
    "title": "US jobs report fuels speculation on January 2027 Fed rate cut",
    "src": "Crypto Briefing",
    "score": 5
+  },
+  {
+   "t": 1796694344,
+   "title": "Bitcoin Faces Worse Volatility Than FTX Collapse as Quantum Threats Loom",
+   "src": "PYMNTS.com",
+   "score": 4
   }
  ],
  "news_errors": [
@@ -614,7 +614,7 @@
    "type": "close_4h_above",
    "level": 48800,
    "kind": "재평가",
-   "situation": "4H 종가 48,800 위 안착 (48.7k 고점·불트랩 47.8k 돌파)",
+   "situation": "4H 종가 48,800 위 안착 (48.7k 고점·불트랩 47.7k 3회 돌파)",
    "action": "50,000~50,700 거부 숏 재평가 · 추격 롱 금지",
    "once": true
   },
@@ -640,36 +640,36 @@
     "side": "숏",
     "order": "4H 종가 확인 후 시장가 · 미리 걸기 불가 · 레버리지 3배",
     "entry": 40811,
-    "sl": 44660,
-    "qty": 0.0018,
-    "margin": 24,
+    "sl": 44493,
+    "qty": 0.0019,
+    "margin": 26,
     "risk": 7,
     "leverage": 3,
     "invalid": "4H 마감 후 4시간 경과",
-    "chase": "38,887 아래면 진입 금지",
-    "as_of": "12/07 16:35"
+    "chase": "38,970 아래면 진입 금지",
+    "as_of": "12/07 20:35"
    }
   },
   {
-   "id": "h3-long-65193",
+   "id": "h3-long-64933",
    "type": "close_4h_above",
-   "level": 65193,
+   "level": 64933,
    "kind": "H3 신호",
-   "situation": "4H 종가가 20일 최고가 65,193 돌파 시",
+   "situation": "4H 종가가 20일 최고가 64,933 돌파 시",
    "action": "섀도 기록만(MA200 역방향) · 진입 안 함",
    "once": true,
    "plan": {
     "scenario": "[H3] 20일 돌파 롱",
     "side": "롱",
     "order": "4H 종가 확인 후 시장가 · 미리 걸기 불가",
-    "entry": 65193,
-    "sl": 61344,
+    "entry": 64933,
+    "sl": 61251,
     "qty": 0.0018,
     "margin": 23,
     "risk": 7,
     "invalid": "4H 마감 후 4시간 경과",
-    "chase": "67,117 위면 진입 금지",
-    "as_of": "12/07 16:35"
+    "chase": "66,774 위면 진입 금지",
+    "as_of": "12/07 20:35"
    }
   }
  ]
