@@ -1,20 +1,20 @@
 # The Leap (CME 2026-11) 대회 계좌 상태 — 사용자가 알려줄 때 Claude가 갱신한다.
 # 대회 예약 분석은 이 파일을 읽어 모드(공격/중립/방어)와 계약 수를 정한다.
-updated_et: "2026-12-09 11:07"
+updated_et: "2026-12-09 12:46"
 start_equity: 25000
-equity: 25000            # 현재 평가금액
+equity: 25019.5          # 현재 평가금액 (12:46 스크린샷 · 실현 -0.50 · 미실현 +20)
 peak_equity: 25000       # 대회 중 최고 평가금액
 max_drawdown_pct: 0.0    # 대회 최대 낙폭(%) — 점수 분모는 max(이 값, 1)
 rank: null               # 현재 순위 (거래 없음)
 rank250_score: null      # 리더보드 250위 근처 점수 (모르면 null)
-trade_days_utc: []       # (주문·취소만으로는 거래일 아님) 거래(진입·청산)가 있었던 UTC 날짜 — 입상 조건 최소 5일
+trade_days_utc: ["2026-12-09"]   # 앱 표시 1/5 (주문·취소만으로는 거래일 아님) 거래(진입·청산)가 있었던 UTC 날짜 — 입상 조건 최소 5일
 max_qty:                 # 주문 창 최대 보유 수량 (확인 전 null → 2로 가정)
-  MBTZ2026: null
+  MBTZ2026: null          # 2계약 주문 체결됨 · 한도 미확인
   MBTF2027: null
   METZ2026: null
-pending_orders:           # 미체결 주문 (T001 숏 리밋 4계약은 취소됨)
-  - {id: T002, symbol: MBTZ2026, side: 숏, order: 지정가, entry: 50800, sl: 52000, tp: null, qty: 2, placed_et: "2026-12-09 11:07", expire_et: "2026-12-09 19:07"}
-open_position: null      # 예: {symbol: MBTZ2026, side: 롱, qty: 2, entry: 50120, sl: 49600, tp: 51100}
+pending_orders: []       # T001 취소 · T002 체결
+open_position: {id: T002, symbol: MBTZ2026, side: 숏, qty: 2, entry: 50800, sl: 52000, tp: null, margin: 1018, opened_et: "2026-12-09 11:0x~11:30"}
+# 예: {symbol: MBTZ2026, side: 롱, qty: 2, entry: 50120, sl: 49600, tp: 51100}
 events_et:               # 고변동 일정 (발표 30분 전 무포지션, 발표 후 첫 30분봉 마감까지 대기)
   - "2026-12-09 14:00 FOMC 금리 결정 (14:30 기자회견)"
   - "2026-12-10 08:30 미국 11월 CPI"
