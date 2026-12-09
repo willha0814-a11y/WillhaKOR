@@ -1,34 +1,43 @@
 {
- "generated_utc": "2026-12-09T19:00:32+00:00",
- "generated_et": "12/09 14:00",
- "price": 50562.29,
- "price_time_et": "12/09 14:00",
+ "generated_utc": "2026-12-09T19:15:34+00:00",
+ "generated_et": "12/09 14:15",
+ "price": 49752.58,
+ "price_time_et": "12/09 14:15",
  "range_24h": [
   46801.84,
   51081.43
  ],
- "range_24h_pct": 8.463995598300638,
- "move_4h_pct": -0.005537417218071106,
- "atr4": 1566.9575592058181,
- "atr4_pct": 3.0990636682116617,
+ "range_24h_pct": 8.601744874336173,
+ "move_4h_pct": -1.6068595942378305,
+ "atr4": 1566.950532929999,
+ "atr4_pct": 3.1494859822947854,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
-  "ma200": 70386.69795,
-  "rsi": 25.564479804434285,
+  "ma200": 70387.6358,
+  "rsi": 25.564158267808082,
   "box_low": 40810.66,
   "box_high": 64520.28
  },
  "box_pos": "중앙 1/3",
  "levels_above": [
   {
-   "price": 50618,
-   "low": 50001,
-   "high": 51081,
-   "touches": 5,
-   "kinds": "HL",
+   "price": 49786,
+   "low": 49572,
+   "high": 50001,
+   "touches": 2,
+   "kinds": "L",
    "last": 1796832000,
    "round": false
+  },
+  {
+   "price": 50903,
+   "low": 50730,
+   "high": 51081,
+   "touches": 3,
+   "kinds": "HL",
+   "last": 1796832000,
+   "round": true
   },
   {
    "price": 52686,
@@ -55,15 +64,6 @@
    "touches": 41,
    "kinds": "HL",
    "last": 1796241600,
-   "round": true
-  },
-  {
-   "price": 64024,
-   "low": 64024,
-   "high": 64024,
-   "touches": 1,
-   "kinds": "H",
-   "last": 1795089600,
    "round": true
   }
  ],
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.003042,
+ "funding_8h_pct": -0.003217,
  "funding_bucket": "≤p5",
- "oi_usd": 806380150,
+ "oi_usd": 806024230,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.04277479783547644,
-   "price_chg": -0.5221759001489246,
+   "oi_chg": 0.18590265387585792,
+   "price_chg": -2.1598831092468407,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": 0.33642646479701277,
-   "price_chg": -0.03323507140300386,
+   "oi_chg": 0.3503678813576494,
+   "price_chg": -1.5116338917020578,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -0.7805651214996101,
-   "price_chg": 6.321578770291869,
+   "oi_chg": -0.7188612899178604,
+   "price_chg": 4.538259018715074,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -37.80999999999767,
- "dvol": 69.89,
- "dvol_chg_24h_pct": -9.31620604645127,
+ "basis_usd": -4.709999999999127,
+ "dvol": 71.9,
+ "dvol_chg_24h_pct": -6.708187362138296,
  "fear_greed": [
   {
    "value": 5,
@@ -240,9 +240,9 @@
   "current": {
    "hi20": 64520.28,
    "lo20": 40810.66,
-   "atr": 1566.9575592058181,
+   "atr": 1566.950532929999,
    "last_t": 1796817600,
-   "bars": 132
+   "bars": 131
   },
   "signals_recent": []
  },
@@ -260,7 +260,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47482,
+    "now": 47476,
     "next_run": 47429,
     "next_run_t": 1796851800,
     "status": "돌파됨(12/08 23:00 봉)"
@@ -276,7 +276,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46266,
+    "now": 46267,
     "next_run": 46276,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -294,7 +294,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59924,
+    "now": 59922,
     "next_run": 59906,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -310,7 +310,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 32953,
+    "now": 32936,
     "next_run": 32782,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -342,24 +342,16 @@
    "items": [],
    "rsi_now": 25.6
   },
-  "traps": [
-   {
-    "type": "위 트랩(불트랩)",
-    "level": 50618,
-    "name": "요약 레벨",
-    "t": 1796817600,
-    "wick_atr": 0.18
-   }
-  ],
+  "traps": [],
   "obstacles_above": [
    {
-    "price": 50618,
-    "score": 8,
-    "grade": "강",
+    "price": 49786,
+    "score": 7,
+    "grade": "중",
     "pts": {
      "반응": 1,
      "크기": 2,
-     "두께": 2,
+     "두께": 1,
      "TF": 1,
      "거래량": 2,
      "소진": 0
@@ -367,7 +359,26 @@
     "tests": 3,
     "pierced": true,
     "reactions": 1,
-    "max_react_atr": 1.55,
+    "max_react_atr": 1.51,
+    "vol_x": 7.11,
+    "note": ""
+   },
+   {
+    "price": 50903,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 1,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 3,
+    "pierced": true,
+    "reactions": 1,
+    "max_react_atr": 1.39,
     "vol_x": 10.31,
     "note": ""
    },
@@ -387,25 +398,6 @@
     "pierced": true,
     "reactions": 1,
     "max_react_atr": 6.17,
-    "vol_x": 10.31,
-    "note": ""
-   },
-   {
-    "price": 55057,
-    "score": 7,
-    "grade": "중",
-    "pts": {
-     "반응": 1,
-     "크기": 2,
-     "두께": 0,
-     "TF": 2,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 2,
-    "pierced": true,
-    "reactions": 1,
-    "max_react_atr": 3.94,
     "vol_x": 10.31,
     "note": ""
    }
@@ -482,7 +474,9 @@
     {
      "ratio": 0.382,
      "price": 49868,
-     "confluence": []
+     "confluence": [
+      49786
+     ]
     },
     {
      "ratio": 0.5,
@@ -505,7 +499,7 @@
  "short": {
   "ok": true,
   "atr1h": 614.3247077639,
-  "atr1h_pct": 1.2149859267922793,
+  "atr1h_pct": 1.2347594994348032,
   "ema20_1h": 49140.77199758868,
   "rsi1h": 78.61119795497552,
   "hi24": 51081.43,
@@ -529,14 +523,6 @@
  "errors": [],
  "alert_log": [
   {
-   "t": 1796785237,
-   "msg": "🌙 취침 전 점검 (22:00)"
-  },
-  {
-   "t": 1796786132,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
-  },
-  {
    "t": 1796787932,
    "msg": "📰 BTC 뉴스 [영향 큼] · 관세/트럼프 (점수 4)"
   },
@@ -559,21 +545,17 @@
   {
    "t": 1796839235,
    "msg": "📰 BTC 뉴스 [영향 큼] · 관세 (점수 4)"
+  },
+  {
+   "t": 1796843734,
+   "msg": "🚨 BTC 속보 [영향 매우 큼] · 금리/트럼프 (점수 7)"
+  },
+  {
+   "t": 1796843734,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 거시 지표 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796766332,
-   "title": "Fed prepares to raise rates as debate intensifies over how high they need to go",
-   "src": "KFXL",
-   "score": 5
-  },
-  {
-   "t": 1796776232,
-   "title": "Former Trump Treasury officials clash over expected Fed rate hike",
-   "src": "Fox Business",
-   "score": 4
-  },
   {
    "t": 1796786132,
    "title": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts",
@@ -613,6 +595,20 @@
    "src": "BigGo Finance",
    "score": 4,
    "theme": "관세"
+  },
+  {
+   "t": 1796843734,
+   "title": "Fed Unanimously Votes To Raise Interest Rates—Even After Trump’s Appeal",
+   "src": "Forbes",
+   "score": 7,
+   "theme": "금리"
+  },
+  {
+   "t": 1796843734,
+   "title": "WATCH LIVE: Fed Chair Kevin Warsh speaks after major interest rate decision",
+   "src": "Fox News",
+   "score": 4,
+   "theme": "거시 지표"
   }
  ],
  "news_errors": [
