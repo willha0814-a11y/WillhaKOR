@@ -1,0 +1,18 @@
+# The Leap (CME 2026-11) 대회 계좌 상태 — 사용자가 알려줄 때 Claude가 갱신한다.
+# 대회 예약 분석은 이 파일을 읽어 모드(공격/중립/방어)와 계약 수를 정한다.
+updated_et: "2026-12-09 09:40"
+start_equity: 25000
+equity: 25000            # 현재 평가금액
+peak_equity: 25000       # 대회 중 최고 평가금액
+max_drawdown_pct: 0.0    # 대회 최대 낙폭(%) — 점수 분모는 max(이 값, 1)
+rank: null               # 현재 순위 (거래 없음)
+rank250_score: null      # 리더보드 250위 근처 점수 (모르면 null)
+trade_days_utc: []       # 거래(진입·청산)가 있었던 UTC 날짜 — 입상 조건 최소 5일
+max_qty:                 # 주문 창 최대 보유 수량 (확인 전 null → 2로 가정)
+  MBTZ2026: null
+  MBTF2027: null
+  METZ2026: null
+open_position: null      # 예: {symbol: MBTZ2026, side: 롱, qty: 2, entry: 50120, sl: 49600, tp: 51100}
+events_et:               # 고변동 일정 (발표 30분 전 무포지션, 발표 후 첫 30분봉 마감까지 대기)
+  - "2026-12-09 14:00 FOMC 금리 결정 (14:30 기자회견)"
+  - "2026-12-10 08:30 미국 11월 CPI"

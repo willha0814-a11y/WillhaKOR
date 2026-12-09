@@ -1,0 +1,39 @@
+name: Contest data
+
+# TradingView The Leap (CME 2026-11, 11/23~12/18) 대회용 MBTZ 30분봉 계산값.
+# 대회 예약 분석(ET 09:45·15:30)이 실행 직전에 workflow_dispatch로 갱신한다. schedule은 예비용.
+# 대회 종료(12/18) 후 이 파일과 monitor/contest.py는 지워도 된다.
+on:
+  schedule:
+    - cron: "38 14 * * 1-5"   # ET 09:38 (EST)
+    - cron: "23 20 * * 1-5"   # ET 15:23 (EST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contest-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 대회 데이터 수집
+        run: python -m monitor.contest
+      - name: 결과 저장
+        run: |
+          git config user.name "btc-monitor-bot"
+          git config user.email "btc-monitor-bot@users.noreply.github.com"
+          git add output/contest.md output/contest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "contest $(date -u +%Y-%m-%dT%H:%MZ)" -q
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
