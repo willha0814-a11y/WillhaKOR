@@ -6,6 +6,7 @@ from pathlib import Path
 
 from monitor import calc
 from monitor import plan as pl
+from monitor import alerts as al
 
 
 def close(a, b, tol=1e-6):
@@ -164,6 +165,51 @@ def test_telegram_format():
     assert "    side: \"숏\"" in pl.dump_alerts([{"id": "a-1", "type": "price_above", "level": 1, "side": "숏"}], now_s=1)
     h = al.h3_signal_alert({"side": "롱", "close": 66100, "level": 65627, "sl": 61130, "chase_limit": 68600, "skip": False})
     assert "⚡ H3 신호" in h and "SL 61,130" in h and "68,600 위" in h
+
+
+def test_h3_leverage_v135():
+    close(calc.liq_pct(5), 15.0); close(calc.liq_pct(3), 28.3)
+    close(calc.liq_price(40000, "숏", 3), 40000 * 1.283)
+    assert calc.h3_leverage(7.0) == 5 and calc.h3_leverage(10.0) == 3 and calc.h3_leverage(12.5) is None
+    # SL 11.8% 숏(12/4 사례): 5배면 레버리지 3배 필요 + 청산가 거리 미달, 3배면 통과
+    sz5 = calc.size(2882, 0.25, 40811, 45639, 45)
+    assert any("레버리지 3배 필요" in b for b in calc.checks("H3", "숏", 40811, 45639, None, 2414, {}, sz5))
+    sz3 = calc.size(2882, 0.25, 40811, 45639, 45, leverage=3)
+    assert calc.checks("H3", "숏", 40811, 45639, None, 2414, {}, sz3) == []
+    close(sz3["margin"], sz3["notional"] / 3)
+    close(sz3["loss"], sz5["loss"])                      # 1회 위험(손실)은 레버리지와 무관
+    # 12% 초과는 건너뜀
+    sz = calc.size(2882, 0.25, 40000, 45200, 45, leverage=3)
+    assert any("건너뜀" in b for b in calc.checks("H3", "숏", 40000, 45200, None, 2600, {}, sz))
+    # plan: H3는 SL 거리로 레버리지 자동 선택, 직접 지정도 가능
+    out = pl.run_plan({"capital": 2882, "peak": 2882, "scenarios": [
+        {"name": "H3 숏", "grade": "H3", "side": "숏", "entry": 40811, "sl": 45639},
+        {"name": "H3 롱", "grade": "H3", "side": "롱", "entry": 65627, "sl": 60799},
+        {"name": "규칙 외 역추세", "grade": "규칙 외 역추세", "side": "롱", "entry": 42800, "sl": 39600}]},
+        {"atr4": 2414, "funding_8h_pct": -0.04, "basis_usd": 0, "price": 44000})
+    a, b, c = out["scenarios"]
+    assert a["leverage"] == 3 and a["fail"] == [] and a["liq"] > 52000
+    assert b["leverage"] == 5 and b["fail"] == []
+    assert c["risk_pct"] == 0.5
+    assert "레버리지" in pl.fmt_plan(out)
+
+
+def test_h3_ma200_and_alert_v135():
+    b = bars(130)
+    b.append({"t": b[-1]["t"] + 14400, "o": b[-1]["c"], "h": 63000, "l": b[-1]["c"], "c": 62800, "v": 300, "done": True})
+    _, sig = calc.h3_state(b, ma200=70000)
+    assert sig[-1]["ma200_ok"] is False and sig[-1]["lev"] == 5
+    _, sig2 = calc.h3_state(b, ma200=50000)
+    assert sig2[-1]["ma200_ok"] is True
+    _, sig3 = calc.h3_state(b)
+    assert sig3[-1]["ma200_ok"] is None
+    h = al.h3_signal_alert({**sig[-1], "chase_limit": 64000})
+    assert "MA200 역방향" in h and "주문" not in h
+    h3 = al.h3_signal_alert({"side": "숏", "close": 40811, "level": 41000, "sl": 45639, "chase_limit": 38400,
+                             "skip": False, "lev": 3, "ma200_ok": True})
+    assert "레버리지 3배" in h3
+    hs = al.h3_signal_alert({"side": "숏", "close": 40000, "level": 41000, "sl": 45200, "chase_limit": 38000, "skip": True})
+    assert "12% 초과" in hs
 
 
 if __name__ == "__main__":
