@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-09T00:15:35+00:00",
- "generated_et": "12/08 19:15",
- "price": 47355.42,
- "price_time_et": "12/08 19:00",
+ "generated_utc": "2026-12-09T00:30:32+00:00",
+ "generated_et": "12/08 19:30",
+ "price": 47387.9,
+ "price_time_et": "12/08 19:30",
  "range_24h": [
   46159.55,
   48141.13
  ],
- "range_24h_pct": 4.184484056946374,
- "move_4h_pct": -0.22277167746673765,
+ "range_24h_pct": 4.181615982138888,
+ "move_4h_pct": -0.15433675753747655,
  "atr4": 1586.790134105626,
- "atr4_pct": 3.3508099687546347,
+ "atr4_pct": 3.348513300031498,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
@@ -22,7 +22,7 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 47773,
+   "price": 47774,
    "low": 47180,
    "high": 48737,
    "touches": 8,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.000661,
+ "funding_8h_pct": -0.00066,
  "funding_bucket": "≤p10",
- "oi_usd": 808238120,
+ "oi_usd": 808662220,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.637102925695876,
-   "price_chg": -0.2812861925919674,
+   "oi_chg": 0.5985151104797248,
+   "price_chg": -0.07780739191309838,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": 0.13376804354634508,
-   "price_chg": -0.7918564359547076,
+   "oi_chg": 0.29306986786046263,
+   "price_chg": -0.6682499523127716,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -0.4712320813105575,
-   "price_chg": -0.3201178761248258,
-   "type": "가격↓OI↓"
+   "oi_chg": -0.8019555844815285,
+   "price_chg": 0.5501966958492366,
+   "type": "가격↑OI↓"
   }
  },
- "basis_usd": 46.09000000000378,
- "dvol": 75.74,
- "dvol_chg_24h_pct": -2.0561231087546927,
+ "basis_usd": -5.260000000002037,
+ "dvol": 75.68,
+ "dvol_chg_24h_pct": -2.1337126600284417,
  "fear_greed": [
   {
    "value": 5,
@@ -251,7 +251,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47880,
+    "now": 47875,
     "next_run": 47854,
     "next_run_t": 1796779800,
     "status": "유효"
@@ -267,7 +267,7 @@
      "price": 46513
     },
     "slope_per_4h": 155,
-    "now": 47452,
+    "now": 47462,
     "next_run": 47500,
     "next_run_t": 1796779800,
     "status": "이탈됨(12/08 07:00 봉)"
@@ -285,7 +285,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60058,
+    "now": 60057,
     "next_run": 60049,
     "next_run_t": 1796779800,
     "status": "유효"
@@ -301,7 +301,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 34234,
+    "now": 34217,
     "next_run": 34149,
     "next_run_t": 1796779800,
     "status": "유효"
@@ -322,7 +322,7 @@
   "traps": [],
   "obstacles_above": [
    {
-    "price": 47773,
+    "price": 47774,
     "score": 5,
     "grade": "중",
     "pts": {
@@ -476,7 +476,7 @@
  "short": {
   "ok": true,
   "atr1h": 531.1408163887544,
-  "atr1h_pct": 1.1216051222621495,
+  "atr1h_pct": 1.1208363662216607,
   "ema20_1h": 47279.149364178935,
   "rsi1h": 50.5464788063343,
   "hi24": 48141.13,
@@ -502,10 +502,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796736631,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 규제·소송 (점수 5)"
-  },
   {
    "t": 1796739334,
    "msg": "📰 BTC 뉴스 [영향 큼] · 관세/트럼프 (점수 4)"
@@ -533,15 +529,13 @@
   {
    "t": 1796766332,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 5)"
+  },
+  {
+   "t": 1796776232,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796695243,
-   "title": "US President Donald Trump: If Fed hikes rates, I would respond unhappily",
-   "src": "FXStreet",
-   "score": 4
-  },
   {
    "t": 1796736631,
    "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions",
@@ -583,6 +577,12 @@
    "title": "Fed prepares to raise rates as debate intensifies over how high they need to go",
    "src": "KFXL",
    "score": 5
+  },
+  {
+   "t": 1796776232,
+   "title": "Former Trump Treasury officials clash over expected Fed rate hike",
+   "src": "Fox Business",
+   "score": 4
   }
  ],
  "news_errors": [
