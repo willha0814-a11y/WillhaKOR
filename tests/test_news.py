@@ -77,3 +77,61 @@ def test_quiet_hours_higher_bar_and_format():
     out = nw.pick(item, {"news": {"seen": [], "sent": []}}, NOW, CFG)
     msg = nw.fmt(out[0], NOW, 98_450, -1.2)
     assert "BTC 뉴스" in msg and "Reuters" in msg and "98,450" in msg and "-1.2%" in msg
+
+
+CFG3 = {**CFG, "min_score": 3}  # 테마 묶기 테스트용(단독 기사 3점도 발송 후보)
+
+
+def test_theme_cooldown_groups_repeated_fed_stories():
+    """12/8 실제 사례: 연준 인상 예상 반복 보도 → 같은 테마는 더 높은 점수일 때만 재발송."""
+    CFG = {**CFG3}
+    st = {"news": {"seen": [], "sent": []}}
+    a = [it("Fed interest rate hike anticipated with inflation remaining stubbornly persistent", "OC Register", i="a")]
+    assert len(nw.pick(a, st, NOW, CFG)) == 1 and st["news"]["sent"][-1]["theme"] == "금리"
+    b = [it("Fed rate hikes may extend to spring", "MPA", i="b")]  # 같은 테마·같은 점수 → 건너뜀
+    assert nw.pick(b, st, NOW + 3600, CFG) == []
+    c = [it("Fed raises interest rates in emergency meeting", "Reuters", -110, i="c")]  # 더 강한 소식 → 통과
+    assert len(nw.pick(c, st, NOW + 7200, CFG)) == 1
+    d = [it("Former Trump Treasury officials clash over expected Fed rate hike", "Fox", -125, i="d")]
+    assert nw.pick(d, st, NOW + 7200 + 900, CFG) == []
+    # 테마 쿨다운(6시간) 지나면 같은 테마의 다른 이야기는 다시 발송 가능
+    late = NOW + 7200 + 6 * 3600 + 60
+    d2 = [it("ECB holds rates steady, signals cuts ahead", "Reuters", -(late - NOW) // 60 + 5, i="d2")]
+    assert len(nw.pick(d2, {"news": {"seen": [], "sent": st["news"]["sent"]}}, late, CFG)) == 1
+
+
+def test_theme_cooldown_backfills_old_sent_and_spares_events():
+    # 테마 기록이 없는 이전 발송 기록도 제목으로 테마 판정
+    st = {"news": {"seen": [], "sent": [{"t": NOW - 600, "title": "Fed poised to raise interest rates despite cuts demand", "score": 4}]}}
+    assert nw.pick([it("Officials expect another rate hike next month", "KFXL", i="x")], st, NOW, CFG3) == []
+    assert len(nw.pick([it("Officials expect another rate hike next month", "KFXL", i="x2")],
+                       {"news": {"seen": [], "sent": []}}, NOW, CFG3)) == 1
+    # 해킹 같은 사건 분류는 테마 묶기 대상 아님 → 다른 해킹은 발송
+    st2 = {"news": {"seen": [], "sent": [{"t": NOW - 600, "title": "Bybit hacked, $1.4B drained", "score": 4, "theme": None}]}}
+    assert len(nw.pick([it("Upbit hacked as hot wallet drained of $30M", "CoinDesk", i="y")], st2, NOW, CFG)) == 1
+
+
+def test_synonym_similarity():
+    assert nw.similar("Fed poised to raise interest rates", "Fed interest rate hikes poised")
+
+
+def test_news_loop_check_once_and_loop(tmp_path):
+    import json
+    from monitor import news_loop as nl
+    sp, sm = tmp_path / "state.json", tmp_path / "summary.json"
+    sm.write_text(json.dumps({"price": 47000}))
+    cfg = {"news": {**CFG, "enabled": True, "loop_interval_s": 60}, "quiet_hours_et": None}
+    items = [it("SEC sues Binance over unregistered securities", "Reuters", 0, i="s1"),
+             it("SEC sues Binance over securities violations", "CoinDesk", 0, i="s2")]
+    fetch = lambda feeds=None: (items, [])  # noqa: E731
+    sent = []
+    # 상태 기록이 없으면 보내지 않음(첫 실행 몰아 보내기 방지)
+    assert nl.check_once(NOW, cfg, sent.append, fetch, sp, sm) == 0 and sent == []
+    sp.write_text(json.dumps({"news": {"seen": [], "sent": []}}))
+    assert nl.check_once(NOW, cfg, sent.append, fetch, sp, sm) == 1 and "47,000" in sent[0]
+    assert json.loads(sp.read_text())["news"]["sent"][-1]["title"].startswith("SEC sues")
+    assert nl.check_once(NOW + 90, cfg, sent.append, fetch, sp, sm) == 0  # 같은 기사 재발송 없음
+    clock = [NOW]
+    runs, n = nl.loop(NOW + 300, cfg, sleep=lambda s: clock.__setitem__(0, clock[0] + s), now=lambda: clock[0],
+                      send=sent.append, fetch=fetch, state_path=sp, summary_path=sm)
+    assert runs == 5 and n == 0

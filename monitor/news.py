@@ -125,9 +125,23 @@ def fetch_all(feeds=None, timeout=8):
     return items, errors
 
 
+# 같은 뜻 다른 낱말을 하나로 (중복 기사 묶기: "raise rates" = "rate hikes")
+SYNONYM = {"raise": "hike", "raises": "hike", "raised": "hike", "raising": "hike", "hikes": "hike", "hiked": "hike",
+           "hiking": "hike", "increase": "hike", "rates": "rate", "cuts": "cut", "cutting": "cut",
+           "lower": "cut", "lowers": "cut", "federal": "fed", "reserve": "fed", "tariffs": "tariff"}
+
+# 테마 묶기 기본 분류(사건이 아니라 같은 이야기의 반복 보도가 많은 분류)
+THEME_CATS = ["금리", "거시 지표", "관세", "트럼프", "지정학", "정책", "ETF 수급", "기관 매매", "주요 기업"]
+
+
 # ---------- 점수 ----------
 def words(title):
-    return {w for w in re.findall(r"[a-z0-9$]+", title.lower()) if w not in STOP and len(w) > 2}
+    out = set()
+    for w in re.findall(r"[a-z0-9$]+", title.lower()):
+        if w in STOP or len(w) <= 2:
+            continue
+        out.add(SYNONYM.get(w, w))
+    return out
 
 
 def similar(a, b):
@@ -181,19 +195,39 @@ def pick(items, state, now_s, cfg, move_1h_pct=None, quiet=False):
             others = {o["source"] for o in fresh if o is not it and similar(o["title"], it["title"])} - {it["source"]}
             bonus_multi = 2 if len(others) >= 2 else 1 if others else 0
             total = base + bonus_multi + bonus_move
-            if total >= min_score and not any(similar(it["title"], x["title"]) for x in recent_sent):
+            # 같은 이야기 재발송 금지. 단 점수가 2 이상 높은 새 소식(예: 인상 '예상' → 인상 '결정')은 통과
+            if total >= min_score and not any(similar(it["title"], x["title"]) and x.get("score", 99) > total - 2
+                                              for x in recent_sent):
                 cands.append({**it, "score": total, "cats": cats, "others": len(others)})
         cands.sort(key=lambda c: (-c["score"], -(c["ts"] or 0)))
+        theme_sec = cfg.get("theme_cooldown_hours", 6) * 3600
+        theme_cats = set(cfg.get("theme_cats", THEME_CATS))
+        theme_recent = []
+        for x in sent:
+            if now_s - x["t"] >= theme_sec:
+                continue
+            th = x.get("theme")
+            if th is None and "theme" not in x:  # 이전 기록은 제목으로 테마를 다시 판정
+                cs = score_title(x.get("title", ""))[1]
+                th = cs[0] if cs and cs[0] in theme_cats else None
+            if th:
+                theme_recent.append({"theme": th, "score": x.get("score", 0)})
         for c in cands:
             if len(out) >= cfg.get("max_per_run", 3) or len(day_sent) + len(out) >= cfg.get("max_per_day", 10):
                 break
             if any(similar(c["title"], o["title"]) for o in out):
                 continue
+            # 테마 묶기: 같은 테마(대표 분류)를 최근에 같은 점수 이상으로 보냈으면 건너뜀(더 강한 소식만 통과)
+            theme = c["cats"][0] if c["cats"] and c["cats"][0] in theme_cats else None
+            if theme and any(x["theme"] == theme and x.get("score", 0) >= c["score"] for x in theme_recent + out):
+                continue
+            c["theme"] = theme
             out.append(c)
     for it in items:
         seen.add(it["id"])
     ns["seen"] = list(seen)[-600:] if len(seen) > 600 else list(seen)
-    ns["sent"] = (sent + [{"t": now_s, "title": o["title"], "src": o["source"], "score": o["score"]} for o in out])[-30:]
+    ns["sent"] = (sent + [{"t": now_s, "title": o["title"], "src": o["source"], "score": o["score"],
+                           "theme": o.get("theme")} for o in out])[-30:]
     return out
 
 

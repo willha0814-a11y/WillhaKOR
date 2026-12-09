@@ -7,6 +7,7 @@ name: BTC monitor
 #  - 동시 실행 그룹 덕분에 실행 중 1개 + 대기 1개까지만 존재 → 이어 달리기가 겹쳐도 하나로 합쳐진다.
 #  - 멈추려면: 저장소에 .github/STOP_CHAIN 파일을 만든다(내용 상관없음). 지우고 Actions에서 수동 실행하면 다시 시작.
 #  - 공개 저장소라 Actions 사용 시간은 무료(대기 시간 포함).
+#  - (2026-12-08) 대기 시간에는 뉴스만 1분 30초마다 확인해 속보를 바로 보낸다(monitor/news_loop.py, config news.loop_interval_s).
 on:
   schedule:
     - cron: "*/15 * * * *"   # 예비용 (누락이 잦음)
@@ -54,6 +55,8 @@ jobs:
       - name: 다음 실행 이어 달리기
         if: always()                 # 위 단계가 실패해도 이어 달리기는 끊지 않는다
         env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
           DELAY: ${{ github.event.inputs.chain_delay }}
         run: |
@@ -67,8 +70,19 @@ jobs:
             wait=$(( next - now ))
             [ $wait -lt 300 ] && wait=$(( wait + 900 ))   # 정각 직전에 시작한 실행이면 그 다음 정각으로(같은 15분에 두 번 실행 방지)
           fi
-          echo "다음 실행까지 ${wait}초 대기"
-          sleep $wait
+          echo "다음 실행까지 ${wait}초 대기 (그동안 뉴스만 빠르게 확인)"
+          end=$(( now + wait ))
+          if [ "${{ github.ref }}" = "refs/heads/main" ] && [ $wait -gt 120 ]; then
+            timeout $(( wait - 60 )) python -m monitor.news_loop --until $(( end - 60 )) || echo "뉴스 빠른 확인 종료(오류 무시)"
+            git config user.name "btc-monitor-bot"; git config user.email "btc-monitor-bot@users.noreply.github.com"
+            git add data/state.json || true
+            if ! git diff --cached --quiet; then
+              git commit -qm "news: 빠른 확인 상태 $(date -u +%Y-%m-%dT%H:%MZ)" || true
+              for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done || true
+            fi
+          fi
+          rem=$(( end - $(date -u +%s) ))
+          [ $rem -gt 0 ] && sleep $rem || true
           for i in 1 2 3; do
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/monitor.yml/dispatches" -f ref=main \
               && { echo "다음 실행 요청 완료"; exit 0; }

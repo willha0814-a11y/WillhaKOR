@@ -59,5 +59,7 @@ news:
   max_per_run: 3               # 15분 1회 최대 발송 수
   max_per_day: 10              # 24시간 최대 발송 수
   story_cooldown_hours: 12     # 같은 사건 재발송 금지 시간
+  theme_cooldown_hours: 6      # 같은 테마(금리·관세·거시 지표 등) 반복 보도는 이 시간 안에 더 높은 점수일 때만 다시 발송
+  loop_interval_s: 90          # 15분 실행 사이 대기 시간에 뉴스만 확인하는 간격(초, 최소 30)
   move_pct: 1.5                # 1시간 가격 ±1.5% 이상이면 +1점
   move_big_pct: 3              # ±3% 이상이면 +2점
