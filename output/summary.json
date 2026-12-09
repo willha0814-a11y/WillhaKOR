@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-09T20:30:33+00:00",
- "generated_et": "12/09 15:30",
- "price": 49734.85,
- "price_time_et": "12/09 15:30",
+ "generated_utc": "2026-12-09T20:45:32+00:00",
+ "generated_et": "12/09 15:45",
+ "price": 50014.33,
+ "price_time_et": "12/09 15:45",
  "range_24h": [
   46801.84,
   51081.43
  ],
- "range_24h_pct": 8.604811314400273,
- "move_4h_pct": -1.867531521463317,
+ "range_24h_pct": 8.55672764185785,
+ "move_4h_pct": -1.3160859598424057,
  "atr4": 1618.819066292142,
- "atr4_pct": 3.2548988612454686,
+ "atr4_pct": 3.2367104913574605,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
@@ -21,15 +21,6 @@
  },
  "box_pos": "중앙 1/3",
  "levels_above": [
-  {
-   "price": 50001,
-   "low": 50001,
-   "high": 50001,
-   "touches": 1,
-   "kinds": "L",
-   "last": 1796371200,
-   "round": true
-  },
   {
    "price": 50778,
    "low": 50523,
@@ -65,9 +56,27 @@
    "kinds": "HL",
    "last": 1796241600,
    "round": true
+  },
+  {
+   "price": 64024,
+   "low": 64024,
+   "high": 64024,
+   "touches": 1,
+   "kinds": "H",
+   "last": 1795089600,
+   "round": true
   }
  ],
  "levels_below": [
+  {
+   "price": 50001,
+   "low": 50001,
+   "high": 50001,
+   "touches": 1,
+   "kinds": "L",
+   "last": 1796371200,
+   "round": true
+  },
   {
    "price": 48630,
    "low": 48141,
@@ -103,40 +112,31 @@
    "kinds": "L",
    "last": 1796414400,
    "round": false
-  },
-  {
-   "price": 40811,
-   "low": 40811,
-   "high": 40811,
-   "touches": 1,
-   "kinds": "L",
-   "last": 1796472000,
-   "round": false
   }
  ],
- "funding_8h_pct": -0.0035080000000000003,
+ "funding_8h_pct": -0.003545,
  "funding_bucket": "≤p5",
- "oi_usd": 799417300,
+ "oi_usd": 797338180,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.021887404094722562,
-   "price_chg": 0.3341792887518791,
+   "oi_chg": -0.2747921404940179,
+   "price_chg": 0.5406128003795363,
    "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": -0.3037502151423177,
-   "price_chg": -1.9125483683926081,
+   "oi_chg": -0.7132353379753043,
+   "price_chg": -1.4258994280398452,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -0.8535169078674465,
-   "price_chg": 4.251289651139145,
+   "oi_chg": -1.0173582635325862,
+   "price_chg": 5.152090455346281,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -13.959999999999127,
- "dvol": 70.82,
- "dvol_chg_24h_pct": -8.08565866320572,
+ "basis_usd": -14.5,
+ "dvol": 70.18,
+ "dvol_chg_24h_pct": -8.916288124594407,
  "fear_greed": [
   {
    "value": 5,
@@ -145,16 +145,16 @@
   }
  ],
  "options": {
-  "ts": 1796845531,
+  "ts": 1796849132,
   "puts": [
    {
     "strike": 45000,
-    "oi": 8700,
+    "oi": 9261,
     "main_expiry": "12/25"
    },
    {
     "strike": 40000,
-    "oi": 8620,
+    "oi": 8616,
     "main_expiry": "12/25"
    },
    {
@@ -166,7 +166,7 @@
   "calls": [
    {
     "strike": 60000,
-    "oi": 9922,
+    "oi": 9844,
     "main_expiry": "12/25"
    },
    {
@@ -176,15 +176,15 @@
    },
    {
     "strike": 55000,
-    "oi": 5423,
+    "oi": 5007,
     "main_expiry": "12/11"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 204133
+  "biggest_expiry_oi": 203800
  },
  "flows": {
-  "ts": 1796845531,
+  "ts": 1796849132,
   "etf": {
    "last": {
     "date": "2026-12-08",
@@ -230,8 +230,8 @@
    "inflow_x30": 1.37
   },
   "okx": {
-   "funding_8h_pct": -0.0074144305811300005,
-   "ls_ratio": 1.36,
+   "funding_8h_pct": -0.00523193916391,
+   "ls_ratio": 1.42,
    "ls_ratio_7d_ago": 4.06
   },
   "errors": []
@@ -260,7 +260,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47450,
+    "now": 47444,
     "next_run": 47429,
     "next_run_t": 1796851800,
     "status": "돌파됨(12/08 23:00 봉)"
@@ -276,7 +276,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46272,
+    "now": 46273,
     "next_run": 46276,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -294,7 +294,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59913,
+    "now": 59912,
     "next_run": 59906,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -310,7 +310,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 32850,
+    "now": 32833,
     "next_run": 32782,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -360,25 +360,6 @@
   ],
   "obstacles_above": [
    {
-    "price": 50001,
-    "score": 6,
-    "grade": "중",
-    "pts": {
-     "반응": 1,
-     "크기": 2,
-     "두께": 0,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 3,
-    "pierced": true,
-    "reactions": 1,
-    "max_react_atr": 1.4,
-    "vol_x": 7.11,
-    "note": ""
-   },
-   {
     "price": 50778,
     "score": 8,
     "grade": "강",
@@ -415,9 +396,47 @@
     "max_react_atr": 6.17,
     "vol_x": 10.31,
     "note": ""
+   },
+   {
+    "price": 55057,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 0,
+     "TF": 2,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 2,
+    "pierced": true,
+    "reactions": 1,
+    "max_react_atr": 4.0,
+    "vol_x": 10.31,
+    "note": ""
    }
   ],
   "obstacles_below": [
+   {
+    "price": 50001,
+    "score": 6,
+    "grade": "중",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 0,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 3,
+    "pierced": true,
+    "reactions": 1,
+    "max_react_atr": 1.4,
+    "vol_x": 7.11,
+    "note": ""
+   },
    {
     "price": 48630,
     "score": 9,
@@ -453,25 +472,6 @@
     "pierced": true,
     "reactions": 4,
     "max_react_atr": 2.93,
-    "vol_x": 14.25,
-    "note": ""
-   },
-   {
-    "price": 45081,
-    "score": 9,
-    "grade": "강",
-    "pts": {
-     "반응": 2,
-     "크기": 2,
-     "두께": 2,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 4,
-    "pierced": true,
-    "reactions": 2,
-    "max_react_atr": 1.74,
     "vol_x": 14.25,
     "note": ""
    }
@@ -514,7 +514,7 @@
  "short": {
   "ok": true,
   "atr1h": 722.1793714950501,
-  "atr1h_pct": 1.452059011930367,
+  "atr1h_pct": 1.4439449083793585,
   "ema20_1h": 49214.65942638976,
   "rsi1h": 61.92903703729397,
   "hi24": 51081.43,
