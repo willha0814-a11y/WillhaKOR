@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-09T03:00:37+00:00",
- "generated_et": "12/08 22:00",
- "price": 47003.47,
- "price_time_et": "12/08 22:00",
+ "generated_utc": "2026-12-09T03:15:32+00:00",
+ "generated_et": "12/08 22:15",
+ "price": 47103.78,
+ "price_time_et": "12/08 22:15",
  "range_24h": [
   46159.55,
   48141.13
  ],
- "range_24h_pct": 4.215816406746129,
- "move_4h_pct": -0.5924884769821004,
- "atr4": 1586.790134105626,
- "atr4_pct": 3.3758999795241205,
+ "range_24h_pct": 4.206838601912617,
+ "move_4h_pct": -0.38034312939660975,
+ "atr4": 1586.7934215886175,
+ "atr4_pct": 3.3687178005430085,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
@@ -69,7 +69,7 @@
  ],
  "levels_below": [
   {
-   "price": 46690,
+   "price": 46686,
    "low": 46049,
    "high": 47268,
    "touches": 6,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.000862,
+ "funding_8h_pct": -0.000861,
  "funding_bucket": "≤p10",
- "oi_usd": 804386460,
+ "oi_usd": 804527600,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.785556284916511,
-   "price_chg": -1.4496937827734202,
+   "oi_chg": -0.8251642637040035,
+   "price_chg": -0.6957486012084346,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": 0.23113109719947733,
-   "price_chg": -0.7569992821249039,
+   "oi_chg": 0.17509058810920575,
+   "price_chg": -0.8111773252753252,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -1.4982256952913886,
-   "price_chg": 0.3196545843764831,
+   "oi_chg": -1.533939664369166,
+   "price_chg": 0.9792269599331105,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": 0.11000000000058208,
- "dvol": 75.39,
- "dvol_chg_24h_pct": -9.256138661531054,
+ "basis_usd": 0.25,
+ "dvol": 75.25,
+ "dvol_chg_24h_pct": -9.424650938854118,
  "fear_greed": [
   {
    "value": 5,
@@ -231,9 +231,9 @@
   "current": {
    "hi20": 64520.28,
    "lo20": 40810.66,
-   "atr": 1586.790134105626,
+   "atr": 1586.7934215886175,
    "last_t": 1796760000,
-   "bars": 132
+   "bars": 131
   },
   "signals_recent": []
  },
@@ -251,7 +251,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47822,
+    "now": 47817,
     "next_run": 47599,
     "next_run_t": 1796823000,
     "status": "유효"
@@ -267,7 +267,7 @@
      "price": 46513
     },
     "slope_per_4h": 155,
-    "now": 47559,
+    "now": 47568,
     "next_run": 47965,
     "next_run_t": 1796823000,
     "status": "이탈됨(12/08 07:00 봉)"
@@ -285,7 +285,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 60039,
+    "now": 60037,
     "next_run": 59964,
     "next_run_t": 1796823000,
     "status": "유효"
@@ -301,7 +301,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 34046,
+    "now": 34029,
     "next_run": 33329,
     "next_run_t": 1796823000,
     "status": "유효"
@@ -381,7 +381,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 46690,
+    "price": 46686,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -476,7 +476,7 @@
  "short": {
   "ok": true,
   "atr1h": 542.6079335001675,
-  "atr1h_pct": 1.1543997358070957,
+  "atr1h_pct": 1.1519413802887317,
   "ema20_1h": 47301.57709454451,
   "rsi1h": 46.19664576716652,
   "hi24": 48141.13,
@@ -502,10 +502,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796740232,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 4)"
-  },
   {
    "t": 1796742033,
    "msg": "🔔 RSI 극단 | 15분 RSI 29 (과매도) · 레벨 46,391 근접"
@@ -533,15 +529,13 @@
   {
    "t": 1796785237,
    "msg": "🌙 취침 전 점검 (22:00)"
+  },
+  {
+   "t": 1796786132,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796736631,
-   "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions",
-   "src": "CoinDesk",
-   "score": 5
-  },
   {
    "t": 1796739334,
    "title": "Vietnam fast-tracks $920M Trump Tower in Hanoi as US tariff talks continue",
@@ -582,6 +576,12 @@
    "t": 1796776232,
    "title": "Former Trump Treasury officials clash over expected Fed rate hike",
    "src": "Fox Business",
+   "score": 4
+  },
+  {
+   "t": 1796786132,
+   "title": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts",
+   "src": "CNBC",
    "score": 4
   }
  ],
