@@ -149,7 +149,7 @@ def fmt_h3(o, price=None):
     L.append(f"H3 20일 최고 {n0(c['hi20'])}{d(c['hi20'])} / 최저 {n0(c['lo20'])}{d(c['lo20'])} · ATR {n0(a)} · 기준 {et(c['last_t'])} 시작 봉")
     for s in o["signals_recent"]:
         L.append(f"- 신호 {et(s['t'] + 14400)} 마감 {s['side']} 종가 {n0(s['close'])} (레벨 {n0(s['level'])}) · SL {n0(s['sl'])} ({s['sl_pct']:.1f}%)"
-                 + (" · SL 7.5% 초과 건너뜀" if s["skip"] else "")
+                 + (" · SL 12% 초과 건너뜀" if s["skip"] else (" · 레버리지 3배" if s.get("leverage") == 3 else ""))
                  + f" · 추격 한계 {n0(s['chase_limit'])} · 유효 ~{et(s['valid_until'])}")
     if not o["signals_recent"]:
         L.append("- 신호 기록 없음")
@@ -177,6 +177,7 @@ HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (
 # plan: (선택) 있으면 텔레그램에 주문(진입·SL·TP)과 사이즈(증거금/배수)를 같이 보냄
 # 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
+# trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
 """
 
@@ -223,11 +224,29 @@ def validate_alerts(items):
 
 
 META_KEYS = ("s3_block", "bedtime_note")
+TRAIL_KEYS = {"label", "side", "entry_time", "sl", "mult"}   # 보유 추세 포지션 트레일링 SL 알림(v14.0.0)
 
 
 def validate_meta(meta):
     errs = []
     for k, v in (meta or {}).items():
+        if k == "trail":
+            if v is None:
+                continue
+            if not isinstance(v, dict):
+                errs.append("trail은 {label, side, entry_time, sl, mult} 객체")
+                continue
+            if set(v) - TRAIL_KEYS:
+                errs.append(f"trail에 모르는 항목 {sorted(set(v) - TRAIL_KEYS)}")
+            if v.get("side") not in SIDES:
+                errs.append("trail.side는 롱/숏")
+            if not isinstance(v.get("sl"), (int, float)) or isinstance(v.get("sl"), bool):
+                errs.append("trail.sl은 숫자")
+            try:
+                parse_et(str(v.get("entry_time", "")))
+            except Exception:  # noqa: BLE001
+                errs.append("trail.entry_time은 'YYYY-MM-DD HH:MM'(ET)")
+            continue
         if k not in META_KEYS:
             errs.append(f"모르는 상위 항목 {k} (허용: {', '.join(META_KEYS)})")
         elif v is not None and not isinstance(v, str):
@@ -244,6 +263,11 @@ def dump_alerts(items, now_s=None, meta=None):
     for k in META_KEYS:
         if (meta or {}).get(k):
             L.append(f"{k}: {q(meta[k])}")
+    if (meta or {}).get("trail"):
+        L.append("trail:   # 보유 추세 포지션: 모니터가 4H 마감마다 새 트레일링 SL을 알림")
+        for k in ("label", "side", "entry_time", "sl", "mult"):
+            if k in meta["trail"]:
+                L.append(f"  {k}: {q(meta['trail'][k])}")
     L.append("alerts:")
     for a in items:
         L.append(f"  - id: {q(a['id'])}")

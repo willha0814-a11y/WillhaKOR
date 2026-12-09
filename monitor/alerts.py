@@ -178,18 +178,30 @@ def warn(title, situation, action):
     return "\n".join([f"⚠ 시장 경고 | {title}", f"상황: {situation}", f"할 일: {action}"])
 
 
-def h3_signal_alert(sg):
+def h3_signal_alert(sg, night=False):
+    """H3 신호 즉시 알림(v14.0.0): MA200 순방향 신호만 호출된다. night = 수면 시간(ET 23~07시) 마감 신호."""
     side = sg["side"]
     word = "최고가" if side == "롱" else "최저가"
     L = [f"⚡ H3 신호 | 20일 {'돌파 롱' if side == '롱' else '이탈 숏'}",
          f"상황: 4H 종가 {_n(sg['close'])}이 20일 {word} {_n(sg['level'])} {'돌파' if side == '롱' else '이탈'}"]
     if sg.get("skip"):
-        L.append("할 일: 진입 안 함 (SL 거리 7.5% 초과 → 건너뜀, 섀도 기록만)")
+        L.append("할 일: 진입 안 함 (SL 거리 12% 초과 → 건너뜀)")
     else:
-        L.append(f"할 일: 신호 후 4시간 안에 시장가 진입 검토 → \"진입 확인 {side}\" 요청으로 사이즈 확인")
-        L.append(f"주문: 시장가 · SL {_n(sg['sl'])} · TP 없음·트레일링")
+        when = "밤 신호 → 08:30 분석에서 추격 한계 안이면 진입" if night else "지금 시장가 진입 검토(신호 후 4시간 유효)"
+        L.append(f"할 일: {when}")
+        lev = " · 앱 레버리지 3배로 변경 후 진입" if sg.get("leverage") == 3 else ""
+        L.append(f"주문: 시장가 → 즉시 SL {_n(sg['sl'])} · TP 없음·트레일링{lev}")
         L.append(f"추격 금지: {_n(sg['chase_limit'])} {'위' if side == '롱' else '아래'}면 진입하지 않기")
     return "\n".join(L)
+
+
+def trail_alert(label, side, old_sl, new_sl, ext_close, price):
+    """보유 추세 포지션 트레일링 SL 이동 알림(v14.0.0)."""
+    return "\n".join([
+        f"🔁 보유 관리 | {label} {side} 트레일링 SL",
+        f"현재: {_n(price)}",
+        f"상황: 4H 마감 기준 {'최고' if side == '롱' else '최저'} 종가 {_n(ext_close)} → 새 SL {_n(new_sl)} (이전 {_n(old_sl)})",
+        f"할 일: 앱 SL을 {_n(new_sl)}로 수정 (이익 쪽으로만)"])
 
 
 def in_quiet_hours(now_s, qh):

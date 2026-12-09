@@ -25,11 +25,11 @@ def test_size():
 
 
 def test_risk():
-    assert calc.applied_risk_pct("정규", 2000, 2000)[0] == 2.0
+    assert calc.applied_risk_pct("정규", 2000, 2000)[0] == 1.0          # v14.0.0 정규 2% → 1%
     assert calc.applied_risk_pct("H3", 2000, 2000)[0] == 0.5
     assert calc.applied_risk_pct("정규", 2000, 2000, confirmed_group=True)[0] == 5.0
     assert calc.applied_risk_pct("탐색", 1750, 2000)[0] == 0.5          # −12.5% → 절반
-    assert calc.applied_risk_pct("정규", 1800, 2000, cooldown=True)[0] == 1.0  # −10% + 쿨다운 → 한 번만 절반
+    assert calc.applied_risk_pct("정규", 1800, 2000, cooldown=True)[0] == 0.5  # −10% + 쿨다운 → 한 번만 절반
     assert calc.applied_risk_pct("정규", 1500, 2000)[0] == 0.0          # −25% → 중지
     assert calc.tier_risk_pct(12000) == 3.0
 
@@ -112,7 +112,7 @@ def test_plan_and_alerts():
         {"name": "H3 숏", "grade": "H3", "side": "숏", "entry": 50000, "sl": 54000}]},
         {"atr4": 1000, "funding_8h_pct": 0.001, "basis_usd": -200, "price": 50000})
     r = out["scenarios"]
-    assert r[0]["risk_pct"] == 2.0 and r[1]["risk_pct"] == 0.5 and r[1].get("rr") is None
+    assert r[0]["risk_pct"] == 1.0 and r[1]["risk_pct"] == 0.5 and r[1].get("rr") is None
     assert r[0]["app"]["entry"] == 49800                 # |−0.4%| ≥ 0.3% → 보정
     assert "| 항목 |" in pl.fmt_plan(out)
     items = [{"id": "h3-long-62000", "type": "close_4h_above", "level": 62000, "note": "H3 \"돌파\" 롱: 4H 종가 확인",
@@ -164,6 +164,43 @@ def test_telegram_format():
     assert "    side: \"숏\"" in pl.dump_alerts([{"id": "a-1", "type": "price_above", "level": 1, "side": "숏"}], now_s=1)
     h = al.h3_signal_alert({"side": "롱", "close": 66100, "level": 65627, "sl": 61130, "chase_limit": 68600, "skip": False})
     assert "⚡ H3 신호" in h and "SL 61,130" in h and "68,600 위" in h
+
+
+def test_v14_h3_band_trend_trail():
+    from monitor import alerts as al, main as mn
+    # SL 거리 밴드: 7.5~12% → 3배, 12% 초과 → 건너뜀
+    b = bars(130)
+    b.append({"t": b[-1]["t"] + 14400, "o": b[-1]["c"], "h": 63000, "l": b[-1]["c"], "c": 62800, "v": 300, "done": True})
+    s = calc.h3_state(b)[1][-1]
+    assert s["leverage"] == (3 if s["sl_pct"] > 7.5 else 5) and s["skip"] == (s["sl_pct"] > 12)
+    s3 = calc.h3_state(b, sl_mult=1.5)[1][-1]
+    close(s3["sl"], 62800 - 1.5 * s3["atr"])                       # H3-S SL 1.5ATR
+    # MA200 순방향만
+    assert mn.h3_with_trend({"side": "롱", "close": 60000}, 55000) and not mn.h3_with_trend({"side": "롱", "close": 50000}, 55000)
+    assert mn.h3_with_trend({"side": "숏", "close": 50000}, 55000) and not mn.h3_with_trend({"side": "숏", "close": 50000}, None)
+    # 밤 신호·3배 문구
+    h = al.h3_signal_alert({"side": "숏", "close": 40000, "level": 40800, "sl": 43400, "chase_limit": 38500, "skip": False, "leverage": 3}, night=True)
+    assert "08:30" in h and "레버리지 3배" in h and "38,500 아래" in h
+    # trail 상위 항목 검사·YAML 왕복
+    tr = {"label": "H3", "side": "롱", "entry_time": "2026-12-01 11:00", "sl": 60000}
+    assert pl.validate_meta({"trail": tr}) == [] and pl.validate_meta({"trail": {"side": "x", "sl": "a", "entry_time": "bad"}})
+    import yaml
+    doc = yaml.safe_load(pl.dump_alerts([], now_s=1, meta={"trail": tr}))
+    assert doc["trail"]["sl"] == 60000 and doc["trail"]["side"] == "롱"
+    # 트레일링 알림: 새 4H 마감에서 이익 쪽으로만, 같은 봉 중복 없음
+    t_in = b[-1]["t"]
+    for px in (64000, 66000):
+        b.append({"t": b[-1]["t"] + 14400, "o": px, "h": px + 300, "l": px - 300, "c": px, "v": 100, "done": True})
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    tr2 = {"label": "H3", "side": "롱", "entry_time": datetime.fromtimestamp(t_in, ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"), "sl": 55000}
+    st = {}
+    m1 = mn.trail_check(tr2, b, b, st, 66000)
+    assert m1 and "🔁 보유 관리" in m1 and st["trail"]["sl"] > 55000
+    assert mn.trail_check(tr2, b, b, st, 66000) is None             # 같은 봉 두 번 알리지 않음
+    b.append({"t": b[-1]["t"] + 14400, "o": 60000, "h": 60300, "l": 59700, "c": 60000, "v": 100, "done": True})
+    before = st["trail"]["sl"]
+    assert mn.trail_check(tr2, b, b, st, 60000) is None and st["trail"]["sl"] == before   # 하락해도 내리지 않음
 
 
 if __name__ == "__main__":

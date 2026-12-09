@@ -14,8 +14,8 @@ H3_SL_3X_PCT, H3_SL_MAX_PCT = 7.5, 12.0
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
 RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5, "S3": 1.8}  # S3 TP = 2R(수수료·슬리피지 차감 후 약 1.9)
-RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "재량": 1.0, "정규": 2.0, "단기": 0.5, "S3": 0.5}  # 재량 = 규칙 외(v13.8.1 용어)
-HOLD_DAYS = {"H3": 7, "단기": 1.5, "S3": 2, "default": 3}   # 펀딩 비용 추정용 평균 보유일
+RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "재량": 1.0, "정규": 1.0, "H3-S": 0.5, "단기": 0.5, "S3": 0.5}  # 재량 = 규칙 외(v13.8.1 용어)
+HOLD_DAYS = {"H3": 7, "H3-S": 7, "단기": 1.5, "S3": 2, "default": 3}   # 펀딩 비용 추정용 평균 보유일
 SHORT_SL_MIN_PCT, SHORT_SL_MAX_PCT = 1.0, 2.5   # 단기(S1) SL 거리 범위(%): 로빈후드 TP·SL 최소 1% 제약, 1H ATR 기준은 분석이 판단
 S3_SL_MIN_PCT, S3_SL_MAX_PCT = 2.0, 6.0   # S3 SL = max(2%, 4H ATR), 6% 초과면 건너뜀(short.md)
 
@@ -263,7 +263,7 @@ def atr_series(bars, period=14):
     return out
 
 
-def h3_state(bars4, lookback=120, max_sl_pct=7.5, period=14):
+def h3_state(bars4, lookback=120, max_sl_pct=12.0, period=14, sl_mult=2.0, lev3_pct=7.5):
     """완성 4H 봉 목록 → 현재 20일 범위와 신호 목록.
 
     신호: 마감 종가 > 직전 lookback개 봉 최고가(롱) / < 최저가(숏).
@@ -279,10 +279,11 @@ def h3_state(bars4, lookback=120, max_sl_pct=7.5, period=14):
         if not side or not a:
             continue
         s = side_sign(side)
-        sl = b["c"] - s * 2 * a
+        sl = b["c"] - s * sl_mult * a
+        slp = pct_dist(b["c"], sl)
         sig.append({
             "t": b["t"], "side": side, "close": b["c"], "level": hi if s > 0 else lo, "atr": a,
-            "sl": sl, "sl_pct": pct_dist(b["c"], sl), "skip": pct_dist(b["c"], sl) > max_sl_pct,
+            "sl": sl, "sl_pct": slp, "skip": slp > max_sl_pct, "leverage": 3 if slp > lev3_pct else 5,
             "chase_limit": b["c"] + s * a, "valid_until": b["t"] + 4 * 3600 + 4 * 3600,
         })
     cur = None

@@ -66,6 +66,35 @@ def snap_ago(snaps, now_s, hours):
     return best
 
 
+def h3_with_trend(sg, ma200):
+    """신호 봉 종가가 일봉 MA200 순방향인지(롱: 위, 숏: 아래). MA200 없으면 False."""
+    if not ma200:
+        return False
+    return sg["close"] > ma200 if sg["side"] == "롱" else sg["close"] < ma200
+
+
+def trail_check(trail, b4, done4, state, price):
+    """alerts.yaml trail(보유 추세 포지션)이 있으면 새 4H 마감마다 트레일링 SL 계산, 이익 쪽으로 움직였을 때만 알림."""
+    if not trail or not done4:
+        return None
+    key = f"{trail['side']}|{trail['entry_time']}"
+    st = state.get("trail") or {}
+    if st.get("key") != key:
+        st = {"key": key, "sl": float(trail["sl"]), "last_t": None}
+    if st.get("last_t") == done4[-1]["t"]:
+        return None
+    st["last_t"] = done4[-1]["t"]
+    s = calc.side_sign(trail["side"])
+    known = max(float(trail["sl"]), st["sl"]) if s > 0 else min(float(trail["sl"]), st["sl"])
+    r = calc.h3_trail(b4, pl.parse_et(trail["entry_time"]), trail["side"], prev_sl=known, mult=float(trail.get("mult", 3)))
+    state["trail"] = st
+    if r.get("extreme_close") is None or abs(r["sl"] - known) < 1:
+        st["sl"] = known
+        return None
+    st["sl"] = r["sl"]
+    return al.trail_alert(trail.get("label", "추세"), trail["side"], known, r["sl"], r["extreme_close"], price)
+
+
 def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     now_s = now_s or int(time.time())
     DATA.mkdir(exist_ok=True)
@@ -132,6 +161,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     above, below = ind.swing_levels(b4, atr4, price)
     h3_cur, h3_sig = calc.h3_state(b4, cfg.get("h3_lookback_bars", 120))
     h3 = {"current": h3_cur, "signals_recent": h3_sig[-3:]}
+    # H3-S(v14.0.0 섀도): 4H 종가 > 직전 7일(42봉) 최고가, SL 1.5ATR — 롱·MA200 위 판정은 아래 daily 이후
+    h3s_cur, h3s_sig = calc.h3_state(b4, cfg.get("h3s_lookback_bars", 42), sl_mult=1.5)
     b30 = ind.resample_minutes(c15, 30, now_s) if c15 else []
     last24 = [c for c in c1h if c["t"] >= now_s - 86400]
     hi24, lo24 = max(c["h"] for c in last24), min(c["l"] for c in last24)
@@ -236,11 +267,21 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     except Exception as ex:  # noqa: BLE001
         errors.append(f"예고({ex})")
     msgs += [(m, False, True) for m in al.system_alerts(ctx, state, now_s, cfg)]
+    ma200 = daily.get("ma200")
     if cfg.get("h3_auto_alert") and h3_sig and done4 and h3_sig[-1]["t"] == done4[-1]["t"] \
             and state.get("h3_last_sig") != h3_sig[-1]["t"]:
         state["h3_last_sig"] = h3_sig[-1]["t"]
         sg = h3_sig[-1]
-        msgs.append((al.h3_signal_alert(sg), False, True))
+        if h3_with_trend(sg, ma200):   # MA200 역방향 신호는 알리지 않음(v14.0.0, 역방향 섀도 중단)
+            msgs.append((al.h3_signal_alert(sg, night=al.in_quiet_hours(sg["t"] + 14400, cfg.get("quiet_hours_et"))), False, True))
+    h3s_long = [x for x in h3s_sig if x["side"] == "롱" and h3_with_trend(x, ma200)]
+    h3["h3s"] = {"current": h3s_cur, "signals_recent": h3s_long[-3:], "ma200": ma200}
+    try:
+        tm = trail_check(alerts_doc.get("trail"), b4, done4, state, price)
+        if tm:
+            msgs.append((tm, False, True))
+    except Exception as ex:  # noqa: BLE001
+        errors.append(f"트레일링({ex})")
     # 뉴스 속보 (실제 실행에서만. 테스트의 가짜 fetcher는 news_fetch를 넘길 때만)
     news_cfg, news_errors = cfg.get("news") or {}, []
     if news_cfg.get("enabled") and (news_fetch or fetcher is fx):
@@ -394,6 +435,12 @@ def render_md(s, b4, c1h, b30):
     L.extend(render_flows(s.get("flows") or {}))
     if s.get("h3") and s["h3"].get("current"):
         L.extend("- " + x if not x.startswith("- ") else "  " + x for x in pl.fmt_h3(s["h3"], s["price"]).split("\n"))
+        hs = s["h3"].get("h3s") or {}
+        if hs.get("current"):
+            c, a = hs["current"], hs["current"]["atr"]
+            pos = "위" if hs.get("ma200") and s["price"] > hs["ma200"] else "아래"
+            sig = " / ".join(f"{et(x['t'] + 14400)} 마감 종가 {f0(x['close'])} · SL {f0(x['sl'])}" for x in hs["signals_recent"]) or "없음"
+            L.append(f"- H3-S(섀도) 7일 최고 {f0(c['hi20'])} ({(c['hi20'] - s['price']) / a:+.1f}×ATR) · 일봉 MA200 {pos} · 최근 롱 신호: {sig}")
     L.append("")
     L.append("## 레벨 (4H 프랙탈, 0.3×ATR 묶음: 가격[범위] 터치·종류)")
     L.append("- 위: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_above"]))
