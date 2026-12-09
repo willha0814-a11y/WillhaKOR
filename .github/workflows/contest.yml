@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "btc-monitor-bot"
           git config user.email "btc-monitor-bot@users.noreply.github.com"
-          git add output/contest.md output/contest.json
+          git add output/contest.md output/contest.json data/contest_shadow.csv
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "contest $(date -u +%Y-%m-%dT%H:%MZ)" -q
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

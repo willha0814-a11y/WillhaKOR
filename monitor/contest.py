@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from monitor import contest_shadow as shadow
 from monitor import indicators as ind
 
 UA = {"User-Agent": "Mozilla/5.0 (contest-monitor/1.0)"}
@@ -20,6 +21,7 @@ URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
 CB = "https://api.exchange.coinbase.com/products/BTC-USD/ticker"
 ET = ZoneInfo("America/New_York")
 OUT = Path(__file__).resolve().parent.parent / "output"
+DATA = Path(__file__).resolve().parent.parent / "data"
 SYMBOLS = ["MBT=F", "BTC=F"]   # 근월물 = 12월물(MBTZ2026, 12/24 만기)
 POINT_VALUE = 0.10              # MBT 1계약: 가격 1포인트 = $0.10 (0.1 BTC)
 SPAN = 1800
@@ -251,10 +253,12 @@ def main():
         raise SystemExit(1)
     b60, _ = yahoo(sym, "60m", "60d")
     d = build(b30, b60 or [], now_s, spot_price(), sym)
+    rows = shadow.update(DATA / "contest_shadow.csv", [b for b in b30 if b["done"]], now_s)
     OUT.mkdir(exist_ok=True)
-    (OUT / "contest.md").write_text(render(d), encoding="utf-8")
+    md = render(d) + "\n" + "\n".join(shadow.summary(rows)) + "\n"
+    (OUT / "contest.md").write_text(md, encoding="utf-8")
     (OUT / "contest.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(render(d))
+    print(md)
 
 
 if __name__ == "__main__":

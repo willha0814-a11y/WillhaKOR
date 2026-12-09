@@ -1,0 +1,2 @@
+id,order_et,symbol,side,order,price,sl,tp,qty,status,fill_et,exit_et,exit_price,pnl_usd,note
+T001,2026-12-09 10:14,MBTZ2026,숏,지정가,50950/51612,,,4,취소,,,,0,숏 리밋 4계약 주문 후 미체결 취소(10:55 무렵 확인) · 진입·SL 구분 미확인 · 거래일 미산입
