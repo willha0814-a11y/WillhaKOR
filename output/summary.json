@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-09T17:45:46+00:00",
- "generated_et": "12/09 12:45",
- "price": 50784.28,
- "price_time_et": "12/09 12:45",
+ "generated_utc": "2026-12-09T18:00:35+00:00",
+ "generated_et": "12/09 13:00",
+ "price": 50827.68,
+ "price_time_et": "12/09 13:00",
  "range_24h": [
   46801.84,
   51069.54
  ],
- "range_24h_pct": 8.403584731338132,
- "move_4h_pct": 2.4030836902251274,
+ "range_24h_pct": 8.396409200656029,
+ "move_4h_pct": 0.5157128477323969,
  "atr4": 1566.9575592058181,
- "atr4_pct": 3.0855169339918143,
+ "atr4_pct": 3.082882317677726,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.001238,
+ "funding_8h_pct": -0.001617,
  "funding_bucket": "≤p10",
- "oi_usd": 806059780,
+ "oi_usd": 806035370,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.37280251697391353,
-   "price_chg": 0.09160822897327225,
-   "type": "가격↑OI↑"
+   "oi_chg": -0.4880906693962461,
+   "price_chg": 0.19985687897599025,
+   "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": -0.43807456773504727,
-   "price_chg": 2.212087301651189,
+   "oi_chg": -0.42017629475856744,
+   "price_chg": 2.5998946299634396,
    "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -0.7642323299474119,
-   "price_chg": 8.534986653330678,
+   "oi_chg": -0.8592554709206279,
+   "price_chg": 6.846384757035828,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -26.299999999995634,
- "dvol": 70.25,
- "dvol_chg_24h_pct": -8.611942240145709,
+ "basis_usd": -21.849999999998545,
+ "dvol": 70.21,
+ "dvol_chg_24h_pct": -9.906326190170677,
  "fear_greed": [
   {
    "value": 5,
@@ -260,7 +260,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47508,
+    "now": 47503,
     "next_run": 47429,
     "next_run_t": 1796851800,
     "status": "돌파됨(12/08 23:00 봉)"
@@ -276,7 +276,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46261,
+    "now": 46262,
     "next_run": 46276,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -294,7 +294,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59933,
+    "now": 59931,
     "next_run": 59906,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -310,7 +310,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 33038,
+    "now": 33021,
     "next_run": 32782,
     "next_run_t": 1796851800,
     "status": "유효"
@@ -336,7 +336,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 77.3
+   "rsi_now": 78.0
   },
   "divergence_1d": {
    "items": [],
@@ -504,19 +504,19 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 626.8304894776591,
-  "atr1h_pct": 1.2343002391245068,
-  "ema20_1h": 48760.1420801568,
-  "rsi1h": 77.34475570808243,
-  "hi24": 50975.78,
-  "lo24": 46220.75,
+  "atr1h": 631.4704545149692,
+  "atr1h_pct": 1.2423751281092688,
+  "ema20_1h": 48954.26378680854,
+  "rsi1h": 77.9797734709866,
+  "hi24": 51069.54,
+  "lo24": 46801.84,
   "swing_above": [],
   "swing_below": [
    47300,
    47238,
    47180
   ],
-  "last_close_t": 1796832000
+  "last_close_t": 1796835600
  },
  "s3": {
   "pending": null,
@@ -527,10 +527,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796776232,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리/트럼프 (점수 4)"
-  },
   {
    "t": 1796785237,
    "msg": "🌙 취침 전 점검 (22:00)"
@@ -558,15 +554,13 @@
   {
    "t": 1796834735,
    "msg": "🔔 RSI 극단 | 15분 RSI 81 (과매수) · 레벨 50,771 근접"
+  },
+  {
+   "t": 1796839235,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 관세 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796753433,
-   "title": "Fed rate hikes may extend to spring",
-   "src": "Mortgage Professional America",
-   "score": 4
-  },
   {
    "t": 1796766332,
    "title": "Fed prepares to raise rates as debate intensifies over how high they need to go",
@@ -611,6 +605,13 @@
    "src": "Breaking News, Latest News and Videos",
    "score": 6,
    "theme": "금리"
+  },
+  {
+   "t": 1796839235,
+   "title": "Cramer Warns Fed's Expected Quarter-Point Hike Won't Curb Tariff- and Oil-Driven Inflation",
+   "src": "BigGo Finance",
+   "score": 4,
+   "theme": "관세"
   }
  ],
  "news_errors": [
