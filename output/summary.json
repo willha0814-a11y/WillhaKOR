@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-09T14:15:33+00:00",
- "generated_et": "12/09 09:15",
- "price": 49602.7,
- "price_time_et": "12/09 09:15",
+ "generated_utc": "2026-12-09T14:30:33+00:00",
+ "generated_et": "12/09 09:30",
+ "price": 49714.68,
+ "price_time_et": "12/09 09:30",
  "range_24h": [
   46159.55,
   49891.61
  ],
- "range_24h_pct": 7.523904948722546,
- "move_4h_pct": 2.190254711826811,
+ "range_24h_pct": 7.506957703438899,
+ "move_4h_pct": 2.42095313595756,
  "atr4": 1503.9474444745022,
- "atr4_pct": 3.031987058112769,
+ "atr4_pct": 3.025157648554717,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
@@ -116,27 +116,27 @@
  ],
  "funding_8h_pct": -0.00018700000000000002,
  "funding_bucket": "중간",
- "oi_usd": 805397780,
+ "oi_usd": 805355800,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.5153514166552964,
-   "price_chg": 0.19047272786032465,
-   "type": "가격↑OI↓"
+   "oi_chg": -0.516872487439135,
+   "price_chg": -0.010297708357642765,
+   "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": 0.06648090413432506,
-   "price_chg": 2.3950043866439508,
+   "oi_chg": 0.04581564728145526,
+   "price_chg": 2.1420485247195087,
    "type": "가격↑OI↑"
   },
   "24h": {
-   "oi_chg": -1.3760648405057085,
-   "price_chg": 4.3336053712054845,
+   "oi_chg": -1.3535382761744708,
+   "price_chg": 4.2859570183442885,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -7.5899999999965075,
- "dvol": 74.99,
- "dvol_chg_24h_pct": 0.5093151052137701,
+ "basis_usd": -1.7099999999991269,
+ "dvol": 75.05,
+ "dvol_chg_24h_pct": 0.5897332797212052,
  "fear_greed": [
   {
    "value": 5,
@@ -260,7 +260,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47583,
+    "now": 47577,
     "next_run": 47514,
     "next_run_t": 1796837400,
     "status": "돌파됨(12/08 23:00 봉)"
@@ -276,7 +276,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46248,
+    "now": 46249,
     "next_run": 46260,
     "next_run_t": 1796837400,
     "status": "유효"
@@ -294,7 +294,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59958,
+    "now": 59956,
     "next_run": 59935,
     "next_run_t": 1796837400,
     "status": "유효"
@@ -310,7 +310,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 33277,
+    "now": 33260,
     "next_run": 33056,
     "next_run_t": 1796837400,
     "status": "유효"
@@ -514,7 +514,7 @@
  "short": {
   "ok": true,
   "atr1h": 583.9464101623562,
-  "atr1h_pct": 1.1772472267887761,
+  "atr1h_pct": 1.1745955322700583,
   "ema20_1h": 48112.44960844616,
   "rsi1h": 71.04280403409567,
   "hi24": 49891.61,
@@ -571,12 +571,6 @@
  ],
  "news_recent": [
   {
-   "t": 1796742933,
-   "title": "FACT FOCUS: Trump claims there ‘is no real inflation,’ demands Fed cut rates",
-   "src": "Times Leader",
-   "score": 4
-  },
-  {
    "t": 1796748332,
    "title": "Fed poised to raise interest rates despite Trump's demands for cuts",
    "src": "KMVT",
@@ -618,6 +612,13 @@
    "src": "Decrypt",
    "score": 5,
    "theme": null
+  },
+  {
+   "t": 1796825740,
+   "title": "Watch Trump Reportedly Demands Rate Cut Ahead of Fed Decision",
+   "src": "Bloomberg.com",
+   "score": 5,
+   "theme": "금리"
   }
  ],
  "news_errors": [
