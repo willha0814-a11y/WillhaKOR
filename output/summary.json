@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-09T14:30:33+00:00",
- "generated_et": "12/09 09:30",
- "price": 49714.68,
- "price_time_et": "12/09 09:30",
+ "generated_utc": "2026-12-09T14:45:31+00:00",
+ "generated_et": "12/09 09:45",
+ "price": 50236.53,
+ "price_time_et": "12/09 09:45",
  "range_24h": [
   46159.55,
-  49891.61
+  50289.21
  ],
- "range_24h_pct": 7.506957703438899,
- "move_4h_pct": 2.42095313595756,
+ "range_24h_pct": 8.220432422382668,
+ "move_4h_pct": 3.496055588472591,
  "atr4": 1503.9474444745022,
- "atr4_pct": 3.025157648554717,
+ "atr4_pct": 2.9937327368639957,
  "daily": {
   "ma20": 56160.7475,
   "ma50": 67663.4342,
@@ -22,21 +22,12 @@
  "box_pos": "중앙 1/3",
  "levels_above": [
   {
-   "price": 49946,
-   "low": 49892,
-   "high": 50001,
-   "touches": 2,
+   "price": 50340,
+   "low": 50001,
+   "high": 50730,
+   "touches": 3,
    "kinds": "HL",
    "last": 1796817600,
-   "round": true
-  },
-  {
-   "price": 50730,
-   "low": 50730,
-   "high": 50730,
-   "touches": 1,
-   "kinds": "L",
-   "last": 1796299200,
    "round": false
   },
   {
@@ -64,6 +55,15 @@
    "touches": 41,
    "kinds": "HL",
    "last": 1796241600,
+   "round": true
+  },
+  {
+   "price": 64024,
+   "low": 64024,
+   "high": 64024,
+   "touches": 1,
+   "kinds": "H",
+   "last": 1795089600,
    "round": true
   }
  ],
@@ -116,27 +116,27 @@
  ],
  "funding_8h_pct": -0.00018700000000000002,
  "funding_bucket": "중간",
- "oi_usd": 805355800,
+ "oi_usd": 803888230,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.516872487439135,
-   "price_chg": -0.010297708357642765,
-   "type": "가격↓OI↓"
+   "oi_chg": -0.7062974769247776,
+   "price_chg": 1.1096463333145623,
+   "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": 0.04581564728145526,
-   "price_chg": 2.1420485247195087,
-   "type": "가격↑OI↑"
+   "oi_chg": -0.6465582606162368,
+   "price_chg": 3.4573919275418863,
+   "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -1.3535382761744708,
-   "price_chg": 4.2859570183442885,
+   "oi_chg": -1.4742699640851953,
+   "price_chg": 6.91011821789973,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -1.7099999999991269,
- "dvol": 75.05,
- "dvol_chg_24h_pct": 0.5897332797212052,
+ "basis_usd": -13.269999999996799,
+ "dvol": 74.71,
+ "dvol_chg_24h_pct": 0.13403029084573248,
  "fear_greed": [
   {
    "value": 5,
@@ -145,7 +145,7 @@
   }
  ],
  "options": {
-  "ts": 1796823932,
+  "ts": 1796827531,
   "puts": [
    {
     "strike": 45000,
@@ -154,7 +154,7 @@
    },
    {
     "strike": 40000,
-    "oi": 8594,
+    "oi": 8595,
     "main_expiry": "12/25"
    },
    {
@@ -171,7 +171,7 @@
    },
    {
     "strike": 62000,
-    "oi": 5955,
+    "oi": 5956,
     "main_expiry": "12/25"
    },
    {
@@ -181,10 +181,10 @@
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 203250
+  "biggest_expiry_oi": 203229
  },
  "flows": {
-  "ts": 1796823932,
+  "ts": 1796827531,
   "etf": {
    "last": {
     "date": "2026-12-08",
@@ -230,8 +230,8 @@
    "inflow_x30": 1.37
   },
   "okx": {
-   "funding_8h_pct": 0.00056083852397,
-   "ls_ratio": 1.7,
+   "funding_8h_pct": 0.0011679993325099999,
+   "ls_ratio": 1.54,
    "ls_ratio_7d_ago": 2.93
   },
   "errors": []
@@ -260,7 +260,7 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47577,
+    "now": 47572,
     "next_run": 47514,
     "next_run_t": 1796837400,
     "status": "돌파됨(12/08 23:00 봉)"
@@ -276,7 +276,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46249,
+    "now": 46250,
     "next_run": 46260,
     "next_run_t": 1796837400,
     "status": "유효"
@@ -294,7 +294,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59956,
+    "now": 59955,
     "next_run": 59935,
     "next_run_t": 1796837400,
     "status": "유효"
@@ -310,7 +310,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 33260,
+    "now": 33243,
     "next_run": 33056,
     "next_run_t": 1796837400,
     "status": "유효"
@@ -360,13 +360,13 @@
   ],
   "obstacles_above": [
    {
-    "price": 49946,
-    "score": 6,
-    "grade": "중",
+    "price": 50340,
+    "score": 8,
+    "grade": "강",
     "pts": {
      "반응": 1,
      "크기": 2,
-     "두께": 0,
+     "두께": 2,
      "TF": 1,
      "거래량": 2,
      "소진": 0
@@ -374,26 +374,7 @@
     "tests": 2,
     "pierced": true,
     "reactions": 1,
-    "max_react_atr": 1.43,
-    "vol_x": 7.11,
-    "note": ""
-   },
-   {
-    "price": 50730,
-    "score": 6,
-    "grade": "중",
-    "pts": {
-     "반응": 1,
-     "크기": 2,
-     "두께": 0,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 2,
-    "pierced": true,
-    "reactions": 1,
-    "max_react_atr": 1.49,
+    "max_react_atr": 2.94,
     "vol_x": 10.31,
     "note": ""
    },
@@ -413,6 +394,25 @@
     "pierced": true,
     "reactions": 1,
     "max_react_atr": 6.17,
+    "vol_x": 10.31,
+    "note": ""
+   },
+   {
+    "price": 55057,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 0,
+     "TF": 2,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 2,
+    "pierced": true,
+    "reactions": 1,
+    "max_react_atr": 3.94,
     "vol_x": 10.31,
     "note": ""
    }
@@ -489,9 +489,7 @@
     {
      "ratio": 0.382,
      "price": 49868,
-     "confluence": [
-      49946
-     ]
+     "confluence": []
     },
     {
      "ratio": 0.5,
@@ -514,7 +512,7 @@
  "short": {
   "ok": true,
   "atr1h": 583.9464101623562,
-  "atr1h_pct": 1.1745955322700583,
+  "atr1h_pct": 1.1623939992717576,
   "ema20_1h": 48112.44960844616,
   "rsi1h": 71.04280403409567,
   "hi24": 49891.61,
@@ -536,10 +534,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796753433,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 4)"
-  },
   {
    "t": 1796766332,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 5)"
@@ -567,15 +561,13 @@
   {
    "t": 1796820331,
    "msg": "🔔 RSI 극단 | 15분 RSI 77 (과매수) · 레벨 49,362 근접"
+  },
+  {
+   "t": 1796827531,
+   "msg": "🟡 재평가 | 숏 · res-50000"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796748332,
-   "title": "Fed poised to raise interest rates despite Trump's demands for cuts",
-   "src": "KMVT",
-   "score": 6
-  },
   {
    "t": 1796753433,
    "title": "Fed rate hikes may extend to spring",
@@ -619,22 +611,19 @@
    "src": "Bloomberg.com",
    "score": 5,
    "theme": "금리"
+  },
+  {
+   "t": 1796826820,
+   "title": "Trump tells Federal Reserve to cut interest rates in email to board of directors, sources say - ABC News",
+   "src": "Breaking News, Latest News and Videos",
+   "score": 6,
+   "theme": "금리"
   }
  ],
  "news_errors": [
   "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
-  {
-   "id": "res-50000",
-   "type": "price_above",
-   "level": 50000,
-   "kind": "재평가",
-   "side": "숏",
-   "situation": "가격 50,000 도달(49.9~50.7k 저항대)",
-   "action": "추격 롱 금지 · 4H 종가 반응 확인 후 다음 분석에서 숏 재평가",
-   "once": true
-  },
   {
    "id": "reclaim-50800",
    "type": "close_4h_above",
