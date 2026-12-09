@@ -56,6 +56,9 @@ def parse_farside(html):
         total = _num(cells[-1])
         if total is None:
             continue
+        # 당일 미집계 행: Farside가 펀드 칸을 비우고 합계만 0.0으로 표시 → 제외
+        if total == 0 and all(_num(c) in (None, 0) for c in cells[1:-1]):
+            continue
         ibit = _num(cells[header.index("IBIT")]) if header and len(cells) == len(header) else None
         rows.append({"date": d.isoformat(), "total": total, "ibit": ibit})
     rows.sort(key=lambda r: r["date"])

@@ -78,6 +78,7 @@ def main():
             "<tr><td>03 Dec 2026</td><td>(420.4)</td><td>(203.6)</td><td>(715.6)</td></tr>"
             "<tr><td>04 Dec 2026</td><td>(528.4)</td><td>0.0</td><td>(535.7)</td></tr>"
             "<tr><td>05 Dec 2026</td><td></td><td></td><td>-</td></tr>"
+            "<tr><td>06 Dec 2026</td><td>-</td><td></td><td>0.0</td></tr>"
             "<tr><td>Total</td><td>59,948</td><td>9,707</td><td>49,469</td></tr></table>")
     rows = fl.parse_farside(html)
     assert rows == [{"date": "2026-12-03", "total": -715.6, "ibit": -420.4}, {"date": "2026-12-04", "total": -535.7, "ibit": -528.4}], rows
