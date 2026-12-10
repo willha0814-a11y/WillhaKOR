@@ -2,7 +2,7 @@
 symbol: BTC-USD                # Coinbase 현물(TradingView COINBASE:BTCUSD와 같은 원본)
 hours_1h: 528                  # 1시간봉 22일 (H3 20일 범위용)
 hours_15m: 24                  # 15분봉 24시간 (15분 RSI 계산용)
-daily_days: 210                # 일봉 210일
+daily_days: 230                # 일봉 230일 (MA200 + 20일 전 MA200 = H3-S숏 하락장 조건, v14.1.0)
 atr_period: 14
 high_vol_pct: 5.0              # 4H ATR/가격 ≥ 5% → 고변동
 out_of_sample_pct: 5.5         # 3년 최고치 초과 → 표본 밖
