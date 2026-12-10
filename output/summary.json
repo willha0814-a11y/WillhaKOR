@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T17:45:38+00:00",
- "generated_et": "12/10 12:45",
- "price": 47673.46,
- "price_time_et": "12/10 12:45",
+ "generated_utc": "2026-12-10T18:00:36+00:00",
+ "generated_et": "12/10 13:00",
+ "price": 47456.2,
+ "price_time_et": "12/10 13:00",
  "range_24h": [
   47133.03,
-  51081.43
+  50912.61
  ],
- "range_24h_pct": 8.282176288442251,
- "move_4h_pct": -0.9263040379524301,
+ "range_24h_pct": 7.964354499517453,
+ "move_4h_pct": -0.8353193281086302,
  "atr4": 1518.503083938618,
- "atr4_pct": 3.185216856377989,
+ "atr4_pct": 3.1997991494022235,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.00747,
+ "funding_8h_pct": -0.006683,
  "funding_bucket": "≤p5",
- "oi_usd": 776866110,
+ "oi_usd": 780245870,
  "oi_change": {
   "1h": {
-   "oi_chg": 1.7109938997188268,
-   "price_chg": 0.27988826345592965,
-   "type": "가격↑OI↑"
+   "oi_chg": 1.4247783715497064,
+   "price_chg": -0.29162727177225456,
+   "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": 2.7338485863144912,
-   "price_chg": -0.898109363794164,
+   "oi_chg": 3.399456857436589,
+   "price_chg": -1.3753688848248125,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -3.621774801863953,
-   "price_chg": -6.125593933558216,
+   "oi_chg": -3.199549419276726,
+   "price_chg": -6.63319410478932,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -12.94999999999709,
- "dvol": 70.58,
- "dvol_chg_24h_pct": -0.7313642756680672,
+ "basis_usd": -17.119999999995343,
+ "dvol": 70.53,
+ "dvol_chg_24h_pct": 0.15620562340243893,
  "fear_greed": [
   {
    "value": 5,
@@ -304,7 +304,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50748,
+    "now": 50745,
     "next_run": 50700,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -320,7 +320,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46356,
+    "now": 46357,
     "next_run": 46371,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -338,7 +338,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59761,
+    "now": 59759,
     "next_run": 59734,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -354,7 +354,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 31398,
+    "now": 31381,
     "next_run": 31143,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -380,7 +380,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 38.6
+   "rsi_now": 37.8
   },
   "divergence_1d": {
    "items": [],
@@ -517,7 +517,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4392
+   "width_now": 4388
   },
   "fib": {
    "wave": "하락",
@@ -554,23 +554,22 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 642.2451354832965,
-  "atr1h_pct": 1.3471754210483076,
-  "ema20_1h": 48346.088247586544,
-  "rsi1h": 38.62169754143375,
+  "atr1h": 617.459768663061,
+  "atr1h_pct": 1.3011150675002656,
+  "ema20_1h": 48262.63031924497,
+  "rsi1h": 37.8333947836667,
   "hi24": 51081.43,
   "lo24": 47133.03,
   "swing_above": [
    47800,
-   47847,
-   48847
+   48847,
+   50632
   ],
   "swing_below": [
-   47462,
    47180,
    46802
   ],
-  "last_close_t": 1796918400
+  "last_close_t": 1796922000
  },
  "s3": {
   "pending": null,
@@ -582,10 +581,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1796843734,
-   "msg": "📰 BTC 뉴스 [영향 큼] · 거시 지표 (점수 4)"
-  },
   {
    "t": 1796868035,
    "msg": "🔔 RSI 극단 | 15분 RSI 26 (과매도) · 레벨 48,619 근접"
@@ -613,16 +608,13 @@
   {
    "t": 1796914837,
    "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
+  },
+  {
+   "t": 1796925636,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 5)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796843734,
-   "title": "WATCH LIVE: Fed Chair Kevin Warsh speaks after major interest rate decision",
-   "src": "Fox News",
-   "score": 4,
-   "theme": "거시 지표"
-  },
   {
    "t": 1796865705,
    "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
@@ -671,6 +663,13 @@
    "src": "USA Today",
    "score": 5,
    "theme": "거시 지표"
+  },
+  {
+   "t": 1796925636,
+   "title": "Why the bull market is likely to survive the Fed’s latest interest-rate hike",
+   "src": "MarketWatch",
+   "score": 5,
+   "theme": "금리"
   }
  ],
  "news_errors": [
