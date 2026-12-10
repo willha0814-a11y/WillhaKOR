@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T07:15:34+00:00",
- "generated_et": "12/10 02:15",
- "price": 48605.57,
- "price_time_et": "12/10 02:00",
+ "generated_utc": "2026-12-10T07:30:31+00:00",
+ "generated_et": "12/10 02:30",
+ "price": 48485.39,
+ "price_time_et": "12/10 02:30",
  "range_24h": [
   47961.79,
   51081.43
  ],
- "range_24h_pct": 6.418276753055256,
- "move_4h_pct": -0.5449145807363998,
+ "range_24h_pct": 6.4341856381891525,
+ "move_4h_pct": -0.7908228617356183,
  "atr4": 1611.20609062392,
- "atr4_pct": 3.314858956749031,
+ "atr4_pct": 3.3230754473129327,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -21,6 +21,15 @@
  },
  "box_pos": "하단 1/3",
  "levels_above": [
+  {
+   "price": 48553,
+   "low": 48141,
+   "high": 49020,
+   "touches": 6,
+   "kinds": "HL",
+   "last": 1796875200,
+   "round": false
+  },
   {
    "price": 50562,
    "low": 50001,
@@ -56,27 +65,9 @@
    "kinds": "HL",
    "last": 1796241600,
    "round": true
-  },
-  {
-   "price": 64024,
-   "low": 64024,
-   "high": 64024,
-   "touches": 1,
-   "kinds": "H",
-   "last": 1795089600,
-   "round": true
   }
  ],
  "levels_below": [
-  {
-   "price": 48568,
-   "low": 48141,
-   "high": 49020,
-   "touches": 6,
-   "kinds": "HL",
-   "last": 1796875200,
-   "round": false
-  },
   {
    "price": 46558,
    "low": 46049,
@@ -114,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.010038,
+ "funding_8h_pct": -0.010682,
  "funding_bucket": "≤p1",
- "oi_usd": 760765660,
+ "oi_usd": 760142300,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.04980655716528837,
-   "price_chg": -0.13032936777004345,
+   "oi_chg": -0.10568417096339378,
+   "price_chg": -0.2659895052319561,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -0.3807165707514937,
-   "price_chg": -0.6740110431303292,
+   "oi_chg": -0.6158090673529126,
+   "price_chg": -1.2507459342763205,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -5.200621138414485,
-   "price_chg": 1.1568646630468082,
+   "oi_chg": -5.3469568187359595,
+   "price_chg": 0.3842458974985252,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -8.019999999996799,
- "dvol": 71.84,
- "dvol_chg_24h_pct": -3.9443775905869782,
+ "basis_usd": -24.37999999999738,
+ "dvol": 72.16,
+ "dvol_chg_24h_pct": -3.5165129027944997,
  "fear_greed": [
   {
    "value": 5,
@@ -313,7 +304,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50884,
+    "now": 50881,
     "next_run": 50803,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -329,7 +320,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46315,
+    "now": 46316,
     "next_run": 46340,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -347,7 +338,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59836,
+    "now": 59835,
     "next_run": 59792,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -363,7 +354,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 32116,
+    "now": 32099,
     "next_run": 31689,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -397,6 +388,25 @@
   },
   "traps": [],
   "obstacles_above": [
+   {
+    "price": 48553,
+    "score": 9,
+    "grade": "강",
+    "pts": {
+     "반응": 2,
+     "크기": 2,
+     "두께": 2,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 6,
+    "pierced": true,
+    "reactions": 3,
+    "max_react_atr": 1.45,
+    "vol_x": 13.77,
+    "note": ""
+   },
    {
     "price": 50562,
     "score": 8,
@@ -434,47 +444,9 @@
     "max_react_atr": 6.17,
     "vol_x": 9.96,
     "note": ""
-   },
-   {
-    "price": 55057,
-    "score": 7,
-    "grade": "중",
-    "pts": {
-     "반응": 1,
-     "크기": 2,
-     "두께": 0,
-     "TF": 2,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 2,
-    "pierced": true,
-    "reactions": 1,
-    "max_react_atr": 3.89,
-    "vol_x": 9.96,
-    "note": ""
    }
   ],
   "obstacles_below": [
-   {
-    "price": 48568,
-    "score": 9,
-    "grade": "강",
-    "pts": {
-     "반응": 2,
-     "크기": 2,
-     "두께": 2,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 6,
-    "pierced": true,
-    "reactions": 3,
-    "max_react_atr": 1.45,
-    "vol_x": 13.77,
-    "note": ""
-   },
    {
     "price": 46558,
     "score": 9,
@@ -512,6 +484,25 @@
     "max_react_atr": 1.74,
     "vol_x": 13.77,
     "note": ""
+   },
+   {
+    "price": 41679,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 2,
+     "크기": 2,
+     "두께": 0,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 2,
+    "pierced": true,
+    "reactions": 2,
+    "max_react_atr": 2.25,
+    "vol_x": 13.77,
+    "note": ""
    }
   ],
   "vol_median_4h": 2154.3,
@@ -526,7 +517,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4569
+   "width_now": 4565
   },
   "fib": {
    "wave": "하락",
@@ -562,7 +553,7 @@
  "short": {
   "ok": true,
   "atr1h": 640.4047604646757,
-  "atr1h_pct": 1.317554264798614,
+  "atr1h_pct": 1.3208200665492755,
   "ema20_1h": 49225.531883084695,
   "rsi1h": 46.15739019675493,
   "hi24": 51081.43,
@@ -680,8 +671,7 @@
   }
  ],
  "news_errors": [
-  "CoinDesk(HTTPError)",
-  "Decrypt(ReadTimeout)"
+  "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
   {
