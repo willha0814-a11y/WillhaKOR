@@ -8,10 +8,16 @@ max_drawdown_pct: 0.0    # 대회 최대 낙폭(%) — 점수 분모는 max(이 
 rank: null               # 현재 순위 (거래 없음)
 rank250_score: null      # 리더보드 250위 근처 점수 (모르면 null)
 trade_days_utc: ["2026-12-09"]   # 앱 표시 1/5 (주문·취소만으로는 거래일 아님) 거래(진입·청산)가 있었던 UTC 날짜 — 입상 조건 최소 5일
-max_qty:                 # 주문 창 최대 보유 수량 (확인 전 null → 2로 가정)
-  MBTZ2026: null          # 2계약 주문 체결됨 · 한도 미확인
-  MBTF2027: null
-  METZ2026: null
+max_qty:                 # 대회 공식 규칙에서 확인 (2026-12-10 · tradingview.com/the-leap/cme-group-november-2026/rules)
+  MBTZ2026: 2
+  MBTF2027: 2
+  METZ2026: 70           # 마이크로 이더 1계약 = 0.1 ETH
+  METF2027: 70
+  MGCZ2026: 1
+  MGCG2027: 1
+  MESZ2026: 1
+  MESH2027: 1
+# 점수 규칙(공식): 수익% = 실현 손익만(미실현 제외) ÷ 시작 자금 · 낙폭 = 미실현 포함 평가금의 최고점 대비 최대 하락(일정 간격 측정) · 하한 1% · 동점이면 낙폭 낮은 쪽 우선 · 종료 자동 청산은 낙폭 측정 아님
 pending_orders: [{id: T002-TP, symbol: MBTZ2026, type: 지정가 매수(청산), price: 46935, qty: 2}, {id: T002-SL, symbol: MBTZ2026, type: 손절 매수(청산), price: 52000, qty: 2}]   # T002 브래킷 (21:46 주문 2건)
 open_position: {id: T002, symbol: MBTZ2026, side: 숏, qty: 2, entry: 50800, sl: 52000, tp: 46935, margin: 1048.5, opened_et: "2026-12-09 11:0x~11:30"}
 # 예: {symbol: MBTZ2026, side: 롱, qty: 2, entry: 50120, sl: 49600, tp: 51100}
