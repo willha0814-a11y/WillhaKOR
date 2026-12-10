@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T01:15:34+00:00",
- "generated_et": "12/09 20:15",
- "price": 49584.53,
- "price_time_et": "12/09 20:15",
+ "generated_utc": "2026-12-10T01:30:35+00:00",
+ "generated_et": "12/09 20:30",
+ "price": 49462.96,
+ "price_time_et": "12/09 20:30",
  "range_24h": [
   46801.84,
   51081.43
  ],
- "range_24h_pct": 8.630897580354203,
- "move_4h_pct": -0.8292540973196649,
+ "range_24h_pct": 8.652110589418838,
+ "move_4h_pct": -1.0723982307699331,
  "atr4": 1604.2547748242332,
- "atr4_pct": 3.235393730311114,
+ "atr4_pct": 3.2433456768948585,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -22,10 +22,10 @@
  "box_pos": "중앙 1/3",
  "levels_above": [
   {
-   "price": 49681,
-   "low": 48141,
+   "price": 50576,
+   "low": 50001,
    "high": 51081,
-   "touches": 10,
+   "touches": 5,
    "kinds": "HL",
    "last": 1796860800,
    "round": false
@@ -69,6 +69,15 @@
  ],
  "levels_below": [
   {
+   "price": 48761,
+   "low": 48141,
+   "high": 49447,
+   "touches": 5,
+   "kinds": "HL",
+   "last": 1796860800,
+   "round": false
+  },
+  {
    "price": 46558,
    "low": 46049,
    "high": 47268,
@@ -105,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.003968,
+ "funding_8h_pct": -0.0042899999999999995,
  "funding_bucket": "≤p5",
- "oi_usd": 766003200,
+ "oi_usd": 766361210,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.7958034158167426,
-   "price_chg": -1.1175014807089156,
-   "type": "가격↓OI↓"
+   "oi_chg": 0.044594158627342395,
+   "price_chg": -1.3089646640994435,
+   "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": -3.8770864624128487,
-   "price_chg": -1.4343588550891462,
+   "oi_chg": -3.500686018427923,
+   "price_chg": -1.3483316380462296,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -5.568080882302084,
-   "price_chg": 4.584883613016433,
+   "oi_chg": -5.534376823707776,
+   "price_chg": 4.4408126723508135,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -23.94000000000233,
- "dvol": 70.95,
- "dvol_chg_24h_pct": -6.373713380839274,
+ "basis_usd": -25.12000000000262,
+ "dvol": 71.2,
+ "dvol_chg_24h_pct": -6.043811031934543,
  "fear_greed": [
   {
    "value": 5,
@@ -304,9 +313,9 @@
      "price": 48141
     },
     "slope_per_4h": -85,
-    "now": 47349,
-    "next_run": 47344,
-    "next_run_t": 1796866200,
+    "now": 47343,
+    "next_run": 47088,
+    "next_run_t": 1796909400,
     "status": "돌파됨(12/08 23:00 봉)"
    },
    {
@@ -320,9 +329,9 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46291,
-    "next_run": 46292,
-    "next_run_t": 1796866200,
+    "now": 46292,
+    "next_run": 46340,
+    "next_run_t": 1796909400,
     "status": "유효"
    }
   ],
@@ -338,9 +347,9 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59879,
-    "next_run": 59878,
-    "next_run_t": 1796866200,
+    "now": 59878,
+    "next_run": 59792,
+    "next_run_t": 1796909400,
     "status": "유효"
    },
    {
@@ -354,9 +363,9 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 32526,
-    "next_run": 32509,
-    "next_run_t": 1796866200,
+    "now": 32508,
+    "next_run": 31689,
+    "next_run_t": 1796909400,
     "status": "유효"
    }
   ],
@@ -388,23 +397,23 @@
   },
   "traps": [
    {
-    "type": "아래 트랩(베어트랩)",
-    "level": 49681,
+    "type": "위 트랩(불트랩)",
+    "level": 50576,
     "name": "요약 레벨",
-    "t": 1796832000,
-    "wick_atr": 0.56
+    "t": 1796817600,
+    "wick_atr": 0.2
    },
    {
-    "type": "아래 트랩(베어트랩)",
-    "level": 49681,
+    "type": "위 트랩(불트랩)",
+    "level": 50576,
     "name": "요약 레벨",
-    "t": 1796846400,
-    "wick_atr": 0.29
+    "t": 1796832000,
+    "wick_atr": 0.32
    }
   ],
   "obstacles_above": [
    {
-    "price": 49681,
+    "price": 50576,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -418,8 +427,8 @@
     "tests": 3,
     "pierced": true,
     "reactions": 1,
-    "max_react_atr": 1.57,
-    "vol_x": 7.11,
+    "max_react_atr": 2.2,
+    "vol_x": 10.31,
     "note": ""
    },
    {
@@ -463,6 +472,25 @@
   ],
   "obstacles_below": [
    {
+    "price": 48761,
+    "score": 8,
+    "grade": "강",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 2,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 3,
+    "pierced": true,
+    "reactions": 1,
+    "max_react_atr": 1.37,
+    "vol_x": 14.25,
+    "note": ""
+   },
+   {
     "price": 46558,
     "score": 9,
     "grade": "강",
@@ -499,25 +527,6 @@
     "max_react_atr": 1.74,
     "vol_x": 14.25,
     "note": ""
-   },
-   {
-    "price": 41679,
-    "score": 7,
-    "grade": "중",
-    "pts": {
-     "반응": 2,
-     "크기": 2,
-     "두께": 0,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 2,
-    "pierced": true,
-    "reactions": 2,
-    "max_react_atr": 2.25,
-    "vol_x": 14.25,
-    "note": ""
    }
   ],
   "vol_median_4h": 2082.1,
@@ -533,9 +542,7 @@
     {
      "ratio": 0.382,
      "price": 49868,
-     "confluence": [
-      49681
-     ]
+     "confluence": []
     },
     {
      "ratio": 0.5,
@@ -553,12 +560,12 @@
     }
    ]
   },
-  "next_run_et": "12/09 20:30"
+  "next_run_et": "12/10 08:30"
  },
  "short": {
   "ok": true,
   "atr1h": 734.4138983208479,
-  "atr1h_pct": 1.4811351409821731,
+  "atr1h_pct": 1.4847754730425513,
   "ema20_1h": 49572.64107599304,
   "rsi1h": 55.3616632418444,
   "hi24": 51081.43,
@@ -618,12 +625,6 @@
  ],
  "news_recent": [
   {
-   "t": 1796786132,
-   "title": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts",
-   "src": "CNBC",
-   "score": 4
-  },
-  {
    "t": 1796787932,
    "title": "Vietnam fast-tracks $920 million Trump Tower in Hanoi as US tariff talks continue",
    "src": "WRAL",
@@ -670,6 +671,13 @@
    "src": "Fox News",
    "score": 4,
    "theme": "거시 지표"
+  },
+  {
+   "t": 1796865705,
+   "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+   "src": "Bloomberg",
+   "score": 4,
+   "theme": "금리"
   }
  ],
  "news_errors": [
