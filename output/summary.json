@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T15:45:33+00:00",
- "generated_et": "12/10 10:45",
- "price": 47707.84,
- "price_time_et": "12/10 10:45",
+ "generated_utc": "2026-12-10T16:00:37+00:00",
+ "generated_et": "12/10 11:00",
+ "price": 47187.51,
+ "price_time_et": "12/10 11:00",
  "range_24h": [
-  47256.09,
+  47173.65,
   51081.43
  ],
- "range_24h_pct": 8.018262826403385,
- "move_4h_pct": -1.0540676583554065,
- "atr4": 1506.5917827031271,
- "atr4_pct": 3.1579542957784867,
+ "range_24h_pct": 8.281386324474418,
+ "move_4h_pct": -2.129678485561959,
+ "atr4": 1518.503083938618,
+ "atr4_pct": 3.218019098567858,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -22,10 +22,19 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 48497,
+   "price": 48203,
    "low": 48141,
+   "high": 48265,
+   "touches": 2,
+   "kinds": "H",
+   "last": 1796731200,
+   "round": false
+  },
+  {
+   "price": 48792,
+   "low": 48737,
    "high": 48847,
-   "touches": 5,
+   "touches": 2,
    "kinds": "H",
    "last": 1796904000,
    "round": false
@@ -56,34 +65,16 @@
    "kinds": "H",
    "last": 1796385600,
    "round": false
-  },
-  {
-   "price": 55057,
-   "low": 55004,
-   "high": 55111,
-   "touches": 2,
-   "kinds": "HL",
-   "last": 1796313600,
-   "round": true
   }
  ],
  "levels_below": [
   {
-   "price": 47329,
-   "low": 47256,
-   "high": 47462,
-   "touches": 3,
-   "kinds": "HL",
-   "last": 1796904000,
-   "round": false
-  },
-  {
-   "price": 46381,
+   "price": 46801,
    "low": 46049,
-   "high": 46802,
-   "touches": 4,
-   "kinds": "L",
-   "last": 1796774400,
+   "high": 47268,
+   "touches": 8,
+   "kinds": "HL",
+   "last": 1796918400,
    "round": false
   },
   {
@@ -114,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.01261,
+ "funding_8h_pct": -0.012047,
  "funding_bucket": "≤p1",
- "oi_usd": 764151350,
+ "oi_usd": 763005170,
  "oi_change": {
   "1h": {
-   "oi_chg": 1.1339141152439947,
-   "price_chg": -0.9481256942353911,
+   "oi_chg": 0.9001581979454443,
+   "price_chg": -1.5221978049498208,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": 1.2419100516868786,
-   "price_chg": -0.905125499547188,
+   "oi_chg": 1.0710665460639701,
+   "price_chg": -2.0839437414663875,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -5.083657649412698,
-   "price_chg": -5.82368036637847,
+   "oi_chg": -5.266797619429109,
+   "price_chg": -6.676364082249375,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -0.9399999999950523,
- "dvol": 69.65,
- "dvol_chg_24h_pct": -6.710420573265463,
+ "basis_usd": -9.529999999998836,
+ "dvol": 70.34,
+ "dvol_chg_24h_pct": -3.352569387194282,
  "fear_greed": [
   {
    "value": 5,
@@ -240,18 +231,18 @@
   "current": {
    "hi20": 64520.28,
    "lo20": 40810.66,
-   "atr": 1506.5917827031271,
-   "last_t": 1796889600,
-   "bars": 131
+   "atr": 1518.503083938618,
+   "last_t": 1796904000,
+   "bars": 132
   },
   "signals_recent": [],
   "h3s": {
    "current": {
     "hi20": 55003.61,
     "lo20": 40810.66,
-    "atr": 1506.5917827031271,
-    "last_t": 1796889600,
-    "bars": 131
+    "atr": 1518.503083938618,
+    "last_t": 1796904000,
+    "bars": 132
    },
    "signals_recent": [],
    "short_recent": [
@@ -313,7 +304,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50774,
+    "now": 50771,
     "next_run": 50751,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -329,7 +320,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46348,
+    "now": 46349,
     "next_run": 46355,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -347,7 +338,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59776,
+    "now": 59774,
     "next_run": 59763,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -363,7 +354,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 31535,
+    "now": 31518,
     "next_run": 31416,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -382,37 +373,64 @@
      "rsi2": 48.1,
      "zone": false,
      "double": false,
-     "age": 10
+     "age": 11
     }
    ],
-   "rsi_now": 48.7
+   "rsi_now": 44.0
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 39.2
+   "rsi_now": 33.1
   },
   "divergence_1d": {
    "items": [],
    "rsi_now": 34.7
   },
-  "traps": [],
+  "traps": [
+   {
+    "type": "아래 트랩(베어트랩)",
+    "level": 48203,
+    "name": "요약 레벨",
+    "t": 1796889600,
+    "wick_atr": 0.49
+   }
+  ],
   "obstacles_above": [
    {
-    "price": 48497,
-    "score": 9,
-    "grade": "강",
+    "price": 48203,
+    "score": 6,
+    "grade": "중",
     "pts": {
-     "반응": 2,
+     "반응": 1,
      "크기": 2,
-     "두께": 2,
+     "두께": 0,
      "TF": 1,
      "거래량": 2,
      "소진": 0
     },
-    "tests": 5,
+    "tests": 4,
     "pierced": true,
-    "reactions": 2,
-    "max_react_atr": 1.41,
+    "reactions": 1,
+    "max_react_atr": 1.11,
+    "vol_x": 13.7,
+    "note": ""
+   },
+   {
+    "price": 48792,
+    "score": 6,
+    "grade": "중",
+    "pts": {
+     "반응": 1,
+     "크기": 2,
+     "두께": 0,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 3,
+    "pierced": true,
+    "reactions": 1,
+    "max_react_atr": 1.38,
     "vol_x": 13.7,
     "note": ""
    },
@@ -431,66 +449,28 @@
     "tests": 3,
     "pierced": true,
     "reactions": 2,
-    "max_react_atr": 1.58,
+    "max_react_atr": 1.75,
     "vol_x": 6.83,
-    "note": ""
-   },
-   {
-    "price": 50906,
-    "score": 8,
-    "grade": "강",
-    "pts": {
-     "반응": 2,
-     "크기": 2,
-     "두께": 1,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 3,
-    "pierced": true,
-    "reactions": 2,
-    "max_react_atr": 2.15,
-    "vol_x": 9.9,
     "note": ""
    }
   ],
   "obstacles_below": [
    {
-    "price": 47329,
-    "score": 4,
-    "grade": "중",
-    "pts": {
-     "반응": 0,
-     "크기": 0,
-     "두께": 1,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 3,
-    "pierced": true,
-    "reactions": 0,
-    "max_react_atr": 0,
-    "vol_x": 13.7,
-    "note": ""
-   },
-   {
-    "price": 46381,
-    "score": 9,
+    "price": 46801,
+    "score": 8,
     "grade": "강",
     "pts": {
-     "반응": 2,
+     "반응": 1,
      "크기": 2,
      "두께": 2,
      "TF": 1,
      "거래량": 2,
      "소진": 0
     },
-    "tests": 6,
+    "tests": 4,
     "pierced": true,
-    "reactions": 4,
-    "max_react_atr": 3.04,
+    "reactions": 1,
+    "max_react_atr": 2.77,
     "vol_x": 13.7,
     "note": ""
    },
@@ -512,6 +492,25 @@
     "max_react_atr": 1.74,
     "vol_x": 13.7,
     "note": ""
+   },
+   {
+    "price": 41679,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 2,
+     "크기": 2,
+     "두께": 0,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 2,
+    "pierced": true,
+    "reactions": 2,
+    "max_react_atr": 2.25,
+    "vol_x": 13.7,
+    "note": ""
    }
   ],
   "vol_median_4h": 2166.3,
@@ -526,7 +525,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4426
+   "width_now": 4422
   },
   "fib": {
    "wave": "하락",
@@ -553,9 +552,7 @@
     {
      "ratio": 0.618,
      "price": 55463,
-     "confluence": [
-      55057
-     ]
+     "confluence": []
     }
    ]
   },
@@ -563,23 +560,22 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 631.910985530924,
-  "atr1h_pct": 1.3245432732459153,
-  "ema20_1h": 48558.774452037855,
-  "rsi1h": 39.24460756055447,
+  "atr1h": 646.8609151358579,
+  "atr1h_pct": 1.3708307879264192,
+  "ema20_1h": 48429.72069470091,
+  "rsi1h": 33.11867085127834,
   "hi24": 51081.43,
-  "lo24": 47462.08,
+  "lo24": 47173.65,
   "swing_above": [
    47800,
    47847,
-   50632
+   48847
   ],
   "swing_below": [
-   47462,
    47180,
    46802
   ],
-  "last_close_t": 1796911200
+  "last_close_t": 1796914800
  },
  "s3": {
   "pending": null,
@@ -625,13 +621,6 @@
   }
  ],
  "news_recent": [
-  {
-   "t": 1796843734,
-   "title": "Fed Unanimously Votes To Raise Interest Rates—Even After Trump’s Appeal",
-   "src": "Forbes",
-   "score": 7,
-   "theme": "금리"
-  },
   {
    "t": 1796843734,
    "title": "WATCH LIVE: Fed Chair Kevin Warsh speaks after major interest rate decision",
@@ -680,6 +669,13 @@
    "src": "CCN.com",
    "score": 5,
    "theme": null
+  },
+  {
+   "t": 1796917905,
+   "title": "Trump says Fed Chair Kevin Warsh 'doesn't want to take on the board'",
+   "src": "USA Today",
+   "score": 5,
+   "theme": "거시 지표"
   }
  ],
  "news_errors": [
