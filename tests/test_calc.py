@@ -26,7 +26,9 @@ def test_size():
 
 def test_risk():
     assert calc.applied_risk_pct("정규", 2000, 2000)[0] == 1.0          # v14.0.0 정규 2% → 1%
-    assert calc.applied_risk_pct("H3", 2000, 2000)[0] == 0.5
+    assert calc.applied_risk_pct("H3", 2000, 2000)[0] == 2.0          # v14.1.0 H3 0.5% → 2%
+    assert calc.applied_risk_pct("H3-S", 2000, 2000)[0] == 2.0 and calc.applied_risk_pct("H3-S숏", 2000, 2000)[0] == 0.5
+    assert calc.applied_risk_pct("H3", 2867, 3229)[0] == 1.0        # 서킷 브레이커 −10% 절반 유지
     assert calc.applied_risk_pct("정규", 2000, 2000, confirmed_group=True)[0] == 5.0
     assert calc.applied_risk_pct("탐색", 1750, 2000)[0] == 0.5          # −12.5% → 절반
     assert calc.applied_risk_pct("정규", 1800, 2000, cooldown=True)[0] == 0.5  # −10% + 쿨다운 → 한 번만 절반
@@ -61,7 +63,7 @@ def test_checks():
     sz = calc.size(2000, 2, 50000, 49800, 45)
     ev = calc.evaluate("롱", 50000, 49800, 50500, 50600)
     bad = calc.checks("정규", "롱", 50000, 49800, 50500, 1000, ev, sz)
-    assert any("SL 최소" in b for b in bad) and any("TP1 거리" in b for b in bad) and any("손익비" in b for b in bad)
+    assert any("SL 최소" in b for b in bad) and any("TP1 거리" in b for b in bad) and not any("손익비" in b for b in bad)   # v14.1.0 정규 손익비 단독 탈락 폐지
 
 
 def test_h3_leverage():
@@ -112,7 +114,7 @@ def test_plan_and_alerts():
         {"name": "H3 숏", "grade": "H3", "side": "숏", "entry": 50000, "sl": 54000}]},
         {"atr4": 1000, "funding_8h_pct": 0.001, "basis_usd": -200, "price": 50000})
     r = out["scenarios"]
-    assert r[0]["risk_pct"] == 1.0 and r[1]["risk_pct"] == 0.5 and r[1].get("rr") is None
+    assert r[0]["risk_pct"] == 1.0 and r[1]["risk_pct"] == 2.0 and r[1].get("rr") is None
     assert r[0]["app"]["entry"] == 49800                 # |−0.4%| ≥ 0.3% → 보정
     assert "| 항목 |" in pl.fmt_plan(out)
     items = [{"id": "h3-long-62000", "type": "close_4h_above", "level": 62000, "note": "H3 \"돌파\" 롱: 4H 종가 확인",
@@ -179,6 +181,10 @@ def test_v14_h3_band_trend_trail():
     assert mn.h3_with_trend({"side": "롱", "close": 60000}, 55000) and not mn.h3_with_trend({"side": "롱", "close": 50000}, 55000)
     assert mn.h3_with_trend({"side": "숏", "close": 50000}, 55000) and not mn.h3_with_trend({"side": "숏", "close": 50000}, None)
     # 밤 신호·3배 문구
+    hs = al.h3_signal_alert({"side": "숏", "close": 40000, "level": 40800, "sl": 42000, "chase_limit": 38500, "skip": False}, label="H3-S숏", days=7)
+    assert hs.startswith("⚡ H3-S숏 신호 | 7일 이탈 숏")
+    sz = calc.size(2867, 1.0, 40000, 42000, 45)
+    assert calc.checks("H3-S숏", "숏", 40000, 42000, None, 1300, {"rr": None}, sz) == []
     h = al.h3_signal_alert({"side": "숏", "close": 40000, "level": 40800, "sl": 43400, "chase_limit": 38500, "skip": False, "leverage": 3}, night=True)
     assert "08:30" in h and "레버리지 3배" in h and "38,500 아래" in h
     # trail 상위 항목 검사·YAML 왕복

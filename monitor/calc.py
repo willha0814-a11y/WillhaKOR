@@ -13,9 +13,10 @@ LIQ_PCT_BY_LEV = {5: 15.0, 3: 28.3}  # H3 SL 7.5~12%는 3배 격리(롱 ×0.717�
 H3_SL_3X_PCT, H3_SL_MAX_PCT = 7.5, 12.0
 BE_OFFSET_PCT = 1.0       # TP1 익절 후 SL을 진입가 ±1%로 이동(유리한 쪽으로 가정)
 MARGIN_CAP = {"높음": 30, "보통": 45, "낮음": 60, "A급": 70}
-RR_MIN = {"정규": 2.5, "탐색": 2.0, "단기": 1.5, "S3": 1.8}  # S3 TP = 2R(수수료·슬리피지 차감 후 약 1.9)
-RISK_BY_GRADE = {"H3": 0.5, "탐색": 1.0, "규칙 외": 1.0, "재량": 1.0, "정규": 1.0, "H3-S": 0.5, "단기": 0.5, "S3": 0.5}  # 재량 = 규칙 외(v13.8.1 용어)
-HOLD_DAYS = {"H3": 7, "H3-S": 7, "단기": 1.5, "S3": 2, "default": 3}   # 펀딩 비용 추정용 평균 보유일
+RR_MIN = {"탐색": 2.0,   # v14.1.0: 정규 손익비 단독 탈락 폐지(손익비는 기대값 근거 아님, H2)
+           "단기": 1.5, "S3": 1.8}  # S3 TP = 2R(수수료·슬리피지 차감 후 약 1.9)
+RISK_BY_GRADE = {"H3": 2.0, "H3-S숏": 0.5, "탐색": 1.0, "규칙 외": 1.0, "재량": 1.0, "정규": 1.0, "H3-S": 2.0, "단기": 0.5, "S3": 0.5}  # 재량 = 규칙 외(v13.8.1 용어)
+HOLD_DAYS = {"H3": 7, "H3-S": 7, "H3-S숏": 7, "단기": 1.5, "S3": 2, "default": 3}   # 펀딩 비용 추정용 평균 보유일
 SHORT_SL_MIN_PCT, SHORT_SL_MAX_PCT = 1.0, 2.5   # 단기(S1) SL 거리 범위(%): 로빈후드 TP·SL 최소 1% 제약, 1H ATR 기준은 분석이 판단
 S3_SL_MIN_PCT, S3_SL_MAX_PCT = 2.0, 6.0   # S3 SL = max(2%, 4H ATR), 6% 초과면 건너뜀(short.md)
 
@@ -213,7 +214,7 @@ def checks(grade, side, entry, sl, tp1, atr, ev, sz):
         if LIQ_PCT < 2 * sz["sl_pct"]:
             bad.append("청산가 거리 < SL 거리×2")
         return bad
-    if grade == "H3":
+    if grade in ("H3", "H3-S", "H3-S숏"):   # 추세 돌파 계열: TP 없음·트레일링, SL 거리 밴드 공통
         lev = sz.get("leverage", LEVERAGE)
         if sz["sl_pct"] > H3_SL_MAX_PCT + 1e-9:
             bad.append(f"H3 SL 거리 >{H3_SL_MAX_PCT:g}% → 건너뜀")

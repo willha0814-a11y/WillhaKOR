@@ -178,12 +178,12 @@ def warn(title, situation, action):
     return "\n".join([f"⚠ 시장 경고 | {title}", f"상황: {situation}", f"할 일: {action}"])
 
 
-def h3_signal_alert(sg, night=False):
-    """H3 신호 즉시 알림(v14.0.0): MA200 순방향 신호만 호출된다. night = 수면 시간(ET 23~07시) 마감 신호."""
+def h3_signal_alert(sg, night=False, label="H3", days=20):
+    """추세 돌파 신호 즉시 알림(v14.0.0 H3 · v14.1.0 H3-S 롱 7일·H3-S숏 7일). night = 수면 시간(ET 23~07시) 마감 신호."""
     side = sg["side"]
     word = "최고가" if side == "롱" else "최저가"
-    L = [f"⚡ H3 신호 | 20일 {'돌파 롱' if side == '롱' else '이탈 숏'}",
-         f"상황: 4H 종가 {_n(sg['close'])}이 20일 {word} {_n(sg['level'])} {'돌파' if side == '롱' else '이탈'}"]
+    L = [f"⚡ {label} 신호 | {days}일 {'돌파 롱' if side == '롱' else '이탈 숏'}",
+         f"상황: 4H 종가 {_n(sg['close'])}이 {days}일 {word} {_n(sg['level'])} {'돌파' if side == '롱' else '이탈'}"]
     if sg.get("skip"):
         L.append("할 일: 진입 안 함 (SL 거리 12% 초과 → 건너뜀)")
     else:

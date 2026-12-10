@@ -21,7 +21,8 @@ rsi_alert_high: 70
 rsi_alert_level_atr: 0.3       # 요약 레벨(위·아래 3개)과 0.3×ATR 이내일 때만
 quiet_hours_et: [23, 7]        # 수면 시간(ET 23시~07시): RSI 알림·예고 알림 안 보냄(예고는 07시 밤사이 요약). 확정 알림·다른 경고는 그대로
 h3_auto_alert: true            # H3 신호(MA200 순방향만)를 모니터가 4H 마감 때 바로 텔레그램 발송 (v14.0.0)
-h3s_lookback_bars: 42          # H3-S(섀도) 7일 = 4H 봉 42개
+h3s_lookback_bars: 42          # H3-S 7일 = 4H 봉 42개
+h3s_auto_alert: true           # H3-S 롱(MA200 위)·H3-S숏(MA50<MA200·MA200 하락) 신호 즉시 발송 (v14.1.0)
 # 예고 알림 (monitor/preview.py) — 4H 확정 전에 30분봉 종가로 미리 알림. 진입·청산 판단은 4H 확정 알림 기준
 preview:
   enabled: true

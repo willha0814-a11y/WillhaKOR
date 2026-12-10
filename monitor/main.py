@@ -275,7 +275,17 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         if h3_with_trend(sg, ma200):   # MA200 역방향 신호는 알리지 않음(v14.0.0, 역방향 섀도 중단)
             msgs.append((al.h3_signal_alert(sg, night=al.in_quiet_hours(sg["t"] + 14400, cfg.get("quiet_hours_et"))), False, True))
     h3s_long = [x for x in h3s_sig if x["side"] == "롱" and h3_with_trend(x, ma200)]
-    h3["h3s"] = {"current": h3s_cur, "signals_recent": h3s_long[-3:], "ma200": ma200}
+    # H3-S숏(v14.1.0 실전 0.5%): 7일 저가 이탈 + 일봉 MA50 < MA200 + MA200이 20일 전보다 하락
+    ma200_20 = ind.sma(closes_d[:-20], 200) if len(closes_d) > 220 else None
+    bear = bool(ma200 and daily.get("ma50") and ma200_20 and daily["ma50"] < ma200 and ma200 < ma200_20)
+    h3s_short = [x for x in h3s_sig if x["side"] == "숏" and bear and h3_with_trend(x, ma200)]
+    h3["h3s"] = {"current": h3s_cur, "signals_recent": h3s_long[-3:], "short_recent": h3s_short[-3:], "ma200": ma200, "bear": bear}
+    if done4 and not (h3_sig and h3_sig[-1]["t"] == done4[-1]["t"]):   # 같은 봉 H3 신호가 있으면 H3 우선
+        for lab, lst, key in (("H3-S", h3s_long, "h3s_last_sig"), ("H3-S숏", h3s_short, "h3ss_last_sig")):
+            if cfg.get("h3s_auto_alert") and lst and lst[-1]["t"] == done4[-1]["t"] and state.get(key) != lst[-1]["t"]:
+                state[key] = lst[-1]["t"]
+                night = al.in_quiet_hours(lst[-1]["t"] + 14400, cfg.get("quiet_hours_et"))
+                msgs.append((al.h3_signal_alert(lst[-1], night=night, label=lab, days=7), False, True))
     try:
         tm = trail_check(alerts_doc.get("trail"), b4, done4, state, price)
         if tm:
@@ -440,7 +450,9 @@ def render_md(s, b4, c1h, b30):
             c, a = hs["current"], hs["current"]["atr"]
             pos = "위" if hs.get("ma200") and s["price"] > hs["ma200"] else "아래"
             sig = " / ".join(f"{et(x['t'] + 14400)} 마감 종가 {f0(x['close'])} · SL {f0(x['sl'])}" for x in hs["signals_recent"]) or "없음"
-            L.append(f"- H3-S(섀도) 7일 최고 {f0(c['hi20'])} ({(c['hi20'] - s['price']) / a:+.1f}×ATR) · 일봉 MA200 {pos} · 최근 롱 신호: {sig}")
+            sig2 = " / ".join(f"{et(x['t'] + 14400)} 마감 종가 {f0(x['close'])} · SL {f0(x['sl'])}" for x in hs.get("short_recent", [])) or "없음"
+            L.append(f"- H3-S 7일 최고 {f0(c['hi20'])} ({(c['hi20'] - s['price']) / a:+.1f}×ATR) / 최저 {f0(c['lo20'])} ({(c['lo20'] - s['price']) / a:+.1f}×ATR) · 일봉 MA200 {pos}"
+                     + f" · 하락장 조건 {'충족' if hs.get('bear') else '미충족'} · 최근 롱 신호: {sig} · 최근 숏 신호: {sig2}")
     L.append("")
     L.append("## 레벨 (4H 프랙탈, 0.3×ATR 묶음: 가격[범위] 터치·종류)")
     L.append("- 위: " + " / ".join(f"{l['price']:,}[{l['low']:,}~{l['high']:,}] {l['touches']}회{l['kinds']}{'·라운드' if l['round'] else ''}" for l in s["levels_above"]))
