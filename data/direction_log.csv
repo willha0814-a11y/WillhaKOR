@@ -1,0 +1,2 @@
+t_close,et,price,trend,structure,flow,total,vol_x,taker_buy_4h,book_imb_1pct,liq_long_4h,liq_short_4h,oi_4h_type,funding,okx_funding
+1796932800,12/10 15:00,47457,-1,0,0,-1,1.52,0.514,0.312,989132,8463,가격↓OI↓,-0.004189,0.00337440080441
