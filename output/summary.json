@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T14:15:38+00:00",
- "generated_et": "12/10 09:15",
- "price": 48215.21,
- "price_time_et": "12/10 09:15",
+ "generated_utc": "2026-12-10T14:30:36+00:00",
+ "generated_et": "12/10 09:30",
+ "price": 48498.32,
+ "price_time_et": "12/10 09:30",
  "range_24h": [
   47462.08,
   51081.43
  ],
- "range_24h_pct": 7.50665609462242,
- "move_4h_pct": 0.6714252664863141,
+ "range_24h_pct": 7.462835826065725,
+ "move_4h_pct": 1.2625475950460263,
  "atr4": 1506.592085536929,
- "atr4_pct": 3.124723682707032,
+ "atr4_pct": 3.1064830401072228,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -114,27 +114,27 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.015442,
+ "funding_8h_pct": -0.015052,
  "funding_bucket": "≤p1",
- "oi_usd": 754570510,
+ "oi_usd": 754495040,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.14695089789145133,
-   "price_chg": -0.38015091158530856,
-   "type": "가격↓OI↓"
+   "oi_chg": -0.269166630856299,
+   "price_chg": 0.5796909089400781,
+   "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": -0.025756364322770953,
-   "price_chg": 0.9985860469013508,
+   "oi_chg": -0.05081611528974239,
+   "price_chg": 1.31869279734933,
    "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": -6.310828172384586,
-   "price_chg": -2.797206603672775,
+   "oi_chg": -6.31531554128002,
+   "price_chg": -2.4467209899687536,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": 0.47000000000116415,
+ "basis_usd": 2.430000000000291,
  "dvol": 69.26,
  "dvol_chg_24h_pct": -7.046034089383979,
  "fear_greed": [
@@ -313,7 +313,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50793,
+    "now": 50790,
     "next_run": 50751,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -347,7 +347,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59786,
+    "now": 59784,
     "next_run": 59763,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -363,7 +363,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 31637,
+    "now": 31620,
     "next_run": 31416,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -534,7 +534,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4450
+   "width_now": 4447
   },
   "fib": {
    "wave": "하락",
@@ -572,7 +572,7 @@
  "short": {
   "ok": true,
   "atr1h": 611.2064459563798,
-  "atr1h_pct": 1.267663141893149,
+  "atr1h_pct": 1.2602631306741754,
   "ema20_1h": 48632.755973305,
   "rsi1h": 42.16779573564786,
   "hi24": 51081.43,
@@ -633,13 +633,6 @@
  ],
  "news_recent": [
   {
-   "t": 1796826820,
-   "title": "Trump tells Federal Reserve to cut interest rates in email to board of directors, sources say - ABC News",
-   "src": "Breaking News, Latest News and Videos",
-   "score": 6,
-   "theme": "금리"
-  },
-  {
    "t": 1796839235,
    "title": "Cramer Warns Fed's Expected Quarter-Point Hike Won't Curb Tariff- and Oil-Driven Inflation",
    "src": "BigGo Finance",
@@ -687,6 +680,13 @@
    "src": "1470 & 100.3 WMBD",
    "score": 6,
    "theme": "금리"
+  },
+  {
+   "t": 1796912688,
+   "title": "November CPI report: Gas got cheaper but inflation trend still looks 'worrying'",
+   "src": "Yahoo Finance",
+   "score": 4,
+   "theme": "거시 지표"
   }
  ],
  "news_errors": [
