@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T19:15:32+00:00",
- "generated_et": "12/10 14:15",
- "price": 47458.82,
+ "generated_utc": "2026-12-10T19:30:41+00:00",
+ "generated_et": "12/10 14:30",
+ "price": 47433.96,
  "price_time_et": "12/10 14:15",
  "range_24h": [
   47133.03,
   50631.82
  ],
- "range_24h_pct": 7.372265049994923,
- "move_4h_pct": 0.5404448082576563,
+ "range_24h_pct": 7.376128832591673,
+ "move_4h_pct": 0.48777945631814923,
  "atr4": 1518.5046335111306,
- "atr4_pct": 3.1996257671622064,
+ "atr4_pct": 3.201302681688669,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.003663,
+ "funding_8h_pct": -0.0032700000000000003,
  "funding_bucket": "≤p5",
- "oi_usd": 780510210,
+ "oi_usd": 779491360,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.05231494697937045,
-   "price_chg": -0.1812598590808734,
-   "type": "가격↓OI↑"
+   "oi_chg": -0.10846969233669901,
+   "price_chg": -0.03253992674302486,
+   "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": 3.3320215655940233,
-   "price_chg": -0.7264344926693478,
+   "oi_chg": 2.313741642535061,
+   "price_chg": -0.23648478118217797,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -3.165416007407118,
-   "price_chg": -4.610372121255968,
+   "oi_chg": -2.513899864794844,
+   "price_chg": -4.307594231902067,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -10.87000000000262,
- "dvol": 70.49,
- "dvol_chg_24h_pct": 0.3988035892322994,
+ "basis_usd": -47.06999999999971,
+ "dvol": 70.46,
+ "dvol_chg_24h_pct": 0.3560746332431197,
  "fear_greed": [
   {
    "value": 5,
@@ -304,7 +304,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50729,
+    "now": 50725,
     "next_run": 50700,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -320,7 +320,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46362,
+    "now": 46363,
     "next_run": 46371,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -338,7 +338,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59750,
+    "now": 59749,
     "next_run": 59734,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -354,7 +354,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 31296,
+    "now": 31278,
     "next_run": 31143,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -531,7 +531,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4367
+   "width_now": 4362
   },
   "fib": {
    "wave": "하락",
@@ -569,7 +569,7 @@
  "short": {
   "ok": true,
   "atr1h": 601.445499472842,
-  "atr1h_pct": 1.2672997336908969,
+  "atr1h_pct": 1.2679639217827101,
   "ema20_1h": 48179.79790788831,
   "rsi1h": 37.06752226694971,
   "hi24": 50912.61,
@@ -597,10 +597,6 @@
  "errors": [],
  "alert_log": [
   {
-   "t": 1796868035,
-   "msg": "🔔 RSI 극단 | 15분 RSI 26 (과매도) · 레벨 48,619 근접"
-  },
-  {
    "t": 1796871635,
    "msg": "🌙 취침 전 점검 (22:00)"
   },
@@ -627,16 +623,13 @@
   {
    "t": 1796925636,
    "msg": "📰 BTC 뉴스 [영향 큼] · 금리 (점수 5)"
+  },
+  {
+   "t": 1796931041,
+   "msg": "📰 BTC 뉴스 [영향 큼] · 대량 청산 (점수 4)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796865705,
-   "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
-   "src": "Bloomberg",
-   "score": 4,
-   "theme": "금리"
-  },
   {
    "t": 1796866422,
    "title": "Bitcoin Climbs Back Above $50,000 Despite Hawkish Fed Rate Hike as 401(k) and SEC Rules Fuel Rally",
@@ -685,6 +678,13 @@
    "src": "MarketWatch",
    "score": 5,
    "theme": "금리"
+  },
+  {
+   "t": 1796931041,
+   "title": "Bitcoin long liquidations reach $9.97 billion in Q4, second-highest on record",
+   "src": "PrimeXBT",
+   "score": 4,
+   "theme": null
   }
  ],
  "news_errors": [
