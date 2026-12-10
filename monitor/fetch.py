@@ -88,3 +88,9 @@ def flows(now_s):
     """ETF·거래소 순유입·OKX (1시간마다, monitor/flows.py)."""
     from . import flows as _f
     return _f.collect(now_s)
+
+
+def liquidity(now_s, data_dir):
+    """호가·청산·시장가 주도 (매 실행, monitor/liquidity.py)."""
+    from . import liquidity as _l
+    return _l.collect(now_s, data_dir)

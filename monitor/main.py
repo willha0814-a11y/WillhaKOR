@@ -17,6 +17,7 @@ from . import news as nw
 from . import preview as pv
 from . import structure as stc
 from . import s3 as s3m
+from . import liquidity as lq
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, OUT = ROOT / "data", ROOT / "output"
@@ -150,6 +151,12 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
             (DATA / "flows.json").write_text(json.dumps(flows, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as ex:  # noqa: BLE001
             flows = {**flows, "errors": [f"수급({ex})"]}
+    liq_block = None
+    if hasattr(fetcher, "liquidity"):   # 유동성(호가·청산·시장가 주도), 매 실행 · 실패해도 계속
+        try:
+            liq_block = fetcher.liquidity(now_s, DATA)
+        except Exception as ex:  # noqa: BLE001
+            liq_block = {"ts": now_s, "errors": [f"유동성({str(ex)[:60]})"]}
 
     # --- 계산 ---
     last = (c15[-1] if c15 and c15[-1]["t"] >= c1h[-1]["t"] else c1h[-1])
@@ -202,6 +209,19 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         if sp:
             oc, pc = pct(oi, sp["oi_usd"]), pct(price, sp["price"])
             oi_rows[f"{h}h"] = {"oi_chg": oc, "price_chg": pc, "type": ind.oi_type(pc, oc)}
+    # 종합 방향 점수·4H 거래량 배수 (검증 전 참고·기록, monitor/liquidity.py)
+    oi4_type = (oi_rows.get("4h") or {}).get("type")
+    vol_x = lq.vol_multiple(done4)
+    try:
+        dirn = lq.direction(price, daily, done4, stc.swings, oi4_type,
+                            (liq_block or {}).get("liq"), (liq_block or {}).get("taker"), (liq_block or {}).get("book"))
+        if done4 and state.get("dir_last4") != done4[-1]["t"]:
+            lq.log_row(DATA / "direction_log.csv", done4[-1]["t"] + 4 * 3600, done4[-1]["c"], dirn, vol_x, liq_block,
+                       oi4_type, funding, ((flows or {}).get("okx") or {}).get("funding_8h_pct"))
+            state["dir_last4"] = done4[-1]["t"]
+    except Exception as ex:  # noqa: BLE001
+        dirn = None
+        errors.append(f"종합 방향({ex})")
     dvol_now = dv[-1]["c"] if dv else None
     dvol_chg = pct(dvol_now, dv[0]["c"]) if len(dv) > 1 else None
     basis = (tk["mark"] - price) if tk else None
@@ -342,7 +362,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "liquidity": liq_block, "direction": dirn, "vol_x": vol_x, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "news_recent": (state.get("news") or {}).get("sent", [])[-8:], "news_errors": news_errors,
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
@@ -443,6 +463,7 @@ def render_md(s, b4, c1h, b30):
                  + " / 콜: " + ", ".join(f"{c['strike']:,}({c['oi']:,}, {c['main_expiry']})" for c in o["calls"])
                  + f" · 최대 만기 {o.get('biggest_expiry')} ({f0(o.get('biggest_expiry_oi'))} BTC) · 기준 {et(o['ts'])}")
     L.extend(render_flows(s.get("flows") or {}))
+    L.extend(lq.render(s.get("liquidity"), s.get("direction"), s.get("vol_x")))
     if s.get("h3") and s["h3"].get("current"):
         L.extend("- " + x if not x.startswith("- ") else "  " + x for x in pl.fmt_h3(s["h3"], s["price"]).split("\n"))
         hs = s["h3"].get("h3s") or {}

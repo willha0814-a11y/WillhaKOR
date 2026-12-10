@@ -29,11 +29,14 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 대회 데이터 수집
         run: python -m monitor.contest
+      - name: 대회 진입 vs 메인 규칙 비교
+        continue-on-error: true
+        run: python -m monitor.compare
       - name: 결과 저장
         run: |
           git config user.name "btc-monitor-bot"
           git config user.email "btc-monitor-bot@users.noreply.github.com"
-          git add output/contest.md output/contest.json data/contest_shadow.csv
+          git add output/contest.md output/contest.json data/contest_shadow.csv output/compare.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "contest $(date -u +%Y-%m-%dT%H:%MZ)" -q
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
