@@ -1,12 +1,12 @@
 {
- "ts": 1796863533,
+ "ts": 1796867135,
  "etf": {
   "last": {
    "date": "2026-12-09",
-   "total": -10.4,
+   "total": 116.2,
    "ibit": null
   },
-  "sum5": -629.5,
+  "sum5": -502.9,
   "days": [
    {
     "date": "2026-12-03",
@@ -30,23 +30,23 @@
    },
    {
     "date": "2026-12-09",
-    "total": -10.4,
+    "total": 116.2,
     "ibit": null
    }
   ],
-  "streak": -1
+  "streak": 3
  },
  "exch": {
-  "date": "2026-12-08",
-  "net_btc": 3302,
-  "net7_btc": 39303,
-  "z30": 0.29,
-  "inflow_btc": 43648,
-  "inflow_x30": 1.37
+  "date": "2026-12-09",
+  "net_btc": -20503,
+  "net7_btc": 13871,
+  "z30": -2.6,
+  "inflow_btc": 35943,
+  "inflow_x30": 1.09
  },
  "okx": {
-  "funding_8h_pct": -0.00419694471248,
-  "ls_ratio": 1.47,
+  "funding_8h_pct": -0.00414179099728,
+  "ls_ratio": 1.43,
   "ls_ratio_7d_ago": 4.06
  },
  "errors": []
