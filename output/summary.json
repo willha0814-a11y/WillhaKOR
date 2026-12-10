@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T19:30:41+00:00",
- "generated_et": "12/10 14:30",
- "price": 47433.96,
- "price_time_et": "12/10 14:15",
+ "generated_utc": "2026-12-10T19:45:44+00:00",
+ "generated_et": "12/10 14:45",
+ "price": 47428.57,
+ "price_time_et": "12/10 14:45",
  "range_24h": [
   47133.03,
   50631.82
  ],
- "range_24h_pct": 7.376128832591673,
- "move_4h_pct": 0.48777945631814923,
+ "range_24h_pct": 7.376967089667685,
+ "move_4h_pct": 0.476360862313574,
  "atr4": 1518.5046335111306,
- "atr4_pct": 3.201302681688669,
+ "atr4_pct": 3.2016664923929405,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.0032700000000000003,
+ "funding_8h_pct": -0.002926,
  "funding_bucket": "≤p5",
- "oi_usd": 779491360,
+ "oi_usd": 778178350,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.10846969233669901,
-   "price_chg": -0.03253992674302486,
+   "oi_chg": -0.3170893747870718,
+   "price_chg": -0.06138097716492652,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": 2.313741642535061,
-   "price_chg": -0.23648478118217797,
+   "oi_chg": 1.8356311220283805,
+   "price_chg": -0.5852921325234073,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -2.513899864794844,
-   "price_chg": -4.307594231902067,
+   "oi_chg": -2.67116306218097,
+   "price_chg": -4.6573753553092345,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -47.06999999999971,
- "dvol": 70.46,
- "dvol_chg_24h_pct": 0.3560746332431197,
+ "basis_usd": -7.879999999997381,
+ "dvol": 72.76,
+ "dvol_chg_24h_pct": 3.631961259079919,
  "fear_greed": [
   {
    "value": 5,
@@ -136,21 +136,21 @@
   }
  ],
  "options": {
-  "ts": 1796928331,
+  "ts": 1796931944,
   "puts": [
    {
     "strike": 45000,
-    "oi": 9136,
+    "oi": 9117,
     "main_expiry": "12/25"
    },
    {
     "strike": 40000,
-    "oi": 8108,
+    "oi": 8107,
     "main_expiry": "12/25"
    },
    {
     "strike": 50000,
-    "oi": 7575,
+    "oi": 7574,
     "main_expiry": "12/25"
    }
   ],
@@ -167,15 +167,15 @@
    },
    {
     "strike": 54000,
-    "oi": 3324,
+    "oi": 3317,
     "main_expiry": "12/11"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 203951
+  "biggest_expiry_oi": 203894
  },
  "flows": {
-  "ts": 1796928331,
+  "ts": 1796931944,
   "etf": {
    "last": {
     "date": "2026-12-09",
@@ -221,7 +221,7 @@
    "inflow_x30": 1.09
   },
   "okx": {
-   "funding_8h_pct": 0.00267542449347,
+   "funding_8h_pct": 0.00412335532504,
    "ls_ratio": 1.99,
    "ls_ratio_7d_ago": 3.62
   },
@@ -304,7 +304,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50725,
+    "now": 50722,
     "next_run": 50700,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -320,7 +320,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46363,
+    "now": 46364,
     "next_run": 46371,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -338,7 +338,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59749,
+    "now": 59747,
     "next_run": 59734,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -354,7 +354,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 31278,
+    "now": 31261,
     "next_run": 31143,
     "next_run_t": 1796938200,
     "status": "유효"
@@ -531,7 +531,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4362
+   "width_now": 4358
   },
   "fib": {
    "wave": "하락",
@@ -569,7 +569,7 @@
  "short": {
   "ok": true,
   "atr1h": 601.445499472842,
-  "atr1h_pct": 1.2679639217827101,
+  "atr1h_pct": 1.2681080190122578,
   "ema20_1h": 48179.79790788831,
   "rsi1h": 37.06752226694971,
   "hi24": 50912.61,
@@ -597,10 +597,6 @@
  "errors": [],
  "alert_log": [
   {
-   "t": 1796871635,
-   "msg": "🌙 취침 전 점검 (22:00)"
-  },
-  {
    "t": 1796885134,
    "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
   },
@@ -627,16 +623,13 @@
   {
    "t": 1796931041,
    "msg": "📰 BTC 뉴스 [영향 큼] · 대량 청산 (점수 4)"
+  },
+  {
+   "t": 1796931944,
+   "msg": "🚨 BTC 속보 [영향 매우 큼] · 금리/트럼프 (점수 6)"
   }
  ],
  "news_recent": [
-  {
-   "t": 1796866422,
-   "title": "Bitcoin Climbs Back Above $50,000 Despite Hawkish Fed Rate Hike as 401(k) and SEC Rules Fuel Rally",
-   "src": "BigGo Finance",
-   "score": 5,
-   "theme": "금리"
-  },
   {
    "t": 1796878837,
    "title": "Trump Says Fed Is Killing Economy After Rate Hike While Bitcoin Holds Near $50,000",
@@ -685,6 +678,13 @@
    "src": "PrimeXBT",
    "score": 4,
    "theme": null
+  },
+  {
+   "t": 1796931944,
+   "title": "Trump criticizes Fed rate hike, says Warsh won't challenge board",
+   "src": "upi",
+   "score": 6,
+   "theme": "금리"
   }
  ],
  "news_errors": [
