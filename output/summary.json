@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T05:00:32+00:00",
- "generated_et": "12/10 00:00",
- "price": 48747.72,
- "price_time_et": "12/10 00:00",
+ "generated_utc": "2026-12-10T05:15:35+00:00",
+ "generated_et": "12/10 00:15",
+ "price": 48780.5,
+ "price_time_et": "12/10 00:15",
  "range_24h": [
   47415,
   51081.43
  ],
- "range_24h_pct": 7.521233813601949,
- "move_4h_pct": -0.22444920296584847,
+ "range_24h_pct": 7.516179620955095,
+ "move_4h_pct": -0.15735596137164132,
  "atr4": 1611.2013756049337,
- "atr4_pct": 3.3051830436478538,
+ "atr4_pct": 3.3029619942496153,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.007501,
+ "funding_8h_pct": -0.007803,
  "funding_bucket": "≤p5",
- "oi_usd": 764473600,
+ "oi_usd": 761599460,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.10470225037838565,
-   "price_chg": -0.16911630688323243,
-   "type": "가격↓OI↓"
+   "oi_chg": 0.1928661418412636,
+   "price_chg": -0.2672189600745778,
+   "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": -0.2599319847097159,
-   "price_chg": -1.948016944175135,
+   "oi_chg": -0.5748983816255548,
+   "price_chg": -1.6214744527019542,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -4.43525246640567,
-   "price_chg": 2.6345575664681986,
+   "oi_chg": -4.831044994854173,
+   "price_chg": 2.713521071005931,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -16.470000000001164,
- "dvol": 71.92,
- "dvol_chg_24h_pct": -4.055496264674485,
+ "basis_usd": -7.55000000000291,
+ "dvol": 71.89,
+ "dvol_chg_24h_pct": -4.095517609391663,
  "fear_greed": [
   {
    "value": 5,
@@ -313,7 +313,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50913,
+    "now": 50910,
     "next_run": 50803,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -329,7 +329,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46306,
+    "now": 46307,
     "next_run": 46340,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -347,7 +347,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59853,
+    "now": 59851,
     "next_run": 59792,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -363,7 +363,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 32269,
+    "now": 32252,
     "next_run": 31689,
     "next_run_t": 1796909400,
     "status": "유효"
@@ -526,7 +526,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4607
+   "width_now": 4603
   },
   "fib": {
    "wave": "하락",
@@ -562,7 +562,7 @@
  "short": {
   "ok": true,
   "atr1h": 689.9541008939432,
-  "atr1h_pct": 1.415356658514374,
+  "atr1h_pct": 1.4144055532311952,
   "ema20_1h": 49335.391967978816,
   "rsi1h": 45.348920745849114,
   "hi24": 51081.43,
@@ -623,13 +623,6 @@
  ],
  "news_recent": [
   {
-   "t": 1796823130,
-   "title": "Binance Hack Pushed Crypto 'Up the Agenda,' Says Global Watchdog FATF",
-   "src": "Decrypt",
-   "score": 5,
-   "theme": null
-  },
-  {
    "t": 1796825740,
    "title": "Watch Trump Reportedly Demands Rate Cut Ahead of Fed Decision",
    "src": "Bloomberg.com",
@@ -677,11 +670,17 @@
    "src": "BigGo Finance",
    "score": 5,
    "theme": "금리"
+  },
+  {
+   "t": 1796878837,
+   "title": "Trump Says Fed Is Killing Economy After Rate Hike While Bitcoin Holds Near $50,000",
+   "src": "Yahoo Finance",
+   "score": 6,
+   "theme": "금리"
   }
  ],
  "news_errors": [
-  "CoinDesk(HTTPError)",
-  "Google 뉴스(HTTPError)"
+  "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
   {
