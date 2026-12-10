@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T15:30:33+00:00",
- "generated_et": "12/10 10:30",
- "price": 47546.44,
- "price_time_et": "12/10 10:30",
+ "generated_utc": "2026-12-10T15:45:33+00:00",
+ "generated_et": "12/10 10:45",
+ "price": 47707.84,
+ "price_time_et": "12/10 10:45",
  "range_24h": [
-  47310.85,
+  47256.09,
   51081.43
  ],
- "range_24h_pct": 7.930309819199927,
- "move_4h_pct": -1.3888108259341725,
+ "range_24h_pct": 8.018262826403385,
+ "move_4h_pct": -1.0540676583554065,
  "atr4": 1506.5917827031271,
- "atr4_pct": 3.168674211367091,
+ "atr4_pct": 3.1579542957784867,
  "daily": {
   "ma20": 55587.0355,
   "ma50": 67095.91440000001,
@@ -69,8 +69,8 @@
  ],
  "levels_below": [
   {
-   "price": 47347,
-   "low": 47268,
+   "price": 47329,
+   "low": 47256,
    "high": 47462,
    "touches": 3,
    "kinds": "HL",
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.013422,
+ "funding_8h_pct": -0.01261,
  "funding_bucket": "≤p1",
- "oi_usd": 761863800,
+ "oi_usd": 764151350,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.9766479048026522,
-   "price_chg": -1.962666732648366,
+   "oi_chg": 1.1339141152439947,
+   "price_chg": -0.9481256942353911,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": 0.9136810988343846,
-   "price_chg": -1.4399754566127188,
+   "oi_chg": 1.2419100516868786,
+   "price_chg": -0.905125499547188,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -5.12322798094903,
-   "price_chg": -6.260715271479822,
+   "oi_chg": -5.083657649412698,
+   "price_chg": -5.82368036637847,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": 12.739999999997963,
- "dvol": 70.12,
- "dvol_chg_24h_pct": -6.080900080364304,
+ "basis_usd": -0.9399999999950523,
+ "dvol": 69.65,
+ "dvol_chg_24h_pct": -6.710420573265463,
  "fear_greed": [
   {
    "value": 5,
@@ -145,11 +145,11 @@
   }
  ],
  "options": {
-  "ts": 1796913932,
+  "ts": 1796917533,
   "puts": [
    {
     "strike": 45000,
-    "oi": 9144,
+    "oi": 9158,
     "main_expiry": "12/25"
    },
    {
@@ -165,26 +165,26 @@
   ],
   "calls": [
    {
-    "strike": 60000,
-    "oi": 9967,
-    "main_expiry": "12/25"
-   },
-   {
     "strike": 55000,
-    "oi": 5130,
+    "oi": 5136,
     "main_expiry": "12/11"
    },
    {
     "strike": 58000,
-    "oi": 3837,
+    "oi": 3841,
+    "main_expiry": "12/25"
+   },
+   {
+    "strike": 50000,
+    "oi": 3145,
     "main_expiry": "12/25"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 204203
+  "biggest_expiry_oi": 204190
  },
  "flows": {
-  "ts": 1796913932,
+  "ts": 1796917533,
   "etf": {
    "last": {
     "date": "2026-12-09",
@@ -230,8 +230,8 @@
    "inflow_x30": 1.09
   },
   "okx": {
-   "funding_8h_pct": 0.0006443189057,
-   "ls_ratio": 2.01,
+   "funding_8h_pct": 0.0007753736066200001,
+   "ls_ratio": 1.92,
    "ls_ratio_7d_ago": 4.06
   },
   "errors": []
@@ -313,7 +313,7 @@
      "price": 51081
     },
     "slope_per_4h": -52,
-    "now": 50777,
+    "now": 50774,
     "next_run": 50751,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -329,7 +329,7 @@
      "price": 46160
     },
     "slope_per_4h": 16,
-    "now": 46347,
+    "now": 46348,
     "next_run": 46355,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -347,7 +347,7 @@
      "price": 61435
     },
     "slope_per_4h": -29,
-    "now": 59777,
+    "now": 59776,
     "next_run": 59763,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -363,7 +363,7 @@
      "price": 40811
     },
     "slope_per_4h": -273,
-    "now": 31552,
+    "now": 31535,
     "next_run": 31416,
     "next_run_t": 1796923800,
     "status": "유효"
@@ -457,7 +457,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 47347,
+    "price": 47329,
     "score": 4,
     "grade": "중",
     "pts": {
@@ -526,7 +526,7 @@
    "trigger_dn": 46160,
    "target_dn": 39238,
    "apex_t": 1797851526,
-   "width_now": 4430
+   "width_now": 4426
   },
   "fib": {
    "wave": "하락",
@@ -564,7 +564,7 @@
  "short": {
   "ok": true,
   "atr1h": 631.910985530924,
-  "atr1h_pct": 1.3290395359377567,
+  "atr1h_pct": 1.3245432732459153,
   "ema20_1h": 48558.774452037855,
   "rsi1h": 39.24460756055447,
   "hi24": 51081.43,
@@ -626,13 +626,6 @@
  ],
  "news_recent": [
   {
-   "t": 1796839235,
-   "title": "Cramer Warns Fed's Expected Quarter-Point Hike Won't Curb Tariff- and Oil-Driven Inflation",
-   "src": "BigGo Finance",
-   "score": 4,
-   "theme": "관세"
-  },
-  {
    "t": 1796843734,
    "title": "Fed Unanimously Votes To Raise Interest Rates—Even After Trump’s Appeal",
    "src": "Forbes",
@@ -680,6 +673,13 @@
    "src": "Yahoo Finance",
    "score": 4,
    "theme": "거시 지표"
+  },
+  {
+   "t": 1796917005,
+   "title": "Peter Schiff Warns of ‘Bitcoin Collapse’ as Price Rebounds Above Crash Trigger",
+   "src": "CCN.com",
+   "score": 5,
+   "theme": null
   }
  ],
  "news_errors": [
