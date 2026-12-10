@@ -11,8 +11,8 @@ trade_days_utc: ["2026-12-09"]   # 앱 표시 1/5 (주문·취소만으로는 �
 max_qty:                 # 대회 공식 규칙에서 확인 (2026-12-10 · tradingview.com/the-leap/cme-group-november-2026/rules)
   MBTZ2026: 2
   MBTF2027: 2
-  METZ2026: 70           # 마이크로 이더 1계약 = 0.1 ETH
-  METF2027: 70
+  METZ2026: 70           # 미사용(사용자 결정 2026-12-10 · 이더 제외)
+  METF2027: 70           # 미사용
   MGCZ2026: 1
   MGCG2027: 1
   MESZ2026: 1
