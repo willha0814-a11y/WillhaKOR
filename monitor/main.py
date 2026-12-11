@@ -97,6 +97,38 @@ def trail_check(trail, b4, done4, state, price):
     return al.trail_alert(trail.get("label", "추세"), trail["side"], known, r["sl"], r["extreme_close"], price)
 
 
+def h3_add_check(trail, sg, state, cfg):
+    """v15.1.0 H3 불타기 섀도: trail(H3 보유)과 같은 방향 H3 신호면 '⚡ H3+' 알림 문구, 아니면 None.
+    조건: 현재 SL(트레일링)이 진입가 이상(롱)/이하(숏) = 원 포지션 위험 0 · 포지션당 max_adds회."""
+    ac = cfg.get("h3_add") or {}
+    if not ac.get("enabled") or not trail or str(trail.get("label", "")).upper() != "H3" or trail.get("side") != sg["side"]:
+        return None
+    s = calc.side_sign(sg["side"])
+    key = f"{trail['side']}|{trail['entry_time']}"
+    st = state.get("trail") or {}
+    cur = float(trail["sl"])
+    if st.get("key") == key and st.get("sl") is not None:
+        cur = max(cur, st["sl"]) if s > 0 else min(cur, st["sl"])
+    entry = trail.get("entry")
+    adds = state.setdefault("h3_add", {})
+    if adds.get("key") != key:
+        adds.clear(); adds.update({"key": key, "n": 0})
+    mx = int(ac.get("max_adds", 2))
+    reason = ""
+    if entry is None:
+        reason = "alerts.yaml trail에 진입가(entry) 없음"
+    elif (cur - float(entry)) * s < 0:
+        reason = "SL이 아직 진입가 전(본전 미도달)"
+    elif sg.get("skip"):
+        reason = "SL 거리 12% 초과"
+    elif adds["n"] >= mx:
+        reason = f"최대 {mx}회 도달"
+    ok = not reason
+    if ok:
+        adds["n"] += 1
+    return al.h3_add_alert(sg, cur, float(entry) if entry is not None else None, ok, adds["n"], mx, ac.get("mode", "섀도"), reason)
+
+
 def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     now_s = now_s or int(time.time())
     DATA.mkdir(exist_ok=True)
@@ -294,7 +326,12 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         state["h3_last_sig"] = h3_sig[-1]["t"]
         sg = h3_sig[-1]
         if h3_with_trend(sg, ma200):   # MA200 역방향 신호는 알리지 않음(v14.0.0, 역방향 섀도 중단)
-            msgs.append((al.h3_signal_alert(sg, night=al.in_quiet_hours(sg["t"] + 14400, cfg.get("quiet_hours_et"))), False, True))
+            add = None
+            try:   # v15.1.0: H3 보유 중 같은 방향 재신호 → '⚡ H3+' 불타기 섀도 알림으로 대체
+                add = h3_add_check(alerts_doc.get("trail"), sg, state, cfg)
+            except Exception as ex:  # noqa: BLE001
+                errors.append(f"H3 불타기({ex})")
+            msgs.append((add or al.h3_signal_alert(sg, night=al.in_quiet_hours(sg["t"] + 14400, cfg.get("quiet_hours_et"))), False, True))
     h3s_long = [x for x in h3s_sig if x["side"] == "롱" and h3_with_trend(x, ma200)]
     # H3-S숏(v14.1.0 실전 0.5%): 7일 저가 이탈 + 일봉 MA50 < MA200 + MA200이 20일 전보다 하락
     ma200_20 = ind.sma(closes_d[:-20], 200) if len(closes_d) > 220 else None

@@ -2,7 +2,8 @@
 
 규칙(백테스트: 설계 +0.61R·확인 +0.78R, 두 구간 90% CI 하한 > 0, 독립 재계산):
 - Farside 현물 BTC ETF 거래일 D 순유입 합계 ≥ +threshold($M) → 롱, ≤ −threshold → 숏
-- 진입: D 다음 날(달력) ET 11시 이후 시장가. 늦게 확인되면 그 다음 날 11시까지 유효(지연 0~24시간 백테스트 모두 +)
+- 진입: D 다음 날(달력) ET 08:30(v15.1.0, 이전 11시) 이후 시장가, 그 다음 날 11시까지 유효
+  (백테스트 9·11·14시 진입 성과 같음, backtest-data obst_1211 O4 / 지연 0~24시간 모두 +)
 - SL = 진입가 ∓ 1.5×ATR(4H ATR14) · TP 없음 · 트레일링 = 진입 후 최고(숏 최저) 4H 종가 ∓ 3×ATR · 최장 14일
 - 같은 거래일 신호는 한 번만. 금액·자본은 쓰지 않는다(공개 저장소·텔레그램)
 """
@@ -16,11 +17,14 @@ def _n(x):
     return f"{x:,.0f}"
 
 
-def window(date_str, entry_hour=11):
-    """거래일 D → (진입 시작, 유효 끝) ET 타임스탬프. 시작 = D+1 entry_hour시, 끝 = 시작 + 24시간."""
+def window(date_str, entry_hour=11, valid_hour=None):
+    """거래일 D → (진입 시작, 유효 끝) ET 타임스탬프.
+    시작 = D+1 entry_hour시(8.5 = 08:30), 끝 = D+2 valid_hour시(없으면 시작 + 24시간)."""
     d = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=ET) + timedelta(days=1)
-    start = d.replace(hour=entry_hour)
-    return int(start.timestamp()), int((start + timedelta(hours=24)).timestamp())
+    h = float(entry_hour)
+    start = d.replace(hour=int(h), minute=int(round((h - int(h)) * 60)))
+    end = (d + timedelta(days=1)).replace(hour=int(valid_hour)) if valid_hour is not None else start + timedelta(hours=24)
+    return int(start.timestamp()), int(end.timestamp())
 
 
 def signal(etf, cfg):
@@ -36,7 +40,7 @@ def signal(etf, cfg):
 
 def message(sig, now_s, price, atr, cfg):
     sc = cfg or {}
-    start, end = window(sig["date"], sc.get("entry_hour", 11))
+    start, end = window(sig["date"], sc.get("entry_hour", 11), sc.get("valid_hour"))
     k = sc.get("sl_atr", 1.5)
     sl = price - k * atr if sig["side"] == "롱" else price + k * atr
     md = sig["date"][5:].replace("-", "/")
@@ -58,7 +62,7 @@ def run(flows, state, now_s, price, atr, cfg):
     info = {"enabled": bool(sc.get("enabled"))}
     sig = signal((flows or {}).get("etf"), sc)
     if sig:
-        start, end = window(sig["date"], sc.get("entry_hour", 11))
+        start, end = window(sig["date"], sc.get("entry_hour", 11), sc.get("valid_hour"))
         info.update({**sig, "valid_from": start, "valid_to": end})
     if not sc.get("enabled") or not sig or not atr or state.get("etf_sig") == sig["date"]:
         return [], info

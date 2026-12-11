@@ -224,7 +224,7 @@ def validate_alerts(items):
 
 
 META_KEYS = ("s3_block", "bedtime_note")
-TRAIL_KEYS = {"label", "side", "entry_time", "sl", "mult"}   # 보유 추세 포지션 트레일링 SL 알림(v14.0.0)
+TRAIL_KEYS = {"label", "side", "entry_time", "sl", "mult", "entry"}   # 보유 추세 포지션 트레일링 SL 알림(v14.0.0)
 
 
 def validate_meta(meta):
@@ -234,7 +234,7 @@ def validate_meta(meta):
             if v is None:
                 continue
             if not isinstance(v, dict):
-                errs.append("trail은 {label, side, entry_time, sl, mult} 객체")
+                errs.append("trail은 {label, side, entry_time, sl, mult, entry} 객체")
                 continue
             if set(v) - TRAIL_KEYS:
                 errs.append(f"trail에 모르는 항목 {sorted(set(v) - TRAIL_KEYS)}")
@@ -242,6 +242,8 @@ def validate_meta(meta):
                 errs.append("trail.side는 롱/숏")
             if not isinstance(v.get("sl"), (int, float)) or isinstance(v.get("sl"), bool):
                 errs.append("trail.sl은 숫자")
+            if "entry" in v and (not isinstance(v["entry"], (int, float)) or isinstance(v["entry"], bool)):
+                errs.append("trail.entry는 숫자(진입가, H3 불타기 섀도 판정용)")
             try:
                 parse_et(str(v.get("entry_time", "")))
             except Exception:  # noqa: BLE001

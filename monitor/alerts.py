@@ -195,6 +195,22 @@ def h3_signal_alert(sg, night=False, label="H3", days=20):
     return "\n".join(L)
 
 
+def h3_add_alert(sg, cur_sl, entry, ok, n_done, max_adds, mode="섀도", reason=""):
+    """H3 불타기(v15.1.0 섀도): H3 보유 중 같은 방향 H3 신호. ok = 트레일링 SL이 진입가 이상(본전)·횟수 여유."""
+    side, s = sg["side"], (1 if sg["side"] == "롱" else -1)
+    new_sl = max(cur_sl, sg["sl"]) if s > 0 else min(cur_sl, sg["sl"])
+    L = [f"⚡ H3+ 불타기({mode}) | 보유 {side} 중 20일 {'돌파' if s > 0 else '이탈'} 재신호",
+         f"상황: 4H 종가 {_n(sg['close'])} · 현재 SL {_n(cur_sl)} · 진입가 {_n(entry) if entry else '미확인'} · 추가 {n_done}/{max_adds}회"]
+    if not ok:
+        L.append(f"할 일: 추가 없음 ({reason}) · 기존 H3 그대로 보유")
+    elif mode == "섀도":
+        L.append("할 일: 섀도 기록만(실전 아님) · 기존 H3 그대로 보유")
+        L.append(f"가정: 1단위(1회 위험 2%) 추가 · 전체 SL {_n(new_sl)}로 통일(추가분 2×ATR)")
+    else:
+        L.append(f"할 일: 시장가 1단위 추가(1회 위험 2%) → 즉시 전체 수량 SL {_n(new_sl)}로 재설정")
+    return "\n".join(L)
+
+
 def trail_alert(label, side, old_sl, new_sl, ext_close, price):
     """보유 추세 포지션 트레일링 SL 이동 알림(v14.0.0)."""
     return "\n".join([

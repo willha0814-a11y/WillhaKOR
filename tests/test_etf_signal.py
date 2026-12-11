@@ -35,6 +35,17 @@ def test_signal_window_once():
     assert es.render(info)[0].startswith("- S4 ETF 신호")
 
 
+def test_window_0830():
+    """v15.1.0: 다음 날 08:30부터 그다음 날 11시까지."""
+    cfg = {**CFG, "entry_hour": 8.5, "valid_hour": 11}
+    st = {}
+    m, info = es.run(flows("2026-12-08", 418.2), st, t("2026-12-08 21:00"), 49000, 1500, cfg)
+    assert "12/09 08:30 ET 이후" in m[0], m
+    assert info["valid_from"] == t("2026-12-09 08:30") and info["valid_to"] == t("2026-12-10 11:00")
+    m2, _ = es.run(flows("2026-12-09", -400), {}, t("2026-12-10 09:00"), 47000, 1400, cfg)
+    assert "지금 시장가" in m2[0] and "12/11 11:00" in m2[0], m2
+
+
 def test_grade_s4():
     assert calc.RISK_BY_GRADE["S4"] == 1.0
     r, dd, notes = calc.applied_risk_pct("S4", 2867, 3229)
@@ -47,5 +58,6 @@ def test_grade_s4():
 
 if __name__ == "__main__":
     test_signal_window_once()
+    test_window_0830()
     test_grade_s4()
     print("ok")

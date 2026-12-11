@@ -23,11 +23,17 @@ quiet_hours_et: [23, 7]        # 수면 시간(ET 23시~07시): RSI 알림·예�
 h3_auto_alert: true            # H3 신호(MA200 순방향만)를 모니터가 4H 마감 때 바로 텔레그램 발송 (v14.0.0)
 h3s_lookback_bars: 42          # H3-S 7일 = 4H 봉 42개
 h3s_auto_alert: false          # H3-S 롱·H3-S숏 즉시 발송 — v15.0.0(12/10)부터 섀도 전용이라 끔(요약 H3-S 줄은 계속 계산)
+# H3 불타기 섀도(v15.1.0): H3 보유 중 같은 방향 H3 신호 + 트레일링 SL이 진입가 이상(본전)이면 '⚡ H3+' 섀도 알림
+h3_add:
+  enabled: true
+  max_adds: 2                  # 포지션당 최대 2회
+  mode: 섀도                   # 섀도 = 기록만(실전 아님). 실전 전환은 사용자 승인 후 '실전'
 # S4 ETF 순유입 모멘텀 (monitor/etf_signal.py, v15.0.0 실전 1%)
 etf_signal:
   enabled: true
   threshold: 300               # Farside 일간 합계 ±$300M 이상
-  entry_hour: 11               # 다음 날 ET 11시부터 24시간 유효
+  entry_hour: 8.5              # 다음 날 ET 08:30부터(v15.1.0, 이전 11시)
+  valid_hour: 11               # 그다음 날 ET 11시까지 유효
   sl_atr: 1.5                  # SL = 진입가 ∓ 1.5×ATR, 트레일링 3×ATR, 최장 14일
 # 예고 알림 (monitor/preview.py) — 4H 확정 전에 30분봉 종가로 미리 알림. 진입·청산 판단은 4H 확정 알림 기준
 preview:
