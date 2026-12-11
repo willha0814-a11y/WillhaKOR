@@ -18,6 +18,7 @@ from . import preview as pv
 from . import structure as stc
 from . import s3 as s3m
 from . import liquidity as lq
+from . import etf_signal as es
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, OUT = ROOT / "data", ROOT / "output"
@@ -306,6 +307,12 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
                 state[key] = lst[-1]["t"]
                 night = al.in_quiet_hours(lst[-1]["t"] + 14400, cfg.get("quiet_hours_et"))
                 msgs.append((al.h3_signal_alert(lst[-1], night=night, label=lab, days=7), False, True))
+    etf_info = {}
+    try:   # S4 ETF 순유입 모멘텀(v15.0.0 실전 1%)
+        em, etf_info = es.run(flows, state, now_s, price, atr4, cfg.get("etf_signal"))
+        msgs += [(m, False, True) for m in em]
+    except Exception as ex:  # noqa: BLE001
+        errors.append(f"ETF 신호({ex})")
     try:
         tm = trail_check(alerts_doc.get("trail"), b4, done4, state, price)
         if tm:
@@ -362,7 +369,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "liquidity": liq_block, "direction": dirn, "vol_x": vol_x, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "liquidity": liq_block, "direction": dirn, "vol_x": vol_x, "etf_signal": etf_info, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "news_recent": (state.get("news") or {}).get("sent", [])[-8:], "news_errors": news_errors,
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
     }
@@ -463,6 +470,7 @@ def render_md(s, b4, c1h, b30):
                  + " / 콜: " + ", ".join(f"{c['strike']:,}({c['oi']:,}, {c['main_expiry']})" for c in o["calls"])
                  + f" · 최대 만기 {o.get('biggest_expiry')} ({f0(o.get('biggest_expiry_oi'))} BTC) · 기준 {et(o['ts'])}")
     L.extend(render_flows(s.get("flows") or {}))
+    L.extend(es.render(s.get("etf_signal")))
     L.extend(lq.render(s.get("liquidity"), s.get("direction"), s.get("vol_x")))
     if s.get("h3") and s["h3"].get("current"):
         L.extend("- " + x if not x.startswith("- ") else "  " + x for x in pl.fmt_h3(s["h3"], s["price"]).split("\n"))

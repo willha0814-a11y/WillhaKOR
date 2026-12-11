@@ -22,7 +22,13 @@ rsi_alert_level_atr: 0.3       # 요약 레벨(위·아래 3개)과 0.3×ATR 이
 quiet_hours_et: [23, 7]        # 수면 시간(ET 23시~07시): RSI 알림·예고 알림 안 보냄(예고는 07시 밤사이 요약). 확정 알림·다른 경고는 그대로
 h3_auto_alert: true            # H3 신호(MA200 순방향만)를 모니터가 4H 마감 때 바로 텔레그램 발송 (v14.0.0)
 h3s_lookback_bars: 42          # H3-S 7일 = 4H 봉 42개
-h3s_auto_alert: true           # H3-S 롱(MA200 위)·H3-S숏(MA50<MA200·MA200 하락) 신호 즉시 발송 (v14.1.0)
+h3s_auto_alert: false          # H3-S 롱·H3-S숏 즉시 발송 — v15.0.0(12/10)부터 섀도 전용이라 끔(요약 H3-S 줄은 계속 계산)
+# S4 ETF 순유입 모멘텀 (monitor/etf_signal.py, v15.0.0 실전 1%)
+etf_signal:
+  enabled: true
+  threshold: 300               # Farside 일간 합계 ±$300M 이상
+  entry_hour: 11               # 다음 날 ET 11시부터 24시간 유효
+  sl_atr: 1.5                  # SL = 진입가 ∓ 1.5×ATR, 트레일링 3×ATR, 최장 14일
 # 예고 알림 (monitor/preview.py) — 4H 확정 전에 30분봉 종가로 미리 알림. 진입·청산 판단은 4H 확정 알림 기준
 preview:
   enabled: true
@@ -41,7 +47,7 @@ funding_pct:
 # 뉴스 속보 알림 (monitor/news.py) — 변동성 키울 만한 BTC·거시 뉴스만 텔레그램 발송
 # S3 실시간 모드 (monitor/s3.py) — 5일 돌파 리테스트 지정가, ET 08~22시 1H 마감 때만
 s3:
-  enabled: true
+  enabled: false               # v15.0.0(12/10) 실전 중단(우위 미확인 +0.09R) → 텔레그램 신호 안 보냄
   lookback_bars: 120           # 1H 120봉 = 5일
   hours_et: [8, 22]            # 1H 봉 마감 시각(ET) 범위
   sl_min_pct: 2.0              # SL 거리 = max(2%, 4H ATR)
