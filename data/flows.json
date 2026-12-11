@@ -1,5 +1,5 @@
 {
- "ts": 1797003935,
+ "ts": 1797007537,
  "etf": {
   "last": {
    "date": "2026-12-10",
@@ -45,9 +45,9 @@
   "inflow_x30": 0.78
  },
  "okx": {
-  "funding_8h_pct": 0.00047274131435,
-  "ls_ratio": 2.17,
-  "ls_ratio_7d_ago": 3.62
+  "funding_8h_pct": -0.0020972648218200002,
+  "ls_ratio": 2.15,
+  "ls_ratio_7d_ago": 2.39
  },
  "errors": []
 }
