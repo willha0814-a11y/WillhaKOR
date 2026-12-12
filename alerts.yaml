@@ -10,16 +10,16 @@
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1797024694            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/11 16:31"
-bedtime_note: "보유 없음 · 재량 계획 Buy 46,183(진행 여부 미확인) · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
+generated_ts: 1797039100            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/11 20:31"
+bedtime_note: "보유 없음 · 재량 계획 Buy 46,183(진행 여부 미확인, 12/12 14:58 만료) · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
 alerts:
   - id: "reclaim-50800"
     type: close_4h_above
     level: 50800
     kind: "재평가"
     side: "숏"
-    situation: "4H 종가 50,800 위 안착(50.9k 저항·4H 저항 추세선 50,389 돌파)"
+    situation: "4H 종가 50,800 위 안착(51.1k 저항·4H 저항 추세선 50,385 돌파)"
     action: "(섀도 전용) 52.7k(피보 0.5) 거부 숏 · 역추세 롱 추격 금지 · 정규 섀도 기록만(실전 진입 없음)"
     once: true
   - id: "fail-46160"
@@ -27,7 +27,7 @@ alerts:
     level: 46160
     kind: "재평가"
     side: "숏"
-    situation: "4H 종가 46,160 하회(46.6k 강9 지지·24h 저점권 이탈)"
+    situation: "4H 종가 46,160 하회(46.75k 강9 지지·4H 지지 추세선 46,070 이탈)"
     action: "(섀도 전용) 46.2~46.8k 리테스트 숏 · 45.5k 강8 지지 근접 주의 · 정규 섀도 기록만(실전 진입 없음)"
     once: true
   - id: "fail-45081"
@@ -38,23 +38,23 @@ alerts:
     situation: "4H 종가 45,081 하회(45.5k·44.9k 지지 이탈)"
     action: "(섀도 전용) 45.1~45.5k 리테스트 숏 · 정규 섀도 기록만(실전 진입 없음)"
     once: true
-  - id: "h3-short-40811"
+  - id: "h3-short-40788"
     type: close_4h_below
-    level: 40811
+    level: 40788
     kind: "H3 신호"
     side: "숏"
-    situation: "4H 종가가 20일 최저가 40,811 이탈 시"
+    situation: "4H 종가가 20일 최저가 40,788 이탈 시"
     action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입)"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 숏"
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
-      entry: 40811
-      sl: 43367
-      qty: 0.0108
-      margin: 88
+      entry: 40788
+      sl: 43258
+      qty: 0.0112
+      margin: 91
       risk: 29
       invalid: "4H 마감 후 4시간 경과"
-      chase: "39,533 아래면 진입 금지"
-      as_of: "12/11 16:35"
+      chase: "39,553 아래면 진입 금지"
+      as_of: "12/11 20:35"
