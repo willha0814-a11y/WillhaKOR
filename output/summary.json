@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-12T17:00:35+00:00",
- "generated_et": "12/12 12:00",
- "price": 47938.88,
- "price_time_et": "12/12 12:00",
+ "generated_utc": "2026-12-12T17:15:35+00:00",
+ "generated_et": "12/12 12:15",
+ "price": 47833.52,
+ "price_time_et": "12/12 12:15",
  "range_24h": [
   46364.84,
   48291.21
  ],
- "range_24h_pct": 4.018387580185442,
- "move_4h_pct": 0.2134969453401414,
+ "range_24h_pct": 4.027238639347476,
+ "move_4h_pct": -0.0067521309453533185,
  "atr4": 1066.5039962801197,
- "atr4_pct": 2.224716130790122,
+ "atr4_pct": 2.2296163783892964,
  "daily": {
   "ma20": 54332.1375,
   "ma50": 65665.50200000001,
@@ -22,11 +22,11 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 48175,
-   "low": 47913,
+   "price": 48240,
+   "low": 48148,
    "high": 48291,
-   "touches": 5,
-   "kinds": "HL",
+   "touches": 4,
+   "kinds": "H",
    "last": 1797091200,
    "round": false
   },
@@ -69,12 +69,12 @@
  ],
  "levels_below": [
   {
-   "price": 46771,
+   "price": 46855,
    "low": 46044,
-   "high": 47538,
-   "touches": 11,
+   "high": 47779,
+   "touches": 12,
    "kinds": "HL",
-   "last": 1797076800,
+   "last": 1797091200,
    "round": false
   },
   {
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.005327,
+ "funding_8h_pct": -0.005292,
  "funding_bucket": "≤p5",
- "oi_usd": 785180880,
+ "oi_usd": 783996620,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.06580518968161142,
-   "price_chg": -0.28314092563702653,
+   "oi_chg": -0.1872413944034923,
+   "price_chg": -0.7488006905366662,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -0.9851973174607509,
-   "price_chg": 0.40144762415388335,
+   "oi_chg": -1.097729110810508,
+   "price_chg": 0.24923189128693846,
    "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": 4.252595052613262,
-   "price_chg": 2.5999002656016845,
+   "oi_chg": 4.12137555448524,
+   "price_chg": 2.168425594265466,
    "type": "가격↑OI↑"
   }
  },
- "basis_usd": 1.6300000000046566,
- "dvol": 68.2,
- "dvol_chg_24h_pct": -6.331547864304355,
+ "basis_usd": 0.8700000000026193,
+ "dvol": 68.48,
+ "dvol_chg_24h_pct": -5.946985304216456,
  "fear_greed": [
   {
    "value": 7,
@@ -237,20 +237,20 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797094835,
+  "ts": 1797095735,
   "book": {
-   "mid": 47938.9,
-   "bid_05": 113.4,
-   "ask_05": 117.75,
-   "imb_05": -0.019,
-   "bid_1": 267.98,
-   "ask_1": 137.94,
-   "imb_1": 0.32
+   "mid": 47833.5,
+   "bid_05": 112.39,
+   "ask_05": 113.68,
+   "imb_05": -0.006,
+   "bid_1": 187.07,
+   "ask_1": 130.96,
+   "imb_1": 0.176
   },
   "liq": {
-   "long_1h": 380557,
+   "long_1h": 1238131,
    "short_1h": 0,
-   "long_4h": 385050,
+   "long_4h": 1242624,
    "short_4h": 1946228
   },
   "taker": {
@@ -262,14 +262,14 @@
  "direction": {
   "trend": -1,
   "structure": 0,
-  "flow": 1,
-  "flow_votes": 2,
-  "total": 0,
+  "flow": 0,
+  "flow_votes": 1,
+  "total": -1,
   "label": "중립",
   "why": [
    "시장가 매수 49%(+0)",
-   "호가 ±1% 불균형 +0.32(+1)",
-   "청산 4h 롱 $0.4M·숏 $1.9M(+1)",
+   "호가 ±1% 불균형 +0.18(+1)",
+   "청산 4h 롱 $1.2M·숏 $1.9M(+0)",
    "OI 4h 가격↑OI↓(+0)"
   ]
  },
@@ -354,7 +354,7 @@
      "price": 51134
     },
     "slope_per_4h": -52,
-    "now": 50183,
+    "now": 50180,
     "next_run": 50177,
     "next_run_t": 1797096600,
     "status": "유효"
@@ -370,7 +370,7 @@
      "price": 45617
     },
     "slope_per_4h": 134,
-    "now": 46590,
+    "now": 46598,
     "next_run": 46606,
     "next_run_t": 1797096600,
     "status": "유효"
@@ -388,7 +388,7 @@
      "price": 61438
     },
     "slope_per_4h": -29,
-    "now": 59381,
+    "now": 59379,
     "next_run": 59377,
     "next_run_t": 1797096600,
     "status": "유효"
@@ -404,7 +404,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 28130,
+    "now": 28113,
     "next_run": 28097,
     "next_run_t": 1797096600,
     "status": "유효"
@@ -422,24 +422,16 @@
    "items": [],
    "rsi_now": 30.3
   },
-  "traps": [
-   {
-    "type": "위 트랩(불트랩)",
-    "level": 48175,
-    "name": "요약 레벨",
-    "t": 1797076800,
-    "wick_atr": 0.11
-   }
-  ],
+  "traps": [],
   "obstacles_above": [
    {
-    "price": 48175,
-    "score": 9,
+    "price": 48240,
+    "score": 8,
     "grade": "중",
     "pts": {
      "반응": 2,
      "크기": 2,
-     "두께": 2,
+     "두께": 1,
      "TF": 1,
      "거래량": 2,
      "소진": 0
@@ -447,7 +439,7 @@
     "tests": 6,
     "pierced": true,
     "reactions": 2,
-    "max_react_atr": 1.21,
+    "max_react_atr": 1.25,
     "vol_x": 13.61,
     "note": "소진 하향(원래 강)"
    },
@@ -492,7 +484,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 46771,
+    "price": 46855,
     "score": 9,
     "grade": "강",
     "pts": {
@@ -506,7 +498,7 @@
     "tests": 7,
     "pierced": true,
     "reactions": 5,
-    "max_react_atr": 2.8,
+    "max_react_atr": 2.75,
     "vol_x": 13.61,
     "note": ""
    },
@@ -561,7 +553,7 @@
    "trigger_dn": 45617,
    "target_dn": 32850,
    "apex_t": 1797374000,
-   "width_now": 3593
+   "width_now": 3582
   },
   "fib": {
    "wave": "하락",
@@ -595,7 +587,7 @@
  "short": {
   "ok": true,
   "atr1h": 338.59724658697854,
-  "atr1h_pct": 0.7063102988367241,
+  "atr1h_pct": 0.7078660457916929,
   "ema20_1h": 47556.68921541919,
   "rsi1h": 63.174268689261986,
   "hi24": 48291.21,
@@ -653,13 +645,6 @@
  ],
  "news_recent": [
   {
-   "t": 1796998726,
-   "title": "Why Raising Interest Rates Won’t Fix Geopolitical Inflation: UMD's Michael Faulkender on the November CPI Report | Newswise",
-   "src": "Newswise",
-   "score": 4,
-   "theme": "거시 지표"
-  },
-  {
    "t": 1797001603,
    "title": "Bets on Trump tariff U-turn slash cost of aluminium for US buyers",
    "src": "Bellingham Herald",
@@ -705,6 +690,13 @@
    "t": 1797091972,
    "title": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
    "src": "The Block",
+   "score": 4,
+   "theme": null
+  },
+  {
+   "t": 1797095023,
+   "title": "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
+   "src": "CoinDesk",
    "score": 4,
    "theme": null
   }
@@ -761,7 +753,7 @@
    "start_t": 1797085831,
    "slot": 998386,
    "tp1_hit": false,
-   "best": 0.4728609708979814,
+   "best": 0.7524770985230855,
    "worst": -0.3120209384931849
   }
  ]
