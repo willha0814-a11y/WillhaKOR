@@ -10,34 +10,10 @@
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1797039100            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/11 20:31"
+generated_ts: 1797040693            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/11 20:58"
 bedtime_note: "보유 없음 · 재량 계획 Buy 46,183(진행 여부 미확인, 12/12 14:58 만료) · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
 alerts:
-  - id: "reclaim-50800"
-    type: close_4h_above
-    level: 50800
-    kind: "재평가"
-    side: "숏"
-    situation: "4H 종가 50,800 위 안착(51.1k 저항·4H 저항 추세선 50,385 돌파)"
-    action: "(섀도 전용) 52.7k(피보 0.5) 거부 숏 · 역추세 롱 추격 금지 · 정규 섀도 기록만(실전 진입 없음)"
-    once: true
-  - id: "fail-46160"
-    type: close_4h_below
-    level: 46160
-    kind: "재평가"
-    side: "숏"
-    situation: "4H 종가 46,160 하회(46.75k 강9 지지·4H 지지 추세선 46,070 이탈)"
-    action: "(섀도 전용) 46.2~46.8k 리테스트 숏 · 45.5k 강8 지지 근접 주의 · 정규 섀도 기록만(실전 진입 없음)"
-    once: true
-  - id: "fail-45081"
-    type: close_4h_below
-    level: 45081
-    kind: "재평가"
-    side: "숏"
-    situation: "4H 종가 45,081 하회(45.5k·44.9k 지지 이탈)"
-    action: "(섀도 전용) 45.1~45.5k 리테스트 숏 · 정규 섀도 기록만(실전 진입 없음)"
-    once: true
   - id: "h3-short-40788"
     type: close_4h_below
     level: 40788
