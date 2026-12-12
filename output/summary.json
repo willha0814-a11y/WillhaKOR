@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-12T17:15:35+00:00",
- "generated_et": "12/12 12:15",
- "price": 47833.52,
- "price_time_et": "12/12 12:15",
+ "generated_utc": "2026-12-12T17:30:45+00:00",
+ "generated_et": "12/12 12:30",
+ "price": 47930.24,
+ "price_time_et": "12/12 12:30",
  "range_24h": [
   46364.84,
   48291.21
  ],
- "range_24h_pct": 4.027238639347476,
- "move_4h_pct": -0.0067521309453533185,
+ "range_24h_pct": 4.019111942690048,
+ "move_4h_pct": 0.19543551767207124,
  "atr4": 1066.5039962801197,
- "atr4_pct": 2.2296163783892964,
+ "atr4_pct": 2.2251171625264545,
  "daily": {
   "ma20": 54332.1375,
   "ma50": 65665.50200000001,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.005292,
+ "funding_8h_pct": -0.005111,
  "funding_bucket": "≤p5",
- "oi_usd": 783996620,
+ "oi_usd": 783940670,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.1872413944034923,
-   "price_chg": -0.7488006905366662,
+   "oi_chg": -0.1774238641177428,
+   "price_chg": -0.5408905000736763,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -1.097729110810508,
-   "price_chg": 0.24923189128693846,
+   "oi_chg": -1.110976123544749,
+   "price_chg": 0.1538763723289982,
    "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": 4.12137555448524,
-   "price_chg": 2.168425594265466,
+   "oi_chg": 3.927626800206796,
+   "price_chg": 2.6220410400465965,
    "type": "가격↑OI↑"
   }
  },
- "basis_usd": 0.8700000000026193,
- "dvol": 68.48,
- "dvol_chg_24h_pct": -5.946985304216456,
+ "basis_usd": -3.7999999999956344,
+ "dvol": 68.32,
+ "dvol_chg_24h_pct": -6.166735338552409,
  "fear_greed": [
   {
    "value": 7,
@@ -237,21 +237,21 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797095735,
+  "ts": 1797096645,
   "book": {
-   "mid": 47833.5,
-   "bid_05": 112.39,
-   "ask_05": 113.68,
-   "imb_05": -0.006,
-   "bid_1": 187.07,
-   "ask_1": 130.96,
-   "imb_1": 0.176
+   "mid": 47942.2,
+   "bid_05": 115.23,
+   "ask_05": 108.43,
+   "imb_05": 0.03,
+   "bid_1": 276.48,
+   "ask_1": 137.73,
+   "imb_1": 0.335
   },
   "liq": {
-   "long_1h": 1238131,
+   "long_1h": 1235081,
    "short_1h": 0,
    "long_4h": 1242624,
-   "short_4h": 1946228
+   "short_4h": 1258831
   },
   "taker": {
    "buy_4h": 0.492,
@@ -268,8 +268,8 @@
   "label": "중립",
   "why": [
    "시장가 매수 49%(+0)",
-   "호가 ±1% 불균형 +0.18(+1)",
-   "청산 4h 롱 $1.2M·숏 $1.9M(+0)",
+   "호가 ±1% 불균형 +0.34(+1)",
+   "청산 4h 롱 $1.2M·숏 $1.3M(+0)",
    "OI 4h 가격↑OI↓(+0)"
   ]
  },
@@ -354,9 +354,9 @@
      "price": 51134
     },
     "slope_per_4h": -52,
-    "now": 50180,
-    "next_run": 50177,
-    "next_run_t": 1797096600,
+    "now": 50177,
+    "next_run": 50125,
+    "next_run_t": 1797111000,
     "status": "유효"
    },
    {
@@ -370,9 +370,9 @@
      "price": 45617
     },
     "slope_per_4h": 134,
-    "now": 46598,
-    "next_run": 46606,
-    "next_run_t": 1797096600,
+    "now": 46607,
+    "next_run": 46740,
+    "next_run_t": 1797111000,
     "status": "유효"
    }
   ],
@@ -388,9 +388,9 @@
      "price": 61438
     },
     "slope_per_4h": -29,
-    "now": 59379,
-    "next_run": 59377,
-    "next_run_t": 1797096600,
+    "now": 59377,
+    "next_run": 59348,
+    "next_run_t": 1797111000,
     "status": "유효"
    },
    {
@@ -404,9 +404,9 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 28113,
-    "next_run": 28097,
-    "next_run_t": 1797096600,
+    "now": 28096,
+    "next_run": 27823,
+    "next_run_t": 1797111000,
     "status": "유효"
    }
   ],
@@ -553,7 +553,7 @@
    "trigger_dn": 45617,
    "target_dn": 32850,
    "apex_t": 1797374000,
-   "width_now": 3582
+   "width_now": 3570
   },
   "fib": {
    "wave": "하락",
@@ -582,12 +582,12 @@
     }
    ]
   },
-  "next_run_et": "12/12 12:30"
+  "next_run_et": "12/12 16:30"
  },
  "short": {
   "ok": true,
   "atr1h": 338.59724658697854,
-  "atr1h_pct": 0.7078660457916929,
+  "atr1h_pct": 0.7064376197302132,
   "ema20_1h": 47556.68921541919,
   "rsi1h": 63.174268689261986,
   "hi24": 48291.21,
@@ -610,10 +610,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1797054331,
-   "msg": "⚠ 시장 경고 | 펀딩 극단 (숏 쏠림)"
-  },
   {
    "t": 1797076834,
    "msg": "🌙 밤사이 요약 (23:00~07:00 ET)"
@@ -641,16 +637,13 @@
   {
    "t": 1797094835,
    "msg": "📊 보유 현황 | 숏 · [재량-레벨] 48.1k 저항 숏"
+  },
+  {
+   "t": 1797096645,
+   "msg": "📊 보유 현황 | 숏 · [재량-레벨] 48.1k 저항 숏"
   }
  ],
  "news_recent": [
-  {
-   "t": 1797001603,
-   "title": "Bets on Trump tariff U-turn slash cost of aluminium for US buyers",
-   "src": "Bellingham Herald",
-   "score": 4,
-   "theme": "관세"
-  },
   {
    "t": 1797014387,
    "title": "Bitcoin would recover ‘pretty fast’ if hackers stole and dumped Satoshi’s coins, BitGo CEO says",
@@ -696,6 +689,13 @@
   {
    "t": 1797095023,
    "title": "Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
+   "src": "CoinDesk",
+   "score": 4,
+   "theme": null
+  },
+  {
+   "t": 1797096289,
+   "title": "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
    "src": "CoinDesk",
    "score": 4,
    "theme": null
@@ -751,7 +751,7 @@
    "qty": 0.0182,
    "lev": 5,
    "start_t": 1797085831,
-   "slot": 998386,
+   "slot": 998387,
    "tp1_hit": false,
    "best": 0.7524770985230855,
    "worst": -0.3120209384931849
