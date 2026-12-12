@@ -92,6 +92,13 @@ Claude 분석 결과의 "알림" 표를 이 형식으로 옮기면 됩니다. Cl
 - 수면 시간(ET 23~07시): 예고·예고 종료는 안 보내고 🌙 밤사이 요약(07시 이후 첫 실행)에 모음. 보유 정리 예고만 소리 있게 발송
 - 설정: `config.yaml`의 `preview:` (끄려면 `enabled: false`)
 
+### 보유 현황 30분 알림 (`monitor/position.py`)
+진입 검토·단기·H3 알림 중 `plan.entry`가 있는 것이 울리면(= 진입가 도달) 매매 진행 중으로 보고, 30분마다(:00·:30) '📊 보유 현황'을 보낸다.
+- 내용: 현재가 · 진입가·보유 시간 · 수익률(가격 % / 레버리지 %) · 대략 $ 손익(qty 있을 때, 수수료·펀딩 제외) · SL·TP까지 남은 거리 · 보유 중 최고/최저
+- 종료: SL 도달 · 마지막 TP 도달(TP2, 없으면 TP1) · 14일 경과 → '⏹ 보유 추적 종료'. TP1(TP2 있을 때)은 '🎯 TP1 도달' 후 계속
+- 수동 청산: alerts.yaml `position_close: "id"`(또는 "전체") · 알림 없이 들어간 포지션: alerts.yaml `position:`으로 등록
+- 지정가 도달 = 체결로 가정(미체결이면 position_close로 끝냄). 수면 시간에는 무음. 설정 `config.yaml`의 `position_report:`
+
 ### 뉴스 속보 알림 (`monitor/news.py`)
 15분마다 무료 뉴스 피드(CoinDesk·Cointelegraph·The Block·Decrypt·Bitcoin Magazine·Google 뉴스)를 읽고,
 시장을 크게 흔들 만한 것만 골라 텔레그램으로 보낸다. API 키·추가 비용 없음.

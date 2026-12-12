@@ -10,6 +10,9 @@
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
+# 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
+#   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
+#   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
 generated_ts: 1797083930            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
 generated_et: "12/12 08:58"
 bedtime_note: "재량 숏 계획 Sell 48,141·SL 48,820·TP 46,410 대기 · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
