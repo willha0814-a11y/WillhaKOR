@@ -63,6 +63,12 @@ s3:
   cost_pct: 0.12               # 수수료 왕복 0.02 + SL 슬리피지 0.1 (2027 새 수수료 확인 후 0.2로)
   valid_hours: 12              # 지정가 유효 시간(23시 전 취소가 우선)
   max_per_day: 2
+# 보유 현황 알림 (monitor/position.py) — 진입가 도달(진입 검토·단기·H3 알림 발송) 후 30분마다 현재가·수익률
+position_report:
+  enabled: true
+  interval_min: 30             # :00·:30 실행 때 발송
+  max_days: 14                 # 이 기간이 지나면 추적만 종료
+  quiet_silent: true           # 수면 시간(quiet_hours_et)에는 무음 발송
 bedtime_hour_et: 22            # 취침 전 점검 텔레그램 시각(ET)
 news:
   enabled: true

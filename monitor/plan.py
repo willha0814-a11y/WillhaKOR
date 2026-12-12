@@ -179,6 +179,9 @@ HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
+# 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
+#   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
+#   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
 """
 
 
@@ -223,13 +226,22 @@ def validate_alerts(items):
     return errs
 
 
-META_KEYS = ("s3_block", "bedtime_note")
+META_KEYS = ("s3_block", "bedtime_note", "position_close")   # position_close: 보유 추적 끝낼 id(쉼표 구분, '전체' 가능)
+POSITION_KEYS = {"id", "label", "side", "entry", "sl", "tp1", "tp2", "qty", "leverage"}   # 수동 보유 등록(30분 현황 알림)
 TRAIL_KEYS = {"label", "side", "entry_time", "sl", "mult", "entry"}   # 보유 추세 포지션 트레일링 SL 알림(v14.0.0)
 
 
 def validate_meta(meta):
     errs = []
     for k, v in (meta or {}).items():
+        if k == "position":
+            if v is None:
+                continue
+            if not isinstance(v, dict) or v.get("side") not in SIDES or not isinstance(v.get("entry"), (int, float)):
+                errs.append("position은 {side: 롱/숏, entry: 숫자, sl, tp1, tp2, qty, leverage, label, id} 객체")
+            elif set(v) - POSITION_KEYS:
+                errs.append(f"position에 모르는 항목 {sorted(set(v) - POSITION_KEYS)}")
+            continue
         if k == "trail":
             if v is None:
                 continue
@@ -270,6 +282,11 @@ def dump_alerts(items, now_s=None, meta=None):
         for k in ("label", "side", "entry_time", "sl", "mult"):
             if k in meta["trail"]:
                 L.append(f"  {k}: {q(meta['trail'][k])}")
+    if (meta or {}).get("position"):
+        L.append("position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림")
+        for k in ("id", "label", "side", "entry", "sl", "tp1", "tp2", "qty", "leverage"):
+            if k in meta["position"]:
+                L.append(f"  {k}: {q(meta['position'][k])}")
     L.append("alerts:")
     for a in items:
         L.append(f"  - id: {q(a['id'])}")
