@@ -15,7 +15,7 @@ fast_move_pct: 5               # 4시간 안에 ±5% 이상 → 급변 알림
 alert_cooldown_hours: 4        # 같은 알림 재전송 최소 간격
 h3_lookback_bars: 120          # H3 20일 = 4H 봉 120개
 analysis_stale_hours: 13.5     # alerts.yaml이 이 시간 넘게 갱신 안 되면 '분석 누락' 경고 (최대 정상 간격 12시간)
-rsi_alert: true                # 15분 RSI 극단 + 핵심 레벨 근접 시 텔레그램 (MJ 운영 방식, 규칙 아님)
+rsi_alert: false               # 12/11 사용자 지시로 끔(타점 암시 알림, 방향 변경) · 15분 RSI 극단 + 핵심 레벨 근접 시 텔레그램
 rsi_alert_low: 30
 rsi_alert_high: 70
 rsi_alert_level_atr: 0.3       # 요약 레벨(위·아래 3개)과 0.3×ATR 이내일 때만
