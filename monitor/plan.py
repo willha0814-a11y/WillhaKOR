@@ -279,7 +279,7 @@ def dump_alerts(items, now_s=None, meta=None):
             L.append(f"{k}: {q(meta[k])}")
     if (meta or {}).get("trail"):
         L.append("trail:   # 보유 추세 포지션: 모니터가 4H 마감마다 새 트레일링 SL을 알림")
-        for k in ("label", "side", "entry_time", "sl", "mult"):
+        for k in ("label", "side", "entry_time", "sl", "mult", "entry"):
             if k in meta["trail"]:
                 L.append(f"  {k}: {q(meta['trail'][k])}")
     if (meta or {}).get("position"):

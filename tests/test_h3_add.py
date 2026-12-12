@@ -31,6 +31,9 @@ def test_not_breakeven_or_other():
 
 
 def test_trail_entry_key():
+    import yaml
+    doc = yaml.safe_load(pl.dump_alerts([], now_s=1, meta={"trail": trail(96000)}))
+    assert doc["trail"]["entry"] == 95000      # YAML 왕복에서 진입가 유지(없으면 불타기 섀도 판정 불가)
     assert pl.validate_meta({"trail": trail(96000)}) == []
     assert pl.validate_meta({"trail": {**trail(96000), "entry": "x"}})
 
