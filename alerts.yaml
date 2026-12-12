@@ -10,9 +10,9 @@
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1797082629            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/12 08:37"
-bedtime_note: "보유 없음 · 재량 계획 Sell 47,975(진행 여부 미확인) · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
+generated_ts: 1797083930            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/12 08:58"
+bedtime_note: "재량 숏 계획 Sell 48,141·SL 48,820·TP 46,410 대기 · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
 alerts:
   - id: "h3-short-40788"
     type: close_4h_below
@@ -34,3 +34,33 @@ alerts:
       invalid: "4H 마감 후 4시간 경과"
       chase: "39,697 아래면 진입 금지"
       as_of: "12/12 08:35"
+  - id: "disc-short-48141"
+    type: price_above
+    level: 48141
+    kind: "진입 검토"
+    side: "숏"
+    situation: "재량 숏 계획 지정가 48,141 도달"
+    action: "체결 확인 · TP·SL 전체 수량 설정 확인"
+    once: true
+    plan:
+      scenario: "[재량-레벨] 48.1k 저항 숏"
+      side: "숏"
+      order: "Sell 지정가 48,141 · 미리 걸기 가능"
+      entry: 48141
+      sl: 48820
+      tp1: 46410
+      qty: 0.0182
+      margin: 175
+      risk: 14
+      rr: 2.19
+      invalid: "12/13 08:57 미도달 시 만료"
+      chase: "지정가만 · 시장가 추격 안 함"
+      as_of: "12/12 08:57"
+  - id: "disc-short-sl-48493"
+    type: price_above
+    level: 48493
+    kind: "보유 관리"
+    side: "숏"
+    situation: "보유 숏 SL 48,820 근접(0.3×ATR, 48,493)"
+    action: "SL 48,820 유지 · 미루기 금지"
+    once: true
