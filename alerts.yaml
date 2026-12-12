@@ -10,9 +10,9 @@
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
-generated_ts: 1797040693            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/11 20:58"
-bedtime_note: "보유 없음 · 재량 계획 Buy 46,183(진행 여부 미확인, 12/12 14:58 만료) · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
+generated_ts: 1797082629            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/12 08:37"
+bedtime_note: "보유 없음 · 재량 계획 Sell 47,975(진행 여부 미확인) · 주말 저유동성 · 밤사이 이벤트 없음(미확인)"
 alerts:
   - id: "h3-short-40788"
     type: close_4h_below
@@ -27,10 +27,10 @@ alerts:
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 40788
-      sl: 43258
-      qty: 0.0112
-      margin: 91
+      sl: 42969
+      qty: 0.0126
+      margin: 103
       risk: 29
       invalid: "4H 마감 후 4시간 경과"
-      chase: "39,553 아래면 진입 금지"
-      as_of: "12/11 20:35"
+      chase: "39,697 아래면 진입 금지"
+      as_of: "12/12 08:35"
