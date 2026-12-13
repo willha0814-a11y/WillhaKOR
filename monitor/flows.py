@@ -65,17 +65,22 @@ def parse_farside(html):
     return rows
 
 
+def summarize_etf(rows):
+    """거래일 기준 1·3·5·7일 합 (12/13 사용자 지시: 3·5·7일 모니터링)."""
+    s = lambda n: round(sum(r["total"] for r in rows[-n:]), 1)  # noqa: E731
+    return {
+        "last": rows[-1],
+        "sum3": s(3), "sum5": s(5), "sum7": s(7),
+        "days": rows[-7:],
+        "streak": _streak([r["total"] for r in rows]),
+    }
+
+
 def etf_flows():
     rows = parse_farside(_get("https://farside.co.uk/btc/", as_json=False))
     if not rows:
         raise RuntimeError("Farside 표 파싱 실패")
-    last5 = rows[-5:]
-    return {
-        "last": rows[-1],
-        "sum5": round(sum(r["total"] for r in last5), 1),
-        "days": rows[-5:],
-        "streak": _streak([r["total"] for r in rows]),
-    }
+    return summarize_etf(rows)
 
 
 def _streak(vals):
@@ -125,11 +130,23 @@ def okx():
     ls = _get("https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio",
               {"ccy": "BTC", "period": "1D"})["data"]
     ratios = [float(x[1]) for x in ls]  # 최신 순
-    return {
+    out = {
         "funding_8h_pct": float(f["fundingRate"]) * 100,
         "ls_ratio": ratios[0] if ratios else None,
         "ls_ratio_7d_ago": ratios[7] if len(ratios) > 7 else None,
     }
+    # 상위 트레이더(OKX 정의: 포지션 규모 상위 사용자) = '고래' 참고값. 실패해도 전체 계정비는 유지
+    for key, path in (("top_pos", "long-short-position-ratio-contract-top-trader"),
+                      ("top_acct", "long-short-account-ratio-contract-top-trader")):
+        try:
+            d = _get(f"https://www.okx.com/api/v5/rubik/stat/contracts/{path}",
+                     {"instId": "BTC-USDT-SWAP", "period": "1D"}, tries=1)["data"]
+            v = [float(x[1]) for x in d]  # 최신 순
+            out[key] = v[0] if v else None
+            out[key + "_7d_ago"] = v[7] if len(v) > 7 else None
+        except Exception:  # noqa: BLE001
+            out[key] = None
+    return out
 
 
 def collect(now_s):

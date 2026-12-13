@@ -56,9 +56,10 @@ class Fake:
 
     def flows(self, now):
         return {"ts": now, "errors": [],
-                "etf": {"last": {"date": "2026-12-04", "total": -535.7, "ibit": -528.4}, "sum5": -1765.0, "days": [], "streak": -2},
+                "etf": {"last": {"date": "2026-12-04", "total": -535.7, "ibit": -528.4}, "sum3": -1200.0, "sum5": -1765.0, "sum7": -2100.0, "days": [], "streak": -2},
                 "exch": {"date": "2026-12-04", "net_btc": 27522, "net7_btc": 41000, "z30": 2.3, "inflow_btc": 91853, "inflow_x30": 2.9},
-                "okx": {"funding_8h_pct": 0.0029, "ls_ratio": 2.55, "ls_ratio_7d_ago": 3.0}}
+                "okx": {"funding_8h_pct": 0.0029, "ls_ratio": 2.55, "ls_ratio_7d_ago": 3.0,
+                        "top_pos": 0.85, "top_pos_7d_ago": 1.1, "top_acct": 1.4, "top_acct_7d_ago": None}}
 
     def fear_greed(self):
         return [{"value": 9, "label": "Extreme Fear", "t": NOW}]
@@ -92,6 +93,8 @@ def main():
     rows = fl.parse_farside(html)
     assert rows == [{"date": "2026-12-03", "total": -715.6, "ibit": -420.4}, {"date": "2026-12-04", "total": -535.7, "ibit": -528.4}], rows
     assert fl._streak([1, -2, -3]) == -2
+    es = fl.summarize_etf([{"date": f"d{i}", "total": float(i), "ibit": None} for i in range(1, 9)])
+    assert (es["sum3"], es["sum5"], es["sum7"], len(es["days"])) == (21.0, 30.0, 35.0, 7), es
     nf = fl.summarize_netflow([{"date": f"d{i}", "net": float(i % 3 - 1) * 100, "inflow": 1000.0} for i in range(35)] + [{"date": "last", "net": 900.0, "inflow": 3000.0}])
     assert nf["z30"] > 5 and nf["inflow_x30"] == 3.0, nf
 
@@ -111,6 +114,9 @@ def main():
         assert s1["options"]["puts"][0]["strike"] == 45000
         assert any("펀딩 극단" in m for m in m1), m1
         assert s1["flows"]["etf"]["sum5"] == -1765.0
+        md = (tmp / "output" / "summary.md").read_text()
+        assert "3일 합 -1,200.0 · 5일 합 -1,765.0 · 7일 합 -2,100.0" in md, md
+        assert "상위 트레이더(고래) 롱/숏 포지션 0.85 (7일 전 1.10) / 계정 1.40" in md
         # 두 번째 실행: 같은 경고는 쿨다운으로 다시 안 감, 가격 알림은 조건 충족 시
         for c in fake.c15[-2:]:
             c["h"] = 45100

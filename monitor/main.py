@@ -480,7 +480,8 @@ def render_flows(fl):
         lst = e["last"]
         ib = f" (IBIT {lst['ibit']:+,.1f})" if lst.get("ibit") is not None else ""
         st = e.get("streak") or 0
-        L.append(f"- ETF 순유입(Farside, $M): {lst['date'][5:].replace('-', '/')} {lst['total']:+,.1f}{ib} · 5일 합 {e['sum5']:+,.1f} · "
+        L.append(f"- ETF 순유입(Farside, $M): {lst['date'][5:].replace('-', '/')} {lst['total']:+,.1f}{ib} · "
+                 + " · ".join(f"{n}일 합 {e[k]:+,.1f}" for n, k in ((3, "sum3"), (5, "sum5"), (7, "sum7")) if e.get(k) is not None) + " · "
                  + (f"연속 {'유입' if st > 0 else '유출'} {abs(st)}일" if st else "보합"))
     x = fl.get("exch")
     if x:
@@ -489,6 +490,13 @@ def render_flows(fl):
     if o:
         ls7 = f" (7일 전 {o['ls_ratio_7d_ago']:.2f})" if o.get("ls_ratio_7d_ago") else ""
         L.append(f"- OKX 펀딩 {o['funding_8h_pct']:+.4f}%/8h · 롱/숏 계정비 {o['ls_ratio']:.2f}{ls7}")
+        top = []
+        for k, name in (("top_pos", "포지션"), ("top_acct", "계정")):
+            if o.get(k) is not None:
+                ago = f" (7일 전 {o[k + '_7d_ago']:.2f})" if o.get(k + "_7d_ago") else ""
+                top.append(f"{name} {o[k]:.2f}{ago}")
+        if top:
+            L[-1] += " · 상위 트레이더(고래) 롱/숏 " + " / ".join(top)
     if L:
         L[-1] += f" · 수급 기준 {et(fl['ts'])}"
     if fl.get("errors"):
