@@ -13,9 +13,9 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797131500            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/12 22:11"
-bedtime_note: "보유 숏 SL 48,450(이동 시)·TP 46,410 · 47,900 이하 불타기 계획(07시까지) · 주말 저유동성"
+generated_ts: 1797168800            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/13 08:33"
+bedtime_note: "보유 숏 SL 48,820·TP 46,410 · 밤사이 대형 이벤트 없음(관행) · 월요일 평일 전환"
 alerts:
   - id: "h3-short-40788"
     type: close_4h_below
@@ -23,50 +23,27 @@ alerts:
     kind: "H3 신호"
     side: "숏"
     situation: "4H 종가가 20일 최저가 40,788 이탈 시"
-    action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입)"
+    action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입) · 재량 숏 보유 중이면 H3 수량으로 승계"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 숏"
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 40788
-      sl: 42818
-      qty: 0.0135
-      margin: 110
-      risk: 29
+      sl: 42747
+      qty: 0.0139
+      margin: 113
+      risk: 28
       invalid: "4H 마감 후 4시간 경과"
-      chase: "39,773 아래면 진입 금지"
-      as_of: "12/12 20:35"
-  - id: "disc-short-add-47900"
-    type: price_below
-    level: 47900
-    kind: "진입 검토"
-    side: "숏"
-    situation: "가격 47,900 이하 · 재량 숏 불타기 조건(12/13 07:00 ET까지)"
-    action: "시장가 Sell 0.0103(47,800 아래면 수량 축소) → 전체 0.0285에 SL 48,450·TP 46,410 재설정 · 07:00 지나면 진행 안 함"
-    once: true
-    plan:
-      scenario: "[재량] 48.1k 숏 불타기"
-      side: "숏"
-      order: "가격 확인 후 시장가 · 미리 걸기 불가(현재가 아래 Sell 지정가는 즉시 체결)"
-      entry: 47900
-      sl: 48450
-      tp1: 46410
-      tp2: 46410
-      qty: 0.0103
-      margin: 99
-      risk: 14
-      rr: 3.25
-      invalid: "12/13 07:00 ET 경과"
-      chase: "47,600 아래면 추가 안 함"
-      as_of: "12/12 22:15"
-  - id: "disc-short-sl-48145"
+      chase: "39,809 아래면 진입 금지"
+      as_of: "12/13 08:35"
+  - id: "disc-short-sl-48526"
     type: price_above
-    level: 48145
+    level: 48526
     kind: "보유 관리"
     side: "숏"
-    situation: "보유 숏 SL 48,450 근접(0.3×ATR, 48,145)"
-    action: "SL 48,450·TP 46,410 유지 · 미루기 금지"
+    situation: "보유 숏 SL 48,820 근접(0.3×ATR, 48,526)"
+    action: "SL 48,820·TP 46,410 유지 · 미루기 금지"
     once: true
   - id: "disc-short-tp-46600"
     type: price_below
