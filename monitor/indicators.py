@@ -100,7 +100,9 @@ def swing_levels(bars4, atr4, price, k=1):
     pts.sort(key=lambda p: p[1])
     clusters = []
     for p in pts:
-        if clusters and p[1] - clusters[-1]["prices"][-1] <= tol:
+        # 묶음의 첫(최저) 가격 기준으로 0.3×ATR 안만 묶는다 — 직전 점 기준(연쇄)으로 묶으면
+        # 횡보 구간 고·저점이 줄줄이 이어져 2×ATR 넘는 넓은 묶음이 생긴다(12/12 46.0~48.3k)
+        if clusters and p[1] - clusters[-1]["prices"][0] <= tol:
             clusters[-1]["prices"].append(p[1])
             clusters[-1]["times"].append(p[2])
             clusters[-1]["kinds"].add(p[0])

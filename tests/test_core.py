@@ -72,6 +72,15 @@ def main():
     assert ind.parse_option("BTC-7DEC26-52000-C")[1:] == (52000.0, "C")
     assert ind.funding_bucket(-0.094, {"p1": -0.0093, "p5": -0.0023, "p10": -0.0005, "p50": 0.002, "p90": 0.0179, "p95": 0.0268, "p99": 0.0513}) == "≤p1"
     assert abs(ind.rsi([1, 2] * 20) - 50) < 5
+    # 레벨 묶음 폭은 0.3×ATR 이하(직전 점 기준 연쇄 묶음 금지 · 12/12 46.0~48.3k 2.2×ATR 묶음 재발 방지)
+    lows = [100000 + 25 * i for i in range(40)]  # 25 간격 저점 40개 = 연쇄면 975 폭 1묶음
+    fb = []
+    for x in lows:
+        fb += [{"t": len(fb), "o": x + 500, "h": x + 600, "l": x + 400, "c": x + 500, "v": 1},
+               {"t": len(fb) + 1, "o": x + 100, "h": x + 200, "l": x, "c": x + 100, "v": 1},
+               {"t": len(fb) + 2, "o": x + 500, "h": x + 600, "l": x + 400, "c": x + 500, "v": 1}]
+    _, lb = ind.swing_levels(fb, 1000, 200000)
+    assert lb and all(l["high"] - l["low"] <= 300 for l in lb), [(l["low"], l["high"]) for l in lb]
 
     from monitor import flows as fl
     html = ("<table><tr><th></th><th>IBIT</th><th>FBTC</th><th>Total</th></tr>"
