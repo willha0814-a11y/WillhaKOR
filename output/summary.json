@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-14T13:00:31+00:00",
- "generated_et": "12/14 08:00",
- "price": 46805.95,
- "price_time_et": "12/14 08:00",
+ "generated_utc": "2026-12-14T13:15:31+00:00",
+ "generated_et": "12/14 08:15",
+ "price": 46734.12,
+ "price_time_et": "12/14 08:15",
  "range_24h": [
-  46660,
+  46580.03,
   48126.32
  ],
- "range_24h_pct": 3.132764103709037,
- "move_4h_pct": -0.022812406617056524,
+ "range_24h_pct": 3.3086960875694267,
+ "move_4h_pct": -0.17624079306860496,
  "atr4": 865.1725334028623,
- "atr4_pct": 1.8484242567512514,
+ "atr4_pct": 1.8512652712897175,
  "daily": {
   "ma20": 52973.23299999999,
   "ma50": 64332.0456,
@@ -69,21 +69,21 @@
  ],
  "levels_below": [
   {
-   "price": 46722,
+   "price": 46730,
    "low": 46660,
    "high": 46800,
-   "touches": 3,
+   "touches": 2,
    "kinds": "L",
-   "last": 1797249600,
+   "last": 1797235200,
    "round": false
   },
   {
-   "price": 46436,
+   "price": 46484,
    "low": 46365,
-   "high": 46507,
-   "touches": 2,
+   "high": 46580,
+   "touches": 3,
    "kinds": "L",
-   "last": 1797019200,
+   "last": 1797249600,
    "round": false
   },
   {
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.005855,
+ "funding_8h_pct": -0.006216,
  "funding_bucket": "≤p5",
- "oi_usd": 773667320,
+ "oi_usd": 773828620,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.14188273324851064,
-   "price_chg": -0.0018159754565649777,
+   "oi_chg": -0.25824785640822245,
+   "price_chg": -0.03738909470477614,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": 0.8608170136453985,
-   "price_chg": -0.34608301308324263,
+   "oi_chg": 0.9562030536934607,
+   "price_chg": -0.5227364159413384,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -0.9351695028976259,
-   "price_chg": -1.987946887570602,
+   "oi_chg": -0.9786664520644028,
+   "price_chg": -2.066994268710509,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -13.709999999999127,
- "dvol": 67.91,
- "dvol_chg_24h_pct": 0.10318396226414173,
+ "basis_usd": -16.17000000000553,
+ "dvol": 67.98,
+ "dvol_chg_24h_pct": 0.20636792452830566,
  "fear_greed": [
   {
    "value": 6,
@@ -253,24 +253,24 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797253231,
+  "ts": 1797254131,
   "book": {
-   "mid": 46806.0,
-   "bid_05": 110.38,
-   "ask_05": 83.11,
-   "imb_05": 0.141,
-   "bid_1": 180.56,
-   "ask_1": 88.44,
-   "imb_1": 0.342
+   "mid": 46734.1,
+   "bid_05": 115.12,
+   "ask_05": 84.9,
+   "imb_05": 0.151,
+   "bid_1": 287.49,
+   "ask_1": 91.9,
+   "imb_1": 0.516
   },
   "liq": {
-   "long_1h": 19057,
-   "short_1h": 0,
-   "long_4h": 1296959,
-   "short_4h": 20929
+   "long_1h": 132364,
+   "short_1h": 1319,
+   "long_4h": 688001,
+   "short_4h": 22248
   },
   "taker": {
-   "buy_4h": 0.508,
+   "buy_4h": 0.504,
    "buy_24h": 0.487
   },
   "errors": []
@@ -279,13 +279,13 @@
   "trend": -1,
   "structure": 1,
   "flow": 0,
-  "flow_votes": -1,
+  "flow_votes": 0,
   "total": 0,
   "label": "중립",
   "why": [
-   "시장가 매수 51%(+0)",
-   "호가 ±1% 불균형 +0.34(+1)",
-   "청산 4h 롱 $1.3M·숏 $0.0M(-1)",
+   "시장가 매수 50%(+0)",
+   "호가 ±1% 불균형 +0.52(+1)",
+   "청산 4h 롱 $0.7M·숏 $0.0M(+0)",
    "OI 4h 가격↓OI↑(-1)"
   ]
  },
@@ -370,7 +370,7 @@
      "price": 48721
     },
     "slope_per_4h": -115,
-    "now": 47772,
+    "now": 47765,
     "next_run": 47758,
     "next_run_t": 1797255000,
     "status": "유효"
@@ -386,7 +386,7 @@
      "price": 47387
     },
     "slope_per_4h": 221,
-    "now": 49656,
+    "now": 49670,
     "next_run": 49684,
     "next_run_t": 1797255000,
     "status": "이탈됨(12/13 03:00 봉)"
@@ -404,7 +404,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 43997,
+    "now": 43983,
     "next_run": 43970,
     "next_run_t": 1797255000,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -420,7 +420,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 25120,
+    "now": 25103,
     "next_run": 25086,
     "next_run_t": 1797255000,
     "status": "유효"
@@ -522,7 +522,7 @@
   ],
   "obstacles_below": [
    {
-    "price": 46722,
+    "price": 46730,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -536,12 +536,12 @@
     "tests": 8,
     "pierced": true,
     "reactions": 5,
-    "max_react_atr": 2.84,
+    "max_react_atr": 2.83,
     "vol_x": 14.7,
     "note": ""
    },
    {
-    "price": 46436,
+    "price": 46484,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -555,7 +555,7 @@
     "tests": 7,
     "pierced": true,
     "reactions": 4,
-    "max_react_atr": 2.81,
+    "max_react_atr": 2.78,
     "vol_x": 14.7,
     "note": ""
    },
@@ -613,7 +613,7 @@
  "short": {
   "ok": true,
   "atr1h": 345.2962601770488,
-  "atr1h_pct": 0.7377187305824341,
+  "atr1h_pct": 0.7388525988657725,
   "ema20_1h": 47311.47864824284,
   "rsi1h": 34.87165078637513,
   "hi24": 48126.32,
@@ -636,11 +636,6 @@
  ],
  "errors": [],
  "alert_log": [
-  {
-   "t": 1797242429,
-   "msg": "📊 보유 현황 | 숏 · [재량-레벨] 48.1k 저항 숏(불타기 합산)",
-   "silent": true
-  },
   {
    "t": 1797244235,
    "msg": "📊 보유 현황 | 숏 · [재량-레벨] 48.1k 저항 숏(불타기 합산)",
@@ -671,16 +666,13 @@
   {
    "t": 1797253231,
    "msg": "📊 보유 현황 | 숏 · [재량-레벨] 48.1k 저항 숏(불타기 합산)"
+  },
+  {
+   "t": 1797254131,
+   "msg": "🔴 보유 관리 | 숏 · disc-short-tp-46600"
   }
  ],
  "news_recent": [
-  {
-   "t": 1797126333,
-   "title": "India-Canada trade agreement highlights: Tariff cuts, $100 billion investment plan and more",
-   "src": "The Economic Times",
-   "score": 4,
-   "theme": "관세"
-  },
   {
    "t": 1797170808,
    "title": "Trump accuses the Fed of trying to 'kill' the US economy after it hikes rates to 4.25% — signals more increases ahead",
@@ -729,6 +721,13 @@
    "src": "Seeking Alpha",
    "score": 4,
    "theme": "금리"
+  },
+  {
+   "t": 1797253601,
+   "title": "Morning Minute: Washington Turns AI on the Hackers",
+   "src": "Decrypt",
+   "score": 4,
+   "theme": null
   }
  ],
  "news_errors": [
@@ -767,16 +766,6 @@
    "situation": "보유 숏 SL 48,450 근접(0.3×ATR, 48,179)",
    "action": "SL 48,450·TP 46,410 유지(전체 0.03037) · 미루기 금지",
    "once": true
-  },
-  {
-   "id": "disc-short-tp-46600",
-   "type": "price_below",
-   "level": 46600,
-   "kind": "보유 관리",
-   "side": "숏",
-   "situation": "보유 숏 TP 46,410 근접(46,600)",
-   "action": "TP 46,410 유지 · 체결 후 매매일지 기록",
-   "once": true
   }
  ],
  "positions": [
@@ -793,7 +782,7 @@
    "start_t": 1797171332,
    "slot": 998474,
    "tp1_hit": false,
-   "best": 2.961484069544962,
+   "best": 3.127797188253889,
    "worst": -0.08801264453872637
   }
  ]
