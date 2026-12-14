@@ -6,7 +6,7 @@ state.json `positions`에 저장한다. 이후 30분마다(:00·:30 실행) 현�
 - 수익률: 가격 기준 % 와 레버리지 반영 %(증거금 대비) · qty가 있으면 대략 $ 손익(수수료·펀딩 제외)
 - 종료: SL 도달 · 마지막 TP 도달(TP1만 있으면 TP1, TP2가 있으면 TP2) · 최장 보유일 경과 · alerts.yaml `position_close`
 - 수동 등록: alerts.yaml 상위 `position:` {label, side, entry, sl, tp1, tp2, qty, leverage, id}
-  (알림 없이 시장가로 들어간 재량 매매 등). 같은 id는 한 번만 등록
+  (알림 없이 시장가로 들어간 재량 매매 등). 같은 id는 한 번만 등록, 추적 중에는 sl·tp1·tp2·qty 변경 반영
 - 수면 시간(quiet_hours_et)에는 무음 발송
 - 설정: config.yaml `position_report:` (enabled · interval_min · max_days · quiet_silent)
 가격은 Coinbase 현물 기준이라 로빈후드 마크 가격과 약간 다를 수 있다.
@@ -92,7 +92,17 @@ def manual(meta_pos, state, now_s):
         return
     pos = state.setdefault("positions", {})
     pid = str(meta_pos.get("id") or f"manual-{meta_pos['side']}-{int(float(meta_pos['entry']))}")
-    if pid in pos or pid in state.setdefault("positions_closed", []):
+    if pid in pos:   # 이미 추적 중이면 SL·TP·수량 변경을 반영(분석이 TP를 옮겼는데 예전 TP로 종료되던 문제, 12/14)
+        p = pos[pid]
+        for k in ("sl", "tp1", "tp2", "qty"):
+            if k in meta_pos and _num(meta_pos.get(k)) != p.get(k):
+                p[k] = _num(meta_pos.get(k))
+                if k in ("tp1", "tp2"):
+                    p["tp1_hit"] = False if k == "tp1" else p.get("tp1_hit", False)
+        if meta_pos.get("label"):
+            p["label"] = meta_pos["label"]
+        return
+    if pid in state.setdefault("positions_closed", []):
         return
     pos[pid] = _new_pos(pid, meta_pos, meta_pos["side"], meta_pos["entry"], now_s, meta_pos.get("label") or "재량(수동 등록)")
 

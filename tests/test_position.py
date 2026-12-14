@@ -69,3 +69,15 @@ def test_manual_and_meta_validation():
     text = pl.dump_alerts([], now_s=t(12, 0), meta=meta)
     import yaml
     assert yaml.safe_load(text)["position"]["entry"] == 47000
+
+
+def test_manual_update_existing():
+    st = {}
+    meta = {"position": {"id": "d1", "side": "숏", "entry": 48084, "sl": 48450, "tp1": 46410, "qty": 0.03}}
+    ps.run(st, ctx(47000), t(12, 5), CFG, meta)
+    meta["position"]["tp1"] = 45800
+    out = ps.run(st, ctx(46200, 46400, 46100), t(12, 30), CFG, meta)
+    assert "d1" in st["positions"] and st["positions"]["d1"]["tp1"] == 45800
+    assert not any(o[0].startswith("⏹") for o in out)
+    out = ps.run(st, ctx(45790, 46000, 45790), t(13, 0), CFG, meta)
+    assert out[0][0].startswith("⏹") and "45,800" in out[0][0]
