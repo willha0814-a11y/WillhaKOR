@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-14T14:00:46+00:00",
- "generated_et": "12/14 09:00",
- "price": 46818.83,
- "price_time_et": "12/14 09:00",
+ "generated_utc": "2026-12-14T14:15:45+00:00",
+ "generated_et": "12/14 09:15",
+ "price": 46843.76,
+ "price_time_et": "12/14 09:15",
  "range_24h": [
   46580.03,
   48126.32
  ],
- "range_24h_pct": 3.3027096149134882,
- "move_4h_pct": -0.0842539989171498,
+ "range_24h_pct": 3.3009519304172015,
+ "move_4h_pct": -0.031051055831921026,
  "atr4": 865.1725334028623,
- "atr4_pct": 1.8479157497162197,
+ "atr4_pct": 1.8469322987797359,
  "daily": {
   "ma20": 52973.23299999999,
   "ma50": 64332.0456,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.007653999999999999,
+ "funding_8h_pct": -0.007975,
  "funding_bucket": "≤p5",
- "oi_usd": 773932200,
+ "oi_usd": 775173320,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.03423693791280158,
-   "price_chg": 0.027624722524288714,
+   "oi_chg": 0.1737723270043956,
+   "price_chg": 0.2346466498766464,
    "type": "가격↑OI↑"
   },
   "4h": {
-   "oi_chg": 0.7229456624334052,
-   "price_chg": 0.03531877706863806,
-   "type": "가격↑OI↑"
+   "oi_chg": 0.8644794577447268,
+   "price_chg": -0.03956271885929841,
+   "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": -1.0187849807428817,
-   "price_chg": -2.1271876646235865,
+   "oi_chg": -0.8001843603471892,
+   "price_chg": -2.114156157599434,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -18.209999999999127,
- "dvol": 67.28,
- "dvol_chg_24h_pct": -0.10393466963621867,
+ "basis_usd": -15.270000000004075,
+ "dvol": 66.88,
+ "dvol_chg_24h_pct": -0.6978470675575332,
  "fear_greed": [
   {
    "value": 6,
@@ -253,40 +253,40 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797256846,
+  "ts": 1797257745,
   "book": {
-   "mid": 46818.8,
-   "bid_05": 129.55,
-   "ask_05": 67.4,
-   "imb_05": 0.316,
-   "bid_1": 291.9,
-   "ask_1": 80.78,
-   "imb_1": 0.566
+   "mid": 46843.8,
+   "bid_05": 132.4,
+   "ask_05": 78.2,
+   "imb_05": 0.257,
+   "bid_1": 260.07,
+   "ask_1": 89.86,
+   "imb_1": 0.486
   },
   "liq": {
-   "long_1h": 132364,
-   "short_1h": 222826,
+   "long_1h": 0,
+   "short_1h": 221506,
    "long_4h": 404056,
    "short_4h": 222826
   },
   "taker": {
-   "buy_4h": 0.48,
-   "buy_24h": 0.488
+   "buy_4h": 0.492,
+   "buy_24h": 0.489
   },
   "errors": []
  },
  "direction": {
   "trend": -1,
   "structure": 1,
-  "flow": 1,
-  "flow_votes": 2,
-  "total": 1,
+  "flow": 0,
+  "flow_votes": 0,
+  "total": 0,
   "label": "중립",
   "why": [
-   "시장가 매수 48%(+0)",
-   "호가 ±1% 불균형 +0.57(+1)",
+   "시장가 매수 49%(+0)",
+   "호가 ±1% 불균형 +0.49(+1)",
    "청산 4h 롱 $0.4M·숏 $0.2M(+0)",
-   "OI 4h 가격↑OI↑(+1)"
+   "OI 4h 가격↓OI↑(-1)"
   ]
  },
  "vol_x": 0.73,
@@ -370,7 +370,7 @@
      "price": 48721
     },
     "slope_per_4h": -115,
-    "now": 47743,
+    "now": 47736,
     "next_run": 47643,
     "next_run_t": 1797269400,
     "status": "유효"
@@ -386,7 +386,7 @@
      "price": 47387
     },
     "slope_per_4h": 221,
-    "now": 49712,
+    "now": 49726,
     "next_run": 49905,
     "next_run_t": 1797269400,
     "status": "이탈됨(12/13 03:00 봉)"
@@ -404,7 +404,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 43943,
+    "now": 43930,
     "next_run": 43756,
     "next_run_t": 1797269400,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -420,7 +420,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 25051,
+    "now": 25034,
     "next_run": 24812,
     "next_run_t": 1797269400,
     "status": "유효"
@@ -613,7 +613,7 @@
  "short": {
   "ok": true,
   "atr1h": 357.74367016440226,
-  "atr1h_pct": 0.7641021148209005,
+  "atr1h_pct": 0.7636954637381846,
   "ema20_1h": 47268.2692531721,
   "rsi1h": 36.84380505623019,
   "hi24": 48126.32,
@@ -672,13 +672,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797178904,
-   "title": "Ledger says private key flaw in eight apps drained some Bitcoin Taproot accounts",
-   "src": "Crypto Briefing",
-   "score": 4,
-   "theme": null
-  },
-  {
    "t": 1797181064,
    "title": "Forget the Trump vs. Powell Feud: The Next 2 Years of Donald Trump vs. Kevin Warsh Will Be a Doozy for Wall Street",
    "src": "AOL.com",
@@ -726,11 +719,17 @@
    "src": "Bloomberg",
    "score": 5,
    "theme": "금리"
+  },
+  {
+   "t": 1797257398,
+   "title": "Canada November CPI 2.4% y/y vs 2.6% expected",
+   "src": "investingLive",
+   "score": 4,
+   "theme": "거시 지표"
   }
  ],
  "news_errors": [
-  "CoinDesk(HTTPError)",
-  "Google 뉴스(거시)(HTTPError)"
+  "CoinDesk(HTTPError)"
  ],
  "active_alerts": [
   {
