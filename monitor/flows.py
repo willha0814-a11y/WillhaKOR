@@ -110,6 +110,9 @@ def exchange_flows(now_s):
     return summarize_netflow(rows)
 
 
+OUTLIER_BTC = 100_000   # 하루 순유입 절댓값이 이 이상이면 원자료 이상(지갑 재분류 등) 의심 — 표시만
+
+
 def summarize_netflow(rows):
     nets = [r["net"] for r in rows]
     base = nets[-31:-1] if len(nets) > 31 else nets[:-1]
@@ -121,6 +124,7 @@ def summarize_netflow(rows):
         "date": rows[-1]["date"], "net_btc": round(nets[-1]), "net7_btc": round(sum(nets[-7:])),
         "z30": round((nets[-1] - mu) / sd, 2),
         "inflow_btc": round(infl[-1]), "inflow_x30": round(infl[-1] / (sum(ib) / len(ib)), 2) if ib else None,
+        "outliers": sum(1 for x in nets[-31:] if abs(x) >= OUTLIER_BTC),
     }
 
 

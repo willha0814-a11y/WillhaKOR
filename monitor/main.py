@@ -485,7 +485,8 @@ def render_flows(fl):
                  + (f"연속 {'유입' if st > 0 else '유출'} {abs(st)}일" if st else "보합"))
     x = fl.get("exch")
     if x:
-        L.append(f"- 거래소 순유입(Coin Metrics, BTC, +=거래소로 유입): {x['date'][5:].replace('-', '/')} {x['net_btc']:+,} (30일 z {x['z30']:+.1f}) · 7일 합 {x['net7_btc']:+,} · 유입량 30일 평균의 {x['inflow_x30']}배")
+        L.append(f"- 거래소 순유입(Coin Metrics, BTC, +=거래소로 유입): {x['date'][5:].replace('-', '/')} {x['net_btc']:+,} (30일 z {x['z30']:+.1f}) · 7일 합 {x['net7_btc']:+,} · 유입량 30일 평균의 {x['inflow_x30']}배"
+                 + (f" · ⚠ 30일 안 ±10만 BTC 이상치 {x['outliers']}일(합·z·배수 신뢰 낮음)" if x.get("outliers") else ""))
     o = fl.get("okx")
     if o:
         ls7 = f" (7일 전 {o['ls_ratio_7d_ago']:.2f})" if o.get("ls_ratio_7d_ago") else ""

@@ -96,7 +96,9 @@ def main():
     es = fl.summarize_etf([{"date": f"d{i}", "total": float(i), "ibit": None} for i in range(1, 9)])
     assert (es["sum3"], es["sum5"], es["sum7"], len(es["days"])) == (21.0, 30.0, 35.0, 7), es
     nf = fl.summarize_netflow([{"date": f"d{i}", "net": float(i % 3 - 1) * 100, "inflow": 1000.0} for i in range(35)] + [{"date": "last", "net": 900.0, "inflow": 3000.0}])
-    assert nf["z30"] > 5 and nf["inflow_x30"] == 3.0, nf
+    assert nf["z30"] > 5 and nf["inflow_x30"] == 3.0 and nf["outliers"] == 0, nf
+    out = fl.summarize_netflow([{"date": f"d{i}", "net": -200000.0 if i == 30 else 100.0, "inflow": 1000.0} for i in range(35)])
+    assert out["outliers"] == 1, out
 
     # 2) 전체 흐름 (임시 폴더에서)
     tmp = Path(tempfile.mkdtemp())
