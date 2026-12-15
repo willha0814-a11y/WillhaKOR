@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-15T13:15:37+00:00",
- "generated_et": "12/15 08:15",
- "price": 45770.01,
- "price_time_et": "12/15 08:15",
+ "generated_utc": "2026-12-15T13:30:34+00:00",
+ "generated_et": "12/15 08:30",
+ "price": 45678.82,
+ "price_time_et": "12/15 08:30",
  "range_24h": [
   43628.88,
   47262.24
  ],
- "range_24h_pct": 7.93829846224635,
- "move_4h_pct": 1.9655487068623634,
+ "range_24h_pct": 7.95414592583609,
+ "move_4h_pct": 1.7623973772782353,
  "atr4": 1018.6905541838823,
- "atr4_pct": 2.225672561976461,
+ "atr4_pct": 2.230115738943962,
  "daily": {
   "ma20": 52271.3175,
   "ma50": 63645.0336,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.024581000000000002,
+ "funding_8h_pct": -0.023675,
  "funding_bucket": "≤p1",
  "oi_usd": 778678130,
  "oi_change": {
   "1h": {
    "oi_chg": 0.0,
-   "price_chg": 0.6675464352875249,
+   "price_chg": 0.3204715711057293,
    "type": "가격↑OI↑"
   },
   "4h": {
    "oi_chg": null,
-   "price_chg": 2.3674222515460253,
+   "price_chg": 2.3250427298732834,
    "type": "비교 불가"
   },
   "24h": {
-   "oi_chg": 0.6266904421291519,
-   "price_chg": -2.062926214477212,
+   "oi_chg": 0.611110468662357,
+   "price_chg": -2.5745053416912134,
    "type": "가격↓OI↑"
   }
  },
- "basis_usd": -4.330000000001746,
- "dvol": 70.22,
- "dvol_chg_24h_pct": 3.0676647585498262,
+ "basis_usd": -1.7399999999979627,
+ "dvol": 70.19,
+ "dvol_chg_24h_pct": 3.0236312931161136,
  "fear_greed": [
   {
    "value": 5,
@@ -254,24 +254,24 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797340537,
+  "ts": 1797341434,
   "book": {
-   "mid": 45770.0,
-   "bid_05": 113.17,
-   "ask_05": 113.59,
-   "imb_05": -0.002,
-   "bid_1": 258.98,
-   "ask_1": 168.47,
-   "imb_1": 0.212
+   "mid": 45675.1,
+   "bid_05": 99.88,
+   "ask_05": 73.69,
+   "imb_05": 0.151,
+   "bid_1": 190.83,
+   "ask_1": 125.9,
+   "imb_1": 0.205
   },
   "liq": {
-   "long_1h": 144320,
-   "short_1h": 2031858,
-   "long_4h": 163644,
-   "short_4h": 5895758
+   "long_1h": 382381,
+   "short_1h": 1756833,
+   "long_4h": 401718,
+   "short_4h": 5893657
   },
   "taker": {
-   "buy_4h": 0.496,
+   "buy_4h": 0.495,
    "buy_24h": 0.492
   },
   "errors": []
@@ -285,8 +285,8 @@
   "label": "중립",
   "why": [
    "시장가 매수 50%(+0)",
-   "호가 ±1% 불균형 +0.21(+1)",
-   "청산 4h 롱 $0.2M·숏 $5.9M(+1)",
+   "호가 ±1% 불균형 +0.20(+1)",
+   "청산 4h 롱 $0.4M·숏 $5.9M(+1)",
    "OI 4h 비교 불가(+0)"
   ]
  },
@@ -371,9 +371,9 @@
      "price": 48721
     },
     "slope_per_4h": -115,
-    "now": 47075,
-    "next_run": 47068,
-    "next_run_t": 1797341400,
+    "now": 47068,
+    "next_run": 46954,
+    "next_run_t": 1797355800,
     "status": "유효"
    },
    {
@@ -387,9 +387,9 @@
      "price": 47387
     },
     "slope_per_4h": 221,
-    "now": 50998,
-    "next_run": 51011,
-    "next_run_t": 1797341400,
+    "now": 51012,
+    "next_run": 51233,
+    "next_run_t": 1797355800,
     "status": "이탈됨(12/13 03:00 봉)"
    }
   ],
@@ -405,9 +405,9 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 42695,
-    "next_run": 42683,
-    "next_run_t": 1797341400,
+    "now": 42682,
+    "next_run": 42468,
+    "next_run_t": 1797355800,
     "status": "돌파됨(12/11 19:00 봉)"
    },
    {
@@ -421,9 +421,9 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 23461,
-    "next_run": 23444,
-    "next_run_t": 1797341400,
+    "now": 23443,
+    "next_run": 23170,
+    "next_run_t": 1797355800,
     "status": "유효"
    }
   ],
@@ -593,12 +593,12 @@
     }
    ]
   },
-  "next_run_et": "12/15 08:30"
+  "next_run_et": "12/15 12:30"
  },
  "short": {
   "ok": true,
   "atr1h": 547.8257282858278,
-  "atr1h_pct": 1.1969097850007633,
+  "atr1h_pct": 1.1992992119451156,
   "ema20_1h": 45426.17597117266,
   "rsi1h": 52.006025171619875,
   "hi24": 47262.24,
@@ -659,13 +659,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797254499,
-   "title": "Strategy Buys 500 More Bitcoin Despite $24.44 Billion Paper Loss",
-   "src": "Bitcoin News",
-   "score": 4,
-   "theme": "기관 매매"
-  },
-  {
    "t": 1797256314,
    "title": "Fed’s Musalem Says a ‘Few More’ Rate Hikes Needed to Tame Prices",
    "src": "Bloomberg",
@@ -711,6 +704,13 @@
    "t": 1797295910,
    "title": "Fed raises rates despite Trump’s calls for cuts",
    "src": "Crypto Briefing",
+   "score": 4,
+   "theme": "금리"
+  },
+  {
+   "t": 1797340725,
+   "title": "The Contrarian Case for Investing in Bitcoin, Regardless of Further Fed Rate Hikes",
+   "src": "Nasdaq",
    "score": 4,
    "theme": "금리"
   }
