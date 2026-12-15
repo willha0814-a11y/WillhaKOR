@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-15T13:45:32+00:00",
- "generated_et": "12/15 08:45",
- "price": 45808.56,
- "price_time_et": "12/15 08:45",
+ "generated_utc": "2026-12-15T14:00:42+00:00",
+ "generated_et": "12/15 09:00",
+ "price": 45702.46,
+ "price_time_et": "12/15 09:00",
  "range_24h": [
   43628.88,
   47262.24
  ],
- "range_24h_pct": 7.931618020736737,
- "move_4h_pct": 2.0514296560395495,
+ "range_24h_pct": 7.950031573792747,
+ "move_4h_pct": 0.9343544601638776,
  "atr4": 1018.6905541838823,
- "atr4_pct": 2.2237995566415587,
+ "atr4_pct": 2.2289621919342686,
  "daily": {
   "ma20": 52271.3175,
   "ma50": 63645.0336,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.022784,
+ "funding_8h_pct": -0.021856999999999998,
  "funding_bucket": "≤p1",
  "oi_usd": 778678130,
  "oi_change": {
   "1h": {
    "oi_chg": 0.0,
-   "price_chg": 0.020873818205635608,
-   "type": "가격↑OI↑"
+   "price_chg": -0.29852113797550484,
+   "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": null,
-   "price_chg": 2.49100574558343,
-   "type": "비교 불가"
+   "oi_chg": 0.0,
+   "price_chg": 1.8384754910043766,
+   "type": "가격↑OI↑"
   },
   "24h": {
-   "oi_chg": 0.5862546514537437,
-   "price_chg": -2.3319538700660836,
+   "oi_chg": 0.6132229670764433,
+   "price_chg": -2.3843840508513736,
    "type": "가격↓OI↑"
   }
  },
- "basis_usd": -6.149999999994179,
- "dvol": 70.12,
- "dvol_chg_24h_pct": 2.9208865404374063,
+ "basis_usd": -1.3499999999985448,
+ "dvol": 70.01,
+ "dvol_chg_24h_pct": 3.1075110456553645,
  "fear_greed": [
   {
    "value": 5,
@@ -145,7 +145,7 @@
   }
  ],
  "options": {
-  "ts": 1797339644,
+  "ts": 1797343242,
   "puts": [
    {
     "strike": 40000,
@@ -254,25 +254,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797342332,
+  "ts": 1797343242,
   "book": {
-   "mid": 45805.5,
-   "bid_05": 113.35,
-   "ask_05": 104.48,
-   "imb_05": 0.041,
-   "bid_1": 245.07,
-   "ask_1": 147.77,
-   "imb_1": 0.248
+   "mid": 45704.2,
+   "bid_05": 140.98,
+   "ask_05": 89.69,
+   "imb_05": 0.222,
+   "bid_1": 282.81,
+   "ask_1": 142.15,
+   "imb_1": 0.331
   },
   "liq": {
    "long_1h": 241056,
    "short_1h": 330795,
    "long_4h": 404700,
-   "short_4h": 6131612
+   "short_4h": 5518022
   },
   "taker": {
-   "buy_4h": 0.487,
-   "buy_24h": 0.491
+   "buy_4h": 0.48,
+   "buy_24h": 0.492
   },
   "errors": []
  },
@@ -280,14 +280,14 @@
   "trend": -1,
   "structure": 1,
   "flow": 1,
-  "flow_votes": 2,
+  "flow_votes": 3,
   "total": 1,
   "label": "중립",
   "why": [
-   "시장가 매수 49%(+0)",
-   "호가 ±1% 불균형 +0.25(+1)",
-   "청산 4h 롱 $0.4M·숏 $6.1M(+1)",
-   "OI 4h 비교 불가(+0)"
+   "시장가 매수 48%(+0)",
+   "호가 ±1% 불균형 +0.33(+1)",
+   "청산 4h 롱 $0.4M·숏 $5.5M(+1)",
+   "OI 4h 가격↑OI↑(+1)"
   ]
  },
  "vol_x": 0.92,
@@ -371,7 +371,7 @@
      "price": 48721
     },
     "slope_per_4h": -115,
-    "now": 47061,
+    "now": 47054,
     "next_run": 46954,
     "next_run_t": 1797355800,
     "status": "유효"
@@ -387,7 +387,7 @@
      "price": 47387
     },
     "slope_per_4h": 221,
-    "now": 51026,
+    "now": 51040,
     "next_run": 51233,
     "next_run_t": 1797355800,
     "status": "이탈됨(12/13 03:00 봉)"
@@ -405,7 +405,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 42669,
+    "now": 42655,
     "next_run": 42468,
     "next_run_t": 1797355800,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -421,7 +421,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 23426,
+    "now": 23409,
     "next_run": 23170,
     "next_run_t": 1797355800,
     "status": "유효"
@@ -433,7 +433,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 52.0
+   "rsi_now": 51.2
   },
   "divergence_1d": {
    "items": [],
@@ -597,10 +597,10 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 547.8257282858278,
-  "atr1h_pct": 1.1959025306314537,
-  "ema20_1h": 45426.17597117266,
-  "rsi1h": 52.006025171619875,
+  "atr1h": 537.3774619796975,
+  "atr1h_pct": 1.175817367335801,
+  "ema20_1h": 45458.687783441936,
+  "rsi1h": 51.23275879109938,
   "hi24": 47262.24,
   "lo24": 43628.88,
   "swing_above": [
@@ -612,7 +612,7 @@
    45000,
    43629
   ],
-  "last_close_t": 1797336000
+  "last_close_t": 1797339600
  },
  "s3": {
   "pending": null,
@@ -658,13 +658,6 @@
   }
  ],
  "news_recent": [
-  {
-   "t": 1797256314,
-   "title": "Fed’s Musalem Says a ‘Few More’ Rate Hikes Needed to Tame Prices",
-   "src": "Bloomberg",
-   "score": 5,
-   "theme": "금리"
-  },
   {
    "t": 1797257398,
    "title": "Canada November CPI 2.4% y/y vs 2.6% expected",
@@ -713,6 +706,13 @@
    "src": "Nasdaq",
    "score": 4,
    "theme": "금리"
+  },
+  {
+   "t": 1797342976,
+   "title": "Mike McGlone Says Tether Overtaking Ether as No. 2 Crypto Signals Bubble Collapse",
+   "src": "bloomingbit",
+   "score": 5,
+   "theme": null
   }
  ],
  "news_errors": [
