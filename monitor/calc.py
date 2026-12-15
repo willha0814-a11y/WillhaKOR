@@ -45,10 +45,11 @@ def tier_risk_pct(peak_capital):
 
 
 def applied_risk_pct(grade, capital, peak_capital, confirmed_group=False,
-                     cooldown=False, h3_pct=None):
+                     cooldown=False, h3_pct=None, cb_active=False):
     """등급별 적용 1회 위험 %와 상태.
 
-    - 서킷 브레이커: 최고 자본 대비 −10% 이하 절반, −20% 이하 신규 중지
+    - 서킷 브레이커: 최고 자본 대비 −10% 이하 절반, −20% 이하 신규 중지.
+      이미 걸린 상태(cb_active)면 −5% 이내로 회복할 때까지 절반 유지(risk.md 해제 기준)
     - 한도 위반 쿨다운: 절반 (서킷 브레이커와 겹쳐도 한 번만 절반)
     - 우위 확인 그룹의 정규 = 최고 자본 구간 %
     """
@@ -67,6 +68,9 @@ def applied_risk_pct(grade, capital, peak_capital, confirmed_group=False,
     if dd <= -10:
         half = True
         notes.append("서킷 브레이커 −10%: 절반")
+    elif cb_active and dd < -5:
+        half = True
+        notes.append("서킷 브레이커 유지(−5% 이내 회복 전): 절반")
     if cooldown:
         half = True
         notes.append("한도 위반 쿨다운: 절반")

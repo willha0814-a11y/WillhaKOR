@@ -29,6 +29,9 @@ def test_risk():
     assert calc.applied_risk_pct("H3", 2000, 2000)[0] == 2.0          # v14.1.0 H3 0.5% → 2%
     assert calc.applied_risk_pct("H3-S", 2000, 2000)[0] == 2.0 and calc.applied_risk_pct("H3-S숏", 2000, 2000)[0] == 0.5
     assert calc.applied_risk_pct("H3", 2867, 3229)[0] == 1.0        # 서킷 브레이커 −10% 절반 유지
+    assert calc.applied_risk_pct("H3", 2952, 3229)[0] == 2.0        # −8.6%, 걸린 적 없으면 전체
+    assert calc.applied_risk_pct("H3", 2952, 3229, cb_active=True)[0] == 1.0   # 걸린 상태 −8.6% → 절반 유지
+    assert calc.applied_risk_pct("S4", 3100, 3229, cb_active=True)[0] == 1.0   # −4.0% → 해제
     assert calc.applied_risk_pct("정규", 2000, 2000, confirmed_group=True)[0] == 5.0
     assert calc.applied_risk_pct("탐색", 1750, 2000)[0] == 0.5          # −12.5% → 절반
     assert calc.applied_risk_pct("정규", 1800, 2000, cooldown=True)[0] == 0.5  # −10% + 쿨다운 → 한 번만 절반

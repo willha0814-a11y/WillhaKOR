@@ -59,7 +59,8 @@ def run_plan(inp, summary):
     for sc in inp["scenarios"]:
         g = sc.get("grade", "정규")
         risk, dd, notes = calc.applied_risk_pct(
-            g, capital, peak, sc.get("confirmed_group", False), inp.get("cooldown", False), inp.get("h3_pct"))
+            g, capital, peak, sc.get("confirmed_group", False), inp.get("cooldown", False), inp.get("h3_pct"),
+            inp.get("cb_active", False))
         risk = sc.get("risk_pct", risk)
         stage = sc.get("risk_stage", "보통")
         cap = calc.MARGIN_CAP[stage]
