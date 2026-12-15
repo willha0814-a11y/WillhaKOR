@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-15T08:45:43+00:00",
- "generated_et": "12/15 03:45",
- "price": 44338.97,
- "price_time_et": "12/15 03:45",
+ "generated_utc": "2026-12-15T09:00:42+00:00",
+ "generated_et": "12/15 04:00",
+ "price": 44620.5,
+ "price_time_et": "12/15 04:00",
  "range_24h": [
   43628.88,
   47262.24
  ],
- "range_24h_pct": 8.194506999147704,
- "move_4h_pct": -0.8212522133435041,
+ "range_24h_pct": 8.142804316401655,
+ "move_4h_pct": 0.48028226040719435,
  "atr4": 957.9557884661766,
- "atr4_pct": 2.160527834692995,
+ "atr4_pct": 2.1468961317470145,
  "daily": {
   "ma20": 52271.3175,
   "ma50": 63645.0336,
@@ -22,9 +22,9 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 44487,
-   "low": 44438,
-   "high": 44536,
+   "price": 44657,
+   "low": 44536,
+   "high": 44779,
    "touches": 2,
    "kinds": "H",
    "last": 1797321600,
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.025942,
- "funding_bucket": "≤p1",
- "oi_usd": 734688190,
+ "funding_8h_pct": null,
+ "funding_bucket": null,
+ "oi_usd": null,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.08936801410075468,
-   "price_chg": 0.07305909277626199,
-   "type": "가격↑OI↑"
+   "oi_chg": null,
+   "price_chg": 1.2502978250263697,
+   "type": "비교 불가"
   },
   "4h": {
-   "oi_chg": -1.7048337756129461,
-   "price_chg": -0.744167409125307,
-   "type": "가격↓OI↓"
+   "oi_chg": null,
+   "price_chg": -0.35596327816721507,
+   "type": "비교 불가"
   },
   "24h": {
-   "oi_chg": -4.161483048382763,
-   "price_chg": -5.557276135298627,
-   "type": "가격↓OI↓"
+   "oi_chg": null,
+   "price_chg": -4.999095138230947,
+   "type": "비교 불가"
   }
  },
- "basis_usd": -37.919999999998254,
- "dvol": 78.05,
- "dvol_chg_24h_pct": 18.23966065747613,
+ "basis_usd": null,
+ "dvol": null,
+ "dvol_chg_24h_pct": null,
  "fear_greed": [
   {
    "value": 5,
@@ -236,40 +236,40 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797324343,
+  "ts": 1797325242,
   "book": {
-   "mid": 44324.5,
-   "bid_05": 122.17,
-   "ask_05": 75.82,
-   "imb_05": 0.234,
-   "bid_1": 260.64,
-   "ask_1": 80.27,
-   "imb_1": 0.529
+   "mid": 44645.8,
+   "bid_05": 104.9,
+   "ask_05": 65.62,
+   "imb_05": 0.23,
+   "bid_1": 247.41,
+   "ask_1": 78.36,
+   "imb_1": 0.519
   },
   "liq": {
-   "long_1h": 809361,
-   "short_1h": 549509,
-   "long_4h": 4276902,
-   "short_4h": 1366892
+   "long_1h": 792529,
+   "short_1h": 1679142,
+   "long_4h": 3644031,
+   "short_4h": 2496524
   },
   "taker": {
-   "buy_4h": 0.502,
-   "buy_24h": 0.488
+   "buy_4h": 0.53,
+   "buy_24h": 0.491
   },
   "errors": []
  },
  "direction": {
   "trend": -1,
   "structure": 1,
-  "flow": 0,
-  "flow_votes": 0,
-  "total": 0,
+  "flow": 1,
+  "flow_votes": 2,
+  "total": 1,
   "label": "중립",
   "why": [
-   "시장가 매수 50%(+0)",
-   "호가 ±1% 불균형 +0.53(+1)",
-   "청산 4h 롱 $4.3M·숏 $1.4M(-1)",
-   "OI 4h 가격↓OI↓(+0)"
+   "시장가 매수 53%(+1)",
+   "호가 ±1% 불균형 +0.52(+1)",
+   "청산 4h 롱 $3.6M·숏 $2.5M(+0)",
+   "OI 4h 비교 불가(+0)"
   ]
  },
  "vol_x": 1.98,
@@ -353,7 +353,7 @@
      "price": 48721
     },
     "slope_per_4h": -115,
-    "now": 47205,
+    "now": 47197,
     "next_run": 47068,
     "next_run_t": 1797341400,
     "status": "유효"
@@ -369,7 +369,7 @@
      "price": 47387
     },
     "slope_per_4h": 221,
-    "now": 50749,
+    "now": 50763,
     "next_run": 51011,
     "next_run_t": 1797341400,
     "status": "이탈됨(12/13 03:00 봉)"
@@ -387,7 +387,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 42937,
+    "now": 42923,
     "next_run": 42683,
     "next_run_t": 1797341400,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -403,7 +403,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 23768,
+    "now": 23751,
     "next_run": 23444,
     "next_run_t": 1797341400,
     "status": "유효"
@@ -415,7 +415,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 26.4
+   "rsi_now": 34.2
   },
   "divergence_1d": {
    "items": [],
@@ -432,7 +432,7 @@
   ],
   "obstacles_above": [
    {
-    "price": 44487,
+    "price": 44657,
     "score": 6,
     "grade": "중",
     "pts": {
@@ -446,7 +446,7 @@
     "tests": 4,
     "pierced": true,
     "reactions": 1,
-    "max_react_atr": 0.81,
+    "max_react_atr": 0.88,
     "vol_x": 13.63,
     "note": ""
    },
@@ -579,29 +579,33 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 517.904106459311,
-  "atr1h_pct": 1.168056241404144,
-  "ema20_1h": 45555.14061171313,
-  "rsi1h": 26.38247084379867,
-  "hi24": 47380.25,
+  "atr1h": 555.4745274265035,
+  "atr1h_pct": 1.2448863805347397,
+  "ema20_1h": 45458.211982026165,
+  "rsi1h": 34.194823544021446,
+  "hi24": 47262.24,
   "lo24": 43628.88,
   "swing_above": [
    46840,
    47262,
    47630
   ],
-  "swing_below": [],
-  "last_close_t": 1797318000
+  "swing_below": [
+   43629
+  ],
+  "last_close_t": 1797321600
  },
  "s3": {
   "pending": null,
   "recent": []
  },
  "flags": [
-  "펀딩≤p5",
   "공탐≤15"
  ],
- "errors": [],
+ "errors": [
+  "Deribit ticker(https://www.deribit.com/api/v2/public/ticker: 503 Server Error: Service Unavailable for url: https://www.deribit.com/api/v2/public/ticker?instrument_name=BTC-PERPETUAL)",
+  "DVOL(https://www.deribit.com/api/v2/public/get_volatility_index_data: 503 Server Error: Service Unavailable for url: https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=1797231642000&end_timestamp=1797325242000&resolution=3600)"
+ ],
  "alert_log": [
   {
    "t": 1797287436,
