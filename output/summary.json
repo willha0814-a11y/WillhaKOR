@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-15T00:45:37+00:00",
- "generated_et": "12/14 19:45",
- "price": 45706.67,
- "price_time_et": "12/14 19:45",
+ "generated_utc": "2026-12-15T01:00:45+00:00",
+ "generated_et": "12/14 20:00",
+ "price": 45640.35,
+ "price_time_et": "12/14 20:00",
  "range_24h": [
   45000,
   47863.48
  ],
- "range_24h_pct": 6.264906194216301,
- "move_4h_pct": -1.6630927026805464,
+ "range_24h_pct": 6.274009730424949,
+ "move_4h_pct": -1.5298994917954722,
  "atr4": 921.316019256964,
- "atr4_pct": 2.015714597578349,
+ "atr4_pct": 2.0186436327875747,
  "daily": {
   "ma20": 52271.3175,
   "ma50": 63645.0336,
@@ -114,29 +114,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.006621,
+ "funding_8h_pct": -0.006945,
  "funding_bucket": "≤p5",
- "oi_usd": 753296800,
+ "oi_usd": 754377330,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.04176952801070444,
-   "price_chg": -0.07789289126258758,
-   "type": "가격↓OI↓"
+   "oi_chg": 0.15124832976114444,
+   "price_chg": -0.07017367162663879,
+   "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": -0.28548282965772387,
-   "price_chg": -1.8588906734460786,
+   "oi_chg": -0.08802027839726057,
+   "price_chg": -1.8142918915662887,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -1.9536249478935286,
-   "price_chg": -4.284436868358998,
+   "oi_chg": -1.8149793975761885,
+   "price_chg": -4.280599982383071,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -12.830000000001746,
- "dvol": 68.4,
- "dvol_chg_24h_pct": 2.5333533203417913,
+ "basis_usd": -19.31999999999971,
+ "dvol": 68.54,
+ "dvol_chg_24h_pct": 3.5660320338470886,
  "fear_greed": [
   {
    "value": 5,
@@ -254,25 +254,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797295537,
+  "ts": 1797296445,
   "book": {
-   "mid": 45713.0,
-   "bid_05": 235.47,
-   "ask_05": 98.67,
-   "imb_05": 0.409,
-   "bid_1": 316.71,
-   "ask_1": 104.49,
-   "imb_1": 0.504
+   "mid": 45643.9,
+   "bid_05": 110.16,
+   "ask_05": 195.25,
+   "imb_05": -0.279,
+   "bid_1": 194.77,
+   "ask_1": 201.34,
+   "imb_1": -0.017
   },
   "liq": {
    "long_1h": 0,
-   "short_1h": 161869,
-   "long_4h": 5847538,
-   "short_4h": 602578
+   "short_1h": 13007,
+   "long_4h": 5210992,
+   "short_4h": 602322
   },
   "taker": {
-   "buy_4h": 0.467,
-   "buy_24h": 0.481
+   "buy_4h": 0.481,
+   "buy_24h": 0.487
   },
   "errors": []
  },
@@ -284,9 +284,9 @@
   "total": 0,
   "label": "중립",
   "why": [
-   "시장가 매수 47%(-1)",
-   "호가 ±1% 불균형 +0.50(+1)",
-   "청산 4h 롱 $5.8M·숏 $0.6M(-1)",
+   "시장가 매수 48%(+0)",
+   "호가 ±1% 불균형 -0.02(+0)",
+   "청산 4h 롱 $5.2M·숏 $0.6M(-1)",
    "OI 4h 가격↓OI↓(+0)"
   ]
  },
@@ -371,7 +371,7 @@
      "price": 48721
     },
     "slope_per_4h": -115,
-    "now": 47435,
+    "now": 47427,
     "next_run": 47413,
     "next_run_t": 1797298200,
     "status": "유효"
@@ -387,7 +387,7 @@
      "price": 47387
     },
     "slope_per_4h": 221,
-    "now": 50307,
+    "now": 50320,
     "next_run": 50347,
     "next_run_t": 1797298200,
     "status": "이탈됨(12/13 03:00 봉)"
@@ -405,7 +405,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 43366,
+    "now": 43353,
     "next_run": 43326,
     "next_run_t": 1797298200,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -421,7 +421,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 24316,
+    "now": 24298,
     "next_run": 24265,
     "next_run_t": 1797298200,
     "status": "유효"
@@ -433,7 +433,7 @@
   },
   "divergence_1h": {
    "items": [],
-   "rsi_now": 32.8
+   "rsi_now": 32.5
   },
   "divergence_1d": {
    "items": [],
@@ -597,19 +597,21 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 489.16273460670556,
-  "atr1h_pct": 1.070221774210866,
-  "ema20_1h": 46656.61550004834,
-  "rsi1h": 32.76043259784289,
-  "hi24": 48001.9,
+  "atr1h": 476.22468213479794,
+  "atr1h_pct": 1.043429075663964,
+  "ema20_1h": 46563.5292619485,
+  "rsi1h": 32.526997100315455,
+  "hi24": 47863.48,
   "lo24": 45000,
   "swing_above": [
    46840,
    47262,
    47630
   ],
-  "swing_below": [],
-  "last_close_t": 1797289200
+  "swing_below": [
+   45000
+  ],
+  "last_close_t": 1797292800
  },
  "s3": {
   "pending": null,
@@ -655,13 +657,6 @@
   }
  ],
  "news_recent": [
-  {
-   "t": 1797253601,
-   "title": "Morning Minute: Washington Turns AI on the Hackers",
-   "src": "Decrypt",
-   "score": 4,
-   "theme": null
-  },
   {
    "t": 1797254499,
    "title": "Strategy Buys 500 More Bitcoin Despite $24.44 Billion Paper Loss",
@@ -710,6 +705,13 @@
    "src": "Cointelegraph",
    "score": 4,
    "theme": null
+  },
+  {
+   "t": 1797295910,
+   "title": "Fed raises rates despite Trump’s calls for cuts",
+   "src": "Crypto Briefing",
+   "score": 4,
+   "theme": "금리"
   }
  ],
  "news_errors": [
