@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-16T17:15:32+00:00",
- "generated_et": "12/16 12:15",
- "price": 42884.4,
- "price_time_et": "12/16 12:15",
+ "generated_utc": "2026-12-16T17:30:31+00:00",
+ "generated_et": "12/16 12:30",
+ "price": 42847.44,
+ "price_time_et": "12/16 12:30",
  "range_24h": [
   42492.21,
   45814.12
  ],
- "range_24h_pct": 7.746196752198943,
- "move_4h_pct": -1.9595784785861547,
+ "range_24h_pct": 7.752878585044995,
+ "move_4h_pct": -2.044074798446782,
  "atr4": 1142.2807052613139,
- "atr4_pct": 2.6636275784698253,
+ "atr4_pct": 2.6659252110775205,
  "daily": {
   "ma20": 51464.032,
   "ma50": 62929.6138,
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.013098,
+ "funding_8h_pct": -0.012936,
  "funding_bucket": "≤p1",
- "oi_usd": 787469810,
+ "oi_usd": 795256800,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.5396139222738627,
-   "price_chg": 0.33175333274064744,
+   "oi_chg": 1.6583430681842648,
+   "price_chg": 0.5716378078063356,
    "type": "가격↑OI↑"
   },
   "4h": {
-   "oi_chg": 1.3677877223854829,
-   "price_chg": -2.275373778852352,
+   "oi_chg": 2.392867043615965,
+   "price_chg": -2.281214294022249,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": 1.1290518715351583,
-   "price_chg": -4.5148189463418475,
+   "oi_chg": 2.1290786733666245,
+   "price_chg": -4.554822441314965,
    "type": "가격↓OI↑"
   }
  },
- "basis_usd": -47.20999999999913,
- "dvol": 81.85,
- "dvol_chg_24h_pct": 15.852795470629854,
+ "basis_usd": 9.779999999998836,
+ "dvol": 81.39,
+ "dvol_chg_24h_pct": 15.201698513800421,
  "fear_greed": [
   {
    "value": 6,
@@ -236,25 +236,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797441332,
+  "ts": 1797442231,
   "book": {
-   "mid": 42852.9,
-   "bid_05": 86.69,
-   "ask_05": 101.35,
-   "imb_05": -0.078,
-   "bid_1": 128.98,
-   "ask_1": 117.83,
-   "imb_1": 0.045
+   "mid": 42870.2,
+   "bid_05": 119.6,
+   "ask_05": 133.37,
+   "imb_05": -0.054,
+   "bid_1": 235.95,
+   "ask_1": 177.33,
+   "imb_1": 0.142
   },
   "liq": {
-   "long_1h": 1529912,
+   "long_1h": 865260,
    "short_1h": 562549,
-   "long_4h": 4769128,
+   "long_4h": 4728815,
    "short_4h": 1027290
   },
   "taker": {
    "buy_4h": 0.506,
-   "buy_24h": 0.494
+   "buy_24h": 0.495
   },
   "errors": []
  },
@@ -267,8 +267,8 @@
   "label": "하락 우위",
   "why": [
    "시장가 매수 51%(+0)",
-   "호가 ±1% 불균형 +0.04(+0)",
-   "청산 4h 롱 $4.8M·숏 $1.0M(-1)",
+   "호가 ±1% 불균형 +0.14(+0)",
+   "청산 4h 롱 $4.7M·숏 $1.0M(-1)",
    "OI 4h 가격↓OI↑(-1)"
   ]
  },
@@ -353,9 +353,9 @@
      "price": 46130
     },
     "slope_per_4h": -185,
-    "now": 44777,
-    "next_run": 44766,
-    "next_run_t": 1797442200,
+    "now": 44766,
+    "next_run": 44581,
+    "next_run_t": 1797456600,
     "status": "유효"
    },
    {
@@ -369,9 +369,9 @@
      "price": 43629
     },
     "slope_per_4h": 49,
-    "now": 44085,
-    "next_run": 44088,
-    "next_run_t": 1797442200,
+    "now": 44088,
+    "next_run": 44137,
+    "next_run_t": 1797456600,
     "status": "이탈됨(12/16 07:00 봉)"
    }
   ],
@@ -387,9 +387,9 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 41193,
-    "next_run": 41180,
-    "next_run_t": 1797442200,
+    "now": 41180,
+    "next_run": 40965,
+    "next_run_t": 1797456600,
     "status": "돌파됨(12/11 19:00 봉)"
    },
    {
@@ -403,9 +403,9 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 21545,
-    "next_run": 21528,
-    "next_run_t": 1797442200,
+    "now": 21528,
+    "next_run": 21255,
+    "next_run_t": 1797456600,
     "status": "유효"
    }
   ],
@@ -582,12 +582,12 @@
     }
    ]
   },
-  "next_run_et": "12/16 12:30"
+  "next_run_et": "12/16 16:30"
  },
  "short": {
   "ok": true,
   "atr1h": 545.7216255886224,
-  "atr1h_pct": 1.2725411235522062,
+  "atr1h_pct": 1.2736388115337167,
   "ema20_1h": 44049.71715341231,
   "rsi1h": 28.021460192359612,
   "hi24": 45814.12,
@@ -645,13 +645,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797361521,
-   "title": "NY Fed's John Williams sees more rate hikes, cites AI inflation",
-   "src": "qz.com",
-   "score": 5,
-   "theme": "금리"
-  },
-  {
    "t": 1797364577,
    "title": "Crypto Hackers Stole $9 Billion in 2026. The Smaller Attacks Reveal an Even Bigger Threat",
    "src": "Inc.com",
@@ -698,6 +691,13 @@
    "title": "Initia hit with $3.5 million exploit in third attack in less than two months",
    "src": "The Block",
    "score": 4,
+   "theme": null
+  },
+  {
+   "t": 1797442066,
+   "title": "Trump Family Crypto Holdings Collapse 88% YTD",
+   "src": "Briefs Finance",
+   "score": 5,
    "theme": null
   }
  ],
