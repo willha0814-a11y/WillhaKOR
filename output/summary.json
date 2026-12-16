@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-16T14:15:42+00:00",
- "generated_et": "12/16 09:15",
- "price": 43676.27,
- "price_time_et": "12/16 09:15",
+ "generated_utc": "2026-12-16T14:30:34+00:00",
+ "generated_et": "12/16 09:30",
+ "price": 43544.29,
+ "price_time_et": "12/16 09:30",
  "range_24h": [
-  43359.64,
+  43215.36,
   45814.12
  ],
- "range_24h_pct": 5.619710657526395,
- "move_4h_pct": -0.005860962850889884,
+ "range_24h_pct": 5.968084449189554,
+ "move_4h_pct": -0.30802107107722465,
  "atr4": 1092.3941621927372,
- "atr4_pct": 2.50111596570114,
+ "atr4_pct": 2.508696690640121,
  "daily": {
   "ma20": 51464.032,
   "ma50": 62929.6138,
@@ -21,6 +21,15 @@
  },
  "box_pos": "하단 1/3",
  "levels_above": [
+  {
+   "price": 43629,
+   "low": 43629,
+   "high": 43629,
+   "touches": 1,
+   "kinds": "L",
+   "last": 1797307200,
+   "round": false
+  },
   {
    "price": 44489,
    "low": 44394,
@@ -56,23 +65,14 @@
    "kinds": "HL",
    "last": 1797336000,
    "round": false
-  },
-  {
-   "price": 46653,
-   "low": 46507,
-   "high": 46800,
-   "touches": 2,
-   "kinds": "L",
-   "last": 1796774400,
-   "round": false
   }
  ],
  "levels_below": [
   {
-   "price": 43533,
-   "low": 43360,
-   "high": 43629,
-   "touches": 3,
+   "price": 43288,
+   "low": 43215,
+   "high": 43360,
+   "touches": 2,
    "kinds": "L",
    "last": 1797422400,
    "round": false
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.014424,
+ "funding_8h_pct": -0.014109,
  "funding_bucket": "≤p1",
- "oi_usd": 776636990,
+ "oi_usd": 775024700,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.026677162807786647,
-   "price_chg": -0.47086678410042104,
+   "oi_chg": -0.21210624968140968,
+   "price_chg": -0.6919633184864771,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": 0.35914483091283866,
-   "price_chg": -0.7431942604304798,
-   "type": "가격↓OI↑"
+   "oi_chg": -0.024319760383861855,
+   "price_chg": -0.3483345348025524,
+   "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -0.2621288464849991,
-   "price_chg": -3.698126936179136,
+   "oi_chg": -0.4691835893734453,
+   "price_chg": -3.6539095533424604,
    "type": "가격↓OI↓"
   }
  },
- "basis_usd": -25.729999999995925,
- "dvol": 74.55,
- "dvol_chg_24h_pct": 6.060606060606055,
+ "basis_usd": -109.86000000000058,
+ "dvol": 79.07,
+ "dvol_chg_24h_pct": 12.491108265756123,
  "fear_greed": [
   {
    "value": 6,
@@ -236,25 +236,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797430542,
+  "ts": 1797431434,
   "book": {
-   "mid": 43651.0,
-   "bid_05": 117.23,
-   "ask_05": 108.48,
-   "imb_05": 0.039,
-   "bid_1": 279.97,
-   "ask_1": 131.41,
-   "imb_1": 0.361
+   "mid": 43436.5,
+   "bid_05": 123.6,
+   "ask_05": 101.55,
+   "imb_05": 0.098,
+   "bid_1": 312.18,
+   "ask_1": 142.12,
+   "imb_1": 0.374
   },
   "liq": {
-   "long_1h": 350863,
-   "short_1h": 0,
-   "long_4h": 1359032,
-   "short_4h": 2198809
+   "long_1h": 987873,
+   "short_1h": 134760,
+   "long_4h": 1730623,
+   "short_4h": 2333569
   },
   "taker": {
-   "buy_4h": 0.504,
-   "buy_24h": 0.494
+   "buy_4h": 0.495,
+   "buy_24h": 0.493
   },
   "errors": []
  },
@@ -262,14 +262,14 @@
   "trend": -1,
   "structure": -1,
   "flow": 0,
-  "flow_votes": 0,
+  "flow_votes": 1,
   "total": -2,
   "label": "하락 우위",
   "why": [
    "시장가 매수 50%(+0)",
-   "호가 ±1% 불균형 +0.36(+1)",
-   "청산 4h 롱 $1.4M·숏 $2.2M(+0)",
-   "OI 4h 가격↓OI↑(-1)"
+   "호가 ±1% 불균형 +0.37(+1)",
+   "청산 4h 롱 $1.7M·숏 $2.3M(+0)",
+   "OI 4h 가격↓OI↓(+0)"
   ]
  },
  "vol_x": 1.16,
@@ -353,7 +353,7 @@
      "price": 46130
     },
     "slope_per_4h": -185,
-    "now": 44916,
+    "now": 44904,
     "next_run": 44766,
     "next_run_t": 1797442200,
     "status": "유효"
@@ -369,7 +369,7 @@
      "price": 43629
     },
     "slope_per_4h": 49,
-    "now": 44048,
+    "now": 44051,
     "next_run": 44088,
     "next_run_t": 1797442200,
     "status": "유효"
@@ -387,7 +387,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 41354,
+    "now": 41340,
     "next_run": 41180,
     "next_run_t": 1797442200,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -403,7 +403,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 21750,
+    "now": 21733,
     "next_run": 21528,
     "next_run_t": 1797442200,
     "status": "유효"
@@ -438,13 +438,32 @@
    },
    {
     "type": "아래 트랩(베어트랩)",
-    "level": 43533,
+    "level": 43629,
     "name": "요약 레벨",
     "t": 1797408000,
-    "wick_atr": 0.16
+    "wick_atr": 0.25
    }
   ],
   "obstacles_above": [
+   {
+    "price": 43629,
+    "score": 7,
+    "grade": "중",
+    "pts": {
+     "반응": 2,
+     "크기": 2,
+     "두께": 0,
+     "TF": 1,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 3,
+    "pierced": true,
+    "reactions": 2,
+    "max_react_atr": 2.46,
+    "vol_x": 12.58,
+    "note": ""
+   },
    {
     "price": 44489,
     "score": 6,
@@ -482,30 +501,11 @@
     "max_react_atr": 1.03,
     "vol_x": 12.58,
     "note": ""
-   },
-   {
-    "price": 45494,
-    "score": 9,
-    "grade": "강",
-    "pts": {
-     "반응": 2,
-     "크기": 2,
-     "두께": 1,
-     "TF": 2,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 6,
-    "pierced": true,
-    "reactions": 3,
-    "max_react_atr": 2.1,
-    "vol_x": 12.58,
-    "note": ""
    }
   ],
   "obstacles_below": [
    {
-    "price": 43533,
+    "price": 43288,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -516,10 +516,10 @@
      "거래량": 2,
      "소진": 0
     },
-    "tests": 4,
+    "tests": 3,
     "pierced": true,
-    "reactions": 3,
-    "max_react_atr": 2.55,
+    "reactions": 2,
+    "max_react_atr": 2.44,
     "vol_x": 12.58,
     "note": ""
    },
@@ -594,7 +594,7 @@
  "short": {
   "ok": true,
   "atr1h": 531.0900776582519,
-  "atr1h_pct": 1.2159693986190943,
+  "atr1h_pct": 1.2196549252686215,
   "ema20_1h": 44423.45508641951,
   "rsi1h": 36.241156933668634,
   "hi24": 45814.12,
@@ -605,7 +605,6 @@
    46130
   ],
   "swing_below": [
-   43629,
    43360
   ],
   "last_close_t": 1797426000
@@ -655,13 +654,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797343521,
-   "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
-   "src": "Decrypt",
-   "score": 5,
-   "theme": null
-  },
-  {
    "t": 1797347213,
    "title": "Saylor calls Bitcoin on sale as Strategy’s paper losses reach $25.27 billion",
    "src": "PrimeXBT",
@@ -709,6 +701,13 @@
    "src": "CoinDesk",
    "score": 4,
    "theme": "ETF 수급"
+  },
+  {
+   "t": 1797430730,
+   "title": "Fed rate cuts in 2027 may be extremely under-priced: McGeever",
+   "src": "TradingView",
+   "score": 4,
+   "theme": "금리"
   }
  ],
  "news_errors": [
