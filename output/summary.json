@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-16T21:00:37+00:00",
- "generated_et": "12/16 16:00",
- "price": 43766.68,
- "price_time_et": "12/16 16:00",
+ "generated_utc": "2026-12-16T21:15:34+00:00",
+ "generated_et": "12/16 16:15",
+ "price": 43775.31,
+ "price_time_et": "12/16 16:15",
  "range_24h": [
   42450,
   45330
  ],
- "range_24h_pct": 6.580348338050773,
- "move_4h_pct": 2.636602984308789,
+ "range_24h_pct": 6.579051067827961,
+ "move_4h_pct": 2.656841071450744,
  "atr4": 1158.3375899627363,
- "atr4_pct": 2.6466197343795237,
+ "atr4_pct": 2.646097971579725,
  "daily": {
   "ma20": 51464.032,
   "ma50": 62929.6138,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.006766,
+ "funding_8h_pct": -0.00673,
  "funding_bucket": "≤p5",
- "oi_usd": 792447410,
+ "oi_usd": 792203260,
  "oi_change": {
   "1h": {
-   "oi_chg": -1.0830915731031565,
-   "price_chg": 0.022122174737759792,
+   "oi_chg": -1.0544712253797495,
+   "price_chg": 0.15262442631427398,
    "type": "가격↑OI↓"
   },
   "4h": {
-   "oi_chg": 1.4136360981459317,
-   "price_chg": 2.160018486833959,
+   "oi_chg": 0.6010960597968795,
+   "price_chg": 2.077468729887788,
    "type": "가격↑OI↑"
   },
   "24h": {
-   "oi_chg": 2.788420490208643,
-   "price_chg": -3.61078443032008,
+   "oi_chg": 2.7878767842339114,
+   "price_chg": -3.2940326599862235,
    "type": "가격↓OI↑"
   }
  },
- "basis_usd": -31.010000000002037,
- "dvol": 75.63,
- "dvol_chg_24h_pct": 8.073735352957968,
+ "basis_usd": -38.5,
+ "dvol": 74.86,
+ "dvol_chg_24h_pct": 6.973420977422107,
  "fear_greed": [
   {
    "value": 6,
@@ -245,25 +245,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797454837,
+  "ts": 1797455734,
   "book": {
-   "mid": 43729.0,
-   "bid_05": 96.02,
-   "ask_05": 95.01,
-   "imb_05": 0.005,
-   "bid_1": 220.62,
-   "ask_1": 223.79,
-   "imb_1": -0.007
+   "mid": 43739.2,
+   "bid_05": 58.11,
+   "ask_05": 29.96,
+   "imb_05": 0.32,
+   "bid_1": 84.09,
+   "ask_1": 52.53,
+   "imb_1": 0.231
   },
   "liq": {
    "long_1h": 79693,
-   "short_1h": 727632,
+   "short_1h": 369335,
    "long_4h": 1856204,
-   "short_4h": 4166977
+   "short_4h": 3998256
   },
   "taker": {
-   "buy_4h": 0.528,
-   "buy_24h": 0.498
+   "buy_4h": 0.519,
+   "buy_24h": 0.497
   },
   "errors": []
  },
@@ -271,13 +271,13 @@
   "trend": -1,
   "structure": -1,
   "flow": 1,
-  "flow_votes": 2,
+  "flow_votes": 3,
   "total": -1,
   "label": "중립",
   "why": [
-   "시장가 매수 53%(+0)",
-   "호가 ±1% 불균형 -0.01(+0)",
-   "청산 4h 롱 $1.9M·숏 $4.2M(+1)",
+   "시장가 매수 52%(+0)",
+   "호가 ±1% 불균형 +0.23(+1)",
+   "청산 4h 롱 $1.9M·숏 $4.0M(+1)",
    "OI 4h 가격↑OI↑(+1)"
   ]
  },
@@ -362,7 +362,7 @@
      "price": 46130
     },
     "slope_per_4h": -185,
-    "now": 44604,
+    "now": 44592,
     "next_run": 44581,
     "next_run_t": 1797456600,
     "status": "유효"
@@ -378,7 +378,7 @@
      "price": 43629
     },
     "slope_per_4h": 49,
-    "now": 44131,
+    "now": 44134,
     "next_run": 44137,
     "next_run_t": 1797456600,
     "status": "이탈됨(12/16 07:00 봉)"
@@ -396,7 +396,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 40992,
+    "now": 40978,
     "next_run": 40965,
     "next_run_t": 1797456600,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -412,7 +412,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 21288,
+    "now": 21271,
     "next_run": 21255,
     "next_run_t": 1797456600,
     "status": "유효"
@@ -610,7 +610,7 @@
  "short": {
   "ok": true,
   "atr1h": 560.043906404536,
-  "atr1h_pct": 1.279612496091858,
+  "atr1h_pct": 1.279360229326842,
   "ema20_1h": 43840.13967426045,
   "rsi1h": 45.87786494399389,
   "hi24": 45409.23,
@@ -672,13 +672,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797376725,
-   "title": "Bitcoin Slides Toward $45,000 as Inflation Data Fuels Fed Rate Hike Expectations",
-   "src": "PrimeXBT",
-   "score": 6,
-   "theme": "금리"
-  },
-  {
    "t": 1797426222,
    "title": "Coinbase (COIN) brings BlackRock's (BLK) iShares ETFs to crypto investors",
    "src": "CoinDesk",
@@ -724,6 +717,13 @@
    "t": 1797451601,
    "title": "Crypto Disputes in England and Wales: Clawback and Valuation in Bankruptcy",
    "src": "The National Law Review",
+   "score": 4,
+   "theme": null
+  },
+  {
+   "t": 1797455483,
+   "title": "Bitcoin: BTC collapses to $43,000 and a wave of panic shakes the market",
+   "src": "Cointribune",
    "score": 4,
    "theme": null
   }
