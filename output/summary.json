@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-16T18:15:31+00:00",
- "generated_et": "12/16 13:15",
- "price": 42579.57,
- "price_time_et": "12/16 13:15",
+ "generated_utc": "2026-12-16T18:30:43+00:00",
+ "generated_et": "12/16 13:30",
+ "price": 42629.35,
+ "price_time_et": "12/16 13:30",
  "range_24h": [
-  42492.21,
+  42450,
   45725
  ],
- "range_24h_pct": 7.59235004017185,
- "move_4h_pct": -1.8753112517522874,
+ "range_24h_pct": 7.68250043690556,
+ "move_4h_pct": -1.7605931602852398,
  "atr4": 1142.2807052613139,
- "atr4_pct": 2.6826966671136274,
+ "atr4_pct": 2.679563974729415,
  "daily": {
   "ma20": 51464.032,
   "ma50": 62929.6138,
@@ -69,8 +69,8 @@
  ],
  "levels_below": [
   {
-   "price": 42548,
-   "low": 42492,
+   "price": 42527,
+   "low": 42450,
    "high": 42603,
    "touches": 2,
    "kinds": "L",
@@ -96,29 +96,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.01172,
+ "funding_8h_pct": -0.011038,
  "funding_bucket": "≤p1",
- "oi_usd": 801865560,
+ "oi_usd": 802233530,
  "oi_change": {
   "1h": {
-   "oi_chg": 1.8281018290720263,
-   "price_chg": -0.7108179198030085,
+   "oi_chg": 0.8772927185281443,
+   "price_chg": -0.5088990230445845,
    "type": "가격↓OI↑"
   },
   "4h": {
-   "oi_chg": 3.2484378576920436,
-   "price_chg": -2.5110414572663053,
+   "oi_chg": 3.5107048846314104,
+   "price_chg": -2.101193497197118,
    "type": "가격↓OI↑"
   },
   "24h": {
-   "oi_chg": 3.3851217610969764,
-   "price_chg": -6.5520245802699435,
+   "oi_chg": 3.2595045004627288,
+   "price_chg": -6.145545973531885,
    "type": "가격↓OI↑"
   }
  },
- "basis_usd": -13.809999999997672,
- "dvol": 81.7,
- "dvol_chg_24h_pct": 16.11711199545196,
+ "basis_usd": 35.84000000000378,
+ "dvol": 81.73,
+ "dvol_chg_24h_pct": 16.159749857873805,
  "fear_greed": [
   {
    "value": 6,
@@ -236,25 +236,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797444931,
+  "ts": 1797445843,
   "book": {
-   "mid": 42567.9,
-   "bid_05": 150.92,
-   "ask_05": 127.89,
-   "imb_05": 0.083,
-   "bid_1": 432.86,
-   "ask_1": 271.1,
-   "imb_1": 0.23
+   "mid": 42664.1,
+   "bid_05": 138.26,
+   "ask_05": 147.25,
+   "imb_05": -0.031,
+   "bid_1": 421.85,
+   "ask_1": 304.13,
+   "imb_1": 0.162
   },
   "liq": {
-   "long_1h": 647388,
+   "long_1h": 1769146,
    "short_1h": 104224,
-   "long_4h": 5065652,
-   "short_4h": 1131514
+   "long_4h": 5510088,
+   "short_4h": 996754
   },
   "taker": {
-   "buy_4h": 0.5,
-   "buy_24h": 0.49
+   "buy_4h": 0.493,
+   "buy_24h": 0.488
   },
   "errors": []
  },
@@ -266,9 +266,9 @@
   "total": -2,
   "label": "하락 우위",
   "why": [
-   "시장가 매수 50%(+0)",
-   "호가 ±1% 불균형 +0.23(+1)",
-   "청산 4h 롱 $5.1M·숏 $1.1M(-1)",
+   "시장가 매수 49%(+0)",
+   "호가 ±1% 불균형 +0.16(+1)",
+   "청산 4h 롱 $5.5M·숏 $1.0M(-1)",
    "OI 4h 가격↓OI↑(-1)"
   ]
  },
@@ -353,7 +353,7 @@
      "price": 46130
     },
     "slope_per_4h": -185,
-    "now": 44731,
+    "now": 44719,
     "next_run": 44581,
     "next_run_t": 1797456600,
     "status": "유효"
@@ -369,7 +369,7 @@
      "price": 43629
     },
     "slope_per_4h": 49,
-    "now": 44097,
+    "now": 44100,
     "next_run": 44137,
     "next_run_t": 1797456600,
     "status": "이탈됨(12/16 07:00 봉)"
@@ -387,7 +387,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 41139,
+    "now": 41126,
     "next_run": 40965,
     "next_run_t": 1797456600,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -403,7 +403,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 21477,
+    "now": 21459,
     "next_run": 21255,
     "next_run_t": 1797456600,
     "status": "유효"
@@ -498,13 +498,13 @@
   ],
   "obstacles_below": [
    {
-    "price": 42548,
-    "score": 7,
-    "grade": "중",
+    "price": 42527,
+    "score": 8,
+    "grade": "강",
     "pts": {
      "반응": 2,
      "크기": 2,
-     "두께": 0,
+     "두께": 1,
      "TF": 1,
      "거래량": 2,
      "소진": 0
@@ -512,7 +512,7 @@
     "tests": 3,
     "pierced": true,
     "reactions": 2,
-    "max_react_atr": 2.08,
+    "max_react_atr": 2.01,
     "vol_x": 12.26,
     "note": ""
    },
@@ -587,7 +587,7 @@
  "short": {
   "ok": true,
   "atr1h": 540.2386523322922,
-  "atr1h_pct": 1.2687743261199966,
+  "atr1h_pct": 1.2672927275041543,
   "ema20_1h": 43915.58885308733,
   "rsi1h": 26.622969130332905,
   "hi24": 45814.12,
@@ -645,13 +645,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797364577,
-   "title": "Crypto Hackers Stole $9 Billion in 2026. The Smaller Attacks Reveal an Even Bigger Threat",
-   "src": "Inc.com",
-   "score": 4,
-   "theme": null
-  },
-  {
    "t": 1797368892,
    "title": "Michael Saylor’s Strategy Bought Just 500 Bitcoin Last Week. Yet, MSTR Stock Has Plunged 49% in a Month to a Multi-Year Low",
    "src": "The Globe and Mail",
@@ -698,6 +691,13 @@
    "title": "Trump Family Crypto Holdings Collapse 88% YTD",
    "src": "Briefs Finance",
    "score": 5,
+   "theme": null
+  },
+  {
+   "t": 1797445301,
+   "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
+   "src": "Decrypt",
+   "score": 4,
    "theme": null
   }
  ],
