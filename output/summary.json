@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-17T00:45:32+00:00",
- "generated_et": "12/16 19:45",
- "price": 44399.87,
- "price_time_et": "12/16 19:45",
+ "generated_utc": "2026-12-17T01:00:33+00:00",
+ "generated_et": "12/16 20:00",
+ "price": 44314.8,
+ "price_time_et": "12/16 20:00",
  "range_24h": [
   42450,
   45191.69
  ],
- "range_24h_pct": 6.17499555741943,
- "move_4h_pct": 1.4458822333239363,
+ "range_24h_pct": 6.1868495401085015,
+ "move_4h_pct": 0.9220235782604114,
  "atr4": 1117.6493798296838,
- "atr4_pct": 2.5172357032344546,
+ "atr4_pct": 2.5220679769054217,
  "daily": {
   "ma20": 50638.37,
   "ma50": 62193.2702,
@@ -105,29 +105,29 @@
    "round": false
   }
  ],
- "funding_8h_pct": -0.001661,
+ "funding_8h_pct": -0.001198,
  "funding_bucket": "≤p10",
- "oi_usd": 784216960,
+ "oi_usd": 784496590,
  "oi_change": {
   "1h": {
-   "oi_chg": 0.9069124655454397,
-   "price_chg": 1.1130898565510972,
+   "oi_chg": 0.026330818821529434,
+   "price_chg": 0.7186592300664207,
    "type": "가격↑OI↑"
   },
   "4h": {
-   "oi_chg": -1.2462809961065413,
-   "price_chg": 1.5346179177109898,
+   "oi_chg": -1.0033246244063099,
+   "price_chg": 1.2523219708134414,
    "type": "가격↑OI↓"
   },
   "24h": {
-   "oi_chg": 2.6505992239850507,
-   "price_chg": -0.37389070265781976,
+   "oi_chg": 2.4822966125149337,
+   "price_chg": -0.07238386448658041,
    "type": "가격↓OI↑"
   }
  },
- "basis_usd": 22.489999999997963,
- "dvol": 73.22,
- "dvol_chg_24h_pct": 2.091466815393206,
+ "basis_usd": 44.229999999995925,
+ "dvol": 73.4,
+ "dvol_chg_24h_pct": -0.33944331296673624,
  "fear_greed": [
   {
    "value": 8,
@@ -136,11 +136,11 @@
   }
  ],
  "options": {
-  "ts": 1797465634,
+  "ts": 1797469233,
   "puts": [
    {
     "strike": 40000,
-    "oi": 10251,
+    "oi": 10420,
     "main_expiry": "12/25"
    },
    {
@@ -150,7 +150,7 @@
    },
    {
     "strike": 35000,
-    "oi": 7760,
+    "oi": 7763,
     "main_expiry": "12/25"
    }
   ],
@@ -162,17 +162,17 @@
    },
    {
     "strike": 50000,
-    "oi": 3546,
+    "oi": 3552,
     "main_expiry": "12/25"
    },
    {
-    "strike": 54000,
-    "oi": 2338,
+    "strike": 55000,
+    "oi": 2471,
     "main_expiry": "12/25"
    }
   ],
   "biggest_expiry": "12/25",
-  "biggest_expiry_oi": 210560
+  "biggest_expiry_oi": 210764
  },
  "flows": {
   "ts": 1797468332,
@@ -245,25 +245,25 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797468332,
+  "ts": 1797469233,
   "book": {
-   "mid": 44416.3,
-   "bid_05": 116.35,
-   "ask_05": 123.71,
-   "imb_05": -0.031,
-   "bid_1": 275.15,
-   "ask_1": 258.28,
-   "imb_1": 0.032
+   "mid": 44346.5,
+   "bid_05": 120.18,
+   "ask_05": 92.83,
+   "imb_05": 0.128,
+   "bid_1": 272.46,
+   "ask_1": 243.21,
+   "imb_1": 0.057
   },
   "liq": {
-   "long_1h": 7730,
-   "short_1h": 1359166,
-   "long_4h": 364877,
-   "short_4h": 1955659
+   "long_1h": 20669,
+   "short_1h": 1359588,
+   "long_4h": 376665,
+   "short_4h": 1956583
   },
   "taker": {
-   "buy_4h": 0.548,
-   "buy_24h": 0.506
+   "buy_4h": 0.549,
+   "buy_24h": 0.505
   },
   "errors": []
  },
@@ -276,7 +276,7 @@
   "label": "중립",
   "why": [
    "시장가 매수 55%(+1)",
-   "호가 ±1% 불균형 +0.03(+0)",
+   "호가 ±1% 불균형 +0.06(+0)",
    "청산 4h 롱 $0.4M·숏 $2.0M(+1)",
    "OI 4h 가격↑OI↓(+0)"
   ]
@@ -362,7 +362,7 @@
      "price": 46130
     },
     "slope_per_4h": -185,
-    "now": 44430,
+    "now": 44419,
     "next_run": 44396,
     "next_run_t": 1797471000,
     "status": "유효"
@@ -378,7 +378,7 @@
      "price": 43629
     },
     "slope_per_4h": 49,
-    "now": 44177,
+    "now": 44180,
     "next_run": 44186,
     "next_run_t": 1797471000,
     "status": "이탈됨(12/16 07:00 봉)"
@@ -396,7 +396,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 40790,
+    "now": 40777,
     "next_run": 40751,
     "next_run_t": 1797471000,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -412,7 +412,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 21032,
+    "now": 21015,
     "next_run": 20981,
     "next_run_t": 1797471000,
     "status": "유효"
@@ -435,10 +435,10 @@
      "rsi2": 39.6,
      "zone": false,
      "double": false,
-     "age": 5
+     "age": 6
     }
    ],
-   "rsi_now": 49.2
+   "rsi_now": 54.1
   },
   "divergence_1d": {
    "items": [],
@@ -594,23 +594,23 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 531.4258427007168,
-  "atr1h_pct": 1.1969085555897274,
-  "ema20_1h": 43860.45457572103,
-  "rsi1h": 49.217332596977414,
+  "atr1h": 546.6632825078084,
+  "atr1h_pct": 1.233590769918421,
+  "ema20_1h": 43903.549378033305,
+  "rsi1h": 54.08627117998598,
   "hi24": 45191.69,
   "lo24": 42450,
   "swing_above": [
+   44394,
    45192,
-   45814,
-   46130
+   45814
   ],
   "swing_below": [
    44061,
    43629,
    43360
   ],
-  "last_close_t": 1797462000
+  "last_close_t": 1797465600
  },
  "s3": {
   "pending": null,
@@ -655,13 +655,6 @@
   }
  ],
  "news_recent": [
-  {
-   "t": 1797426222,
-   "title": "Coinbase (COIN) brings BlackRock's (BLK) iShares ETFs to crypto investors",
-   "src": "CoinDesk",
-   "score": 4,
-   "theme": "ETF 수급"
-  },
   {
    "t": 1797430730,
    "title": "Fed rate cuts in 2027 may be extremely under-priced: McGeever",
@@ -709,6 +702,13 @@
    "title": "Bitcoin: BTC collapses to $43,000 and a wave of panic shakes the market",
    "src": "Cointribune",
    "score": 4,
+   "theme": null
+  },
+  {
+   "t": 1797468704,
+   "title": "Binance hacked, billions in crypto stolen",
+   "src": "Mashable",
+   "score": 5,
    "theme": null
   }
  ],
