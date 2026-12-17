@@ -500,6 +500,9 @@ def render_flows(fl):
             L[-1] += " · 상위 트레이더(고래) 롱/숏 " + " / ".join(top)
     if L:
         L[-1] += f" · 수급 기준 {et(fl['ts'])}"
+    if fl.get("xmkt"):   # CME 베이시스·코인베이스 프리미엄·매크로 (monitor/xmarket.py, 같은 1시간 주기)
+        from . import xmarket
+        L.extend(xmarket.render(fl["xmkt"]))
     if fl.get("errors"):
         L.append("- 수급 조회 실패: " + ", ".join(fl["errors"]))
     return L

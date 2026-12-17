@@ -1,0 +1,89 @@
+"""시장 간 참고값(CME 베이시스·코인베이스 프리미엄·매크로) 오프라인 테스트: python -m tests.test_xmarket"""
+from datetime import date, datetime, timezone
+
+from monitor import main as mn
+from monitor import xmarket as xm
+
+NOW = int(datetime(2026, 12, 17, 1, 30, tzinfo=timezone.utc).timestamp())   # 12/16 20:30 ET
+
+
+def test_expiry_and_pick():
+    assert xm.cme_expiry(2026, 12) == date(2026, 12, 24)       # 마지막 금요일 12/25 성탄 → 12/24
+    assert xm.cme_expiry(2027, 1) == date(2027, 1, 29)
+    assert xm.cme_expiry(2027, 2) == date(2027, 2, 26)
+    sym, exp, days = xm.pick_contract(date(2026, 12, 17))     # 12월물 7일 남음 → 1월물
+    assert sym == "BTCF27.CME" and exp == date(2027, 1, 29) and days == 43
+    sym, _, days = xm.pick_contract(date(2026, 12, 1))
+    assert sym == "BTCZ26.CME" and days == 23
+
+
+def test_basis_change():
+    p, ann = xm.basis(45070, 44814, 43)
+    assert round(p, 3) == 0.571 and round(ann, 1) == 4.8
+    assert xm.basis(None, 44814, 43) == (None, None)
+    bars = [{"t": i * 3600, "c": 100 + i} for i in range(30)]
+    assert xm.change(bars) == (129, 105)
+    assert xm.at_or_before(bars, -1) is None
+
+
+def fake_get(url, params=None, tries=2):
+    hrs = [NOW - NOW % 3600 - 3600 * k for k in range(29, -1, -1)]
+    if "finance.yahoo" in url:
+        sym = url.rsplit("/", 1)[1]
+        base = {"BTCF27.CME": 45000, "DX-Y.NYB": 106, "%5ETNX": 4.9, "^TNX": 4.9, "NQ=F": 26000}.get(sym, 1)
+        closes = [base * (1 + 0.001 * i) for i in range(len(hrs))]
+        return {"chart": {"result": [{"timestamp": hrs, "indicators": {"quote": [{"close": closes}]},
+                                      "meta": {"regularMarketPrice": closes[-1], "regularMarketTime": hrs[-1]}}]}}
+    if "USDT-USD" in url:
+        return [[t, 0, 0, 0, 0.999, 1] for t in reversed(hrs)]
+    if "BTC-USD/candles" in url:
+        return [[t, 0, 0, 0, 44800.0, 1] for t in reversed(hrs)]
+    if "binance.vision" in url:
+        raise RuntimeError("451")                               # 바이낸스 실패 → OKX 대체
+    if "okx.com/api/v5/market/candles" in url:
+        return {"data": [[str(t * 1000), "0", "0", "0", "44880", "1"] for t in reversed(hrs)]}
+    raise AssertionError(url)
+
+
+def test_collect_render():
+    orig = xm._get
+    xm._get = fake_get
+    try:
+        x = xm.collect(NOW)
+    finally:
+        xm._get = orig
+    assert x["errors"] == [], x["errors"]
+    c, p, m = x["cme"], x["premium"], x["macro"]
+    assert c["symbol"] == "BTCF27" and c["days"] == 43 and not c["stale"] and c["ann_24h_ago"] is not None
+    assert p["src"] == "OKX" and round(p["raw_pct"], 3) == round((44800 / 44880 - 1) * 100, 3)
+    assert round(p["adj_pct"], 3) == round((44800 / (44880 * 0.999) - 1) * 100, 3)
+    assert m["dxy"]["v"] > m["dxy"]["prev"] and m["nq"]["prev"] is not None
+    lines = xm.render(x)
+    assert lines[0].startswith("- CME 베이시스(BTCF27, 만기 01/29 · 43일)") and "연 +" in lines[0]
+    assert "코인베이스 프리미엄(vs OKX" in lines[1] and "보정 전" in lines[1]
+    assert lines[2].startswith("- 매크로: 달러 인덱스") and "bp)" in lines[2]
+    # 요약(render_flows)에 '수급 기준' 다음 줄로 붙는다
+    fl = {"ts": NOW, "okx": {"funding_8h_pct": 0.0058, "ls_ratio": 2.72}, "xmkt": x}
+    out = mn.render_flows(fl)
+    assert "수급 기준" in out[0] and out[1].startswith("- CME 베이시스")
+
+
+def test_partial_failure():
+    orig = xm._get
+    xm._get = lambda url, params=None, tries=2: (_ for _ in ()).throw(RuntimeError("down"))
+    try:
+        x = xm.collect(NOW)
+    finally:
+        xm._get = orig
+    assert "cme" not in x and "premium" not in x and x["macro"] == {"dxy": None, "us10y": None, "nq": None}
+    assert any(e.startswith("현물") for e in x["errors"])
+    assert xm.render(x)[-1].startswith("- 시장 간 조회 실패")
+    assert xm.render({}) == []
+
+
+if __name__ == "__main__":
+    test_expiry_and_pick()
+    test_basis_change()
+    test_collect_render()
+    test_partial_failure()
+    print("ok")
