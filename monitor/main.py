@@ -195,6 +195,12 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     # --- 계산 ---
     last = (c15[-1] if c15 and c15[-1]["t"] >= c1h[-1]["t"] else c1h[-1])
     price = last["c"]
+    oi_block = None
+    if hasattr(fetcher, "oi_agg"):   # 거래소 합산 OI(매 실행) · 실패해도 계속
+        try:
+            oi_block = fetcher.oi_agg(now_s, DATA, price, tk["oi_usd"] if tk else None)
+        except Exception as ex:  # noqa: BLE001
+            oi_block = {"ts": now_s, "errors": [f"합산 OI({str(ex)[:60]})"]}
     b4 = ind.resample(c1h, 4, now_s)
     done4 = [b for b in b4 if b["done"]]
     atr4 = ind.atr(b4, cfg["atr_period"])
@@ -412,7 +418,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "levels_above": above, "levels_below": below,
         "funding_8h_pct": funding, "funding_bucket": fb, "oi_usd": oi, "oi_change": oi_rows,
         "basis_usd": basis, "dvol": dvol_now, "dvol_chg_24h_pct": dvol_chg, "fear_greed": fg[:1],
-        "options": walls, "flows": flows, "liquidity": liq_block, "direction": dirn, "vol_x": vol_x, "etf_signal": etf_info, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
+        "options": walls, "flows": flows, "oi_agg": oi_block, "liquidity": liq_block, "direction": dirn, "vol_x": vol_x, "etf_signal": etf_info, "h3": h3, "structure": struct, "short": short, "s3": s3_info, "flags": flags, "errors": errors, "alert_log": state["alert_log"][-8:],
         "news_recent": (state.get("news") or {}).get("sent", [])[-8:], "news_errors": news_errors,
         "active_alerts": [r for r in rules if r.get("id") not in state.get("done", [])],
         "positions": list((state.get("positions") or {}).values()),
@@ -525,6 +531,8 @@ def render_md(s, b4, c1h, b30):
         L.append("- 옵션 벽 풋: " + ", ".join(f"{p['strike']:,}({p['oi']:,}, {p['main_expiry']})" for p in o["puts"])
                  + " / 콜: " + ", ".join(f"{c['strike']:,}({c['oi']:,}, {c['main_expiry']})" for c in o["calls"])
                  + f" · 최대 만기 {o.get('biggest_expiry')} ({f0(o.get('biggest_expiry_oi'))} BTC) · 기준 {et(o['ts'])}")
+    from . import oi_agg as oa
+    L.extend(oa.render(s.get("oi_agg")))
     L.extend(render_flows(s.get("flows") or {}))
     L.extend(es.render(s.get("etf_signal")))
     L.extend(lq.render(s.get("liquidity"), s.get("direction"), s.get("vol_x")))

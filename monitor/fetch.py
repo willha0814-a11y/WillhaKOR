@@ -94,3 +94,9 @@ def liquidity(now_s, data_dir):
     """호가·청산·시장가 주도 (매 실행, monitor/liquidity.py)."""
     from . import liquidity as _l
     return _l.collect(now_s, data_dir)
+
+
+def oi_agg(now_s, data_dir, price, deribit_oi_usd=None):
+    """거래소 합산 OI (매 실행, monitor/oi_agg.py)."""
+    from . import oi_agg as _o
+    return _o.collect(now_s, data_dir, price, deribit_oi_usd)
