@@ -1,9 +1,9 @@
 {
- "ts": 1797602438,
+ "ts": 1797606942,
  "puts": [
   {
    "strike": 40000,
-   "oi": 9536,
+   "oi": 9465,
    "main_expiry": "12/25"
   },
   {
@@ -13,27 +13,27 @@
   },
   {
    "strike": 45000,
-   "oi": 6772,
+   "oi": 6745,
    "main_expiry": "12/25"
   }
  ],
  "calls": [
   {
    "strike": 50000,
-   "oi": 3460,
+   "oi": 3432,
    "main_expiry": "12/25"
   },
   {
    "strike": 52000,
-   "oi": 2144,
+   "oi": 2142,
    "main_expiry": "12/25"
   },
   {
    "strike": 55000,
-   "oi": 1970,
+   "oi": 1942,
    "main_expiry": "12/25"
   }
  ],
  "biggest_expiry": "12/25",
- "biggest_expiry_oi": 209490
+ "biggest_expiry_oi": 209389
 }
