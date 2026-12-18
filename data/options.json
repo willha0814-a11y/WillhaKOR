@@ -1,9 +1,9 @@
 {
- "ts": 1797591636,
+ "ts": 1797595238,
  "puts": [
   {
    "strike": 40000,
-   "oi": 9573,
+   "oi": 9536,
    "main_expiry": "12/25"
   },
   {
@@ -35,5 +35,5 @@
   }
  ],
  "biggest_expiry": "12/25",
- "biggest_expiry_oi": 209561
+ "biggest_expiry_oi": 209525
 }
