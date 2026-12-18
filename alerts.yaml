@@ -13,9 +13,9 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797543101            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/17 16:31"
-bedtime_note: "보유 없음 · 재량 롱 계획 Buy 43,745(20:20 기한) · 대기 H3 숏 40.8k · 밤사이 이벤트 없음"
+generated_ts: 1797557493            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/17 20:31"
+bedtime_note: "보유 없음 · 재량 롱 계획 43,745 만료(미도달) · 대기 H3 숏 40.8k · 밤사이 이벤트 없음(12/18 옵션 만기)"
 alerts:
   - id: "h3-short-40788"
     type: close_4h_below
@@ -30,33 +30,10 @@ alerts:
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 40788
-      sl: 42978
-      qty: 0.0346
-      margin: 282
+      sl: 43068
+      qty: 0.0333
+      margin: 272
       risk: 79
       invalid: "4H 마감 후 4시간 경과"
-      chase: "39,693 아래면 진입 금지"
-      as_of: "12/17 16:35"
-  - id: "disc-long-43745"
-    type: price_below
-    level: 43745
-    kind: "진입 검토"
-    side: "롱"
-    situation: "재량 롱 계획 지정가 43,745 도달(43.7k 지지)"
-    action: "체결 확인 · TP·SL 전체 수량 설정 확인(SL 43,126·TP 46,169) · 12/17 20:20 기한"
-    once: true
-    plan:
-      scenario: "[재량-역방향] 43.7k 지지 롱"
-      side: "롱"
-      order: "Buy 지정가 43,745 · 미리 걸기 가능"
-      entry: 43745
-      sl: 43126
-      tp1: 44900
-      tp2: 46169
-      qty: 0.0294
-      margin: 257
-      risk: 20
-      rr: 3.03
-      invalid: "12/17 20:20 ET 기한"
-      chase: "44,300 위에서는 추격 매수 금지"
-      as_of: "12/17 16:35"
+      chase: "39,648 아래면 진입 금지"
+      as_of: "12/17 20:35"
