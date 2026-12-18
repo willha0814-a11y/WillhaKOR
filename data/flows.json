@@ -1,5 +1,5 @@
 {
- "ts": 1797608752,
+ "ts": 1797612345,
  "etf": {
   "last": {
    "date": "2026-12-17",
@@ -50,38 +50,57 @@
  },
  "exch": {
   "date": "2026-12-17",
-  "net_btc": -55760,
-  "net7_btc": -198942,
-  "z30": -0.83,
-  "inflow_btc": 32360,
-  "inflow_x30": 0.87,
+  "net_btc": -714,
+  "net7_btc": -146022,
+  "z30": 0.19,
+  "inflow_btc": 34351,
+  "inflow_x30": 0.92,
   "outliers": 2
  },
  "okx": {
-  "funding_8h_pct": 0.00472937473133,
-  "ls_ratio": 2.62,
-  "ls_ratio_7d_ago": 2.19,
-  "top_pos": 0.8980601415031042,
-  "top_pos_7d_ago": 0.914469465413014,
-  "top_acct": 1.8459058671824629,
-  "top_acct_7d_ago": 1.6607669616519174
+  "funding_8h_pct": 0.00366077456275,
+  "ls_ratio": 2.63,
+  "ls_ratio_7d_ago": 2.21,
+  "top_pos": 0.8963423920805994,
+  "top_pos_7d_ago": 0.9273084425730344,
+  "top_acct": 1.7699115044247788,
+  "top_acct_7d_ago": 1.6235955056179776
  },
  "xmkt": {
+  "cme": {
+   "symbol": "BTCF27",
+   "expiry": "2027-01-29",
+   "days": 42,
+   "fut": 45680.0,
+   "spot": 45440.05,
+   "basis_pct": 0.5280583978230613,
+   "ann_pct": 4.589078933462319,
+   "ann_24h_ago": 4.323821216578204,
+   "stale": false,
+   "fut_time": 1797611624
+  },
   "premium": {
    "src": "바이낸스",
-   "raw_pct": -0.21890098463227536,
-   "adj_pct": -0.10902090763066363,
-   "adj_24h_avg": -0.007065100647733746,
+   "raw_pct": -0.7555369569462123,
+   "adj_pct": -0.6462478295587215,
+   "adj_24h_avg": -0.029316452348255213,
    "usdt_usd": 0.9989
   },
   "macro": {
-   "dxy": null,
-   "us10y": null,
-   "nq": null
+   "dxy": {
+    "v": 106.305,
+    "prev": 106.18000030517578
+   },
+   "us10y": {
+    "v": 4.9830003,
+    "prev": 4.974999904632568
+   },
+   "nq": {
+    "v": 27995.25,
+    "prev": 27526.0
+   }
   },
-  "errors": [
-   "cme(https://query1.finance.yahoo.com/v8/finance/chart/BTCF27.CME)"
-  ]
+  "errors": []
  },
  "errors": []
 }
