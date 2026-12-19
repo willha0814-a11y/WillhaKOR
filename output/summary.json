@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-19T18:00:47+00:00",
- "generated_et": "12/19 13:00",
- "price": 47159.99,
- "price_time_et": "12/19 11:00",
+ "generated_utc": "2026-12-19T18:15:42+00:00",
+ "generated_et": "12/19 13:15",
+ "price": 46682.34,
+ "price_time_et": "12/19 13:15",
  "range_24h": [
   45412,
   47437.54
  ],
- "range_24h_pct": 4.295039078676652,
- "move_4h_pct": -0.20785801919751545,
+ "range_24h_pct": 4.338985577843786,
+ "move_4h_pct": -1.2185816562706009,
  "atr4": 1006.4934367498976,
- "atr4_pct": 2.1342104541368596,
+ "atr4_pct": 2.1560475262163328,
  "daily": {
   "ma20": 49203.028000000006,
   "ma50": 60822.0274,
@@ -22,20 +22,29 @@
  "box_pos": "하단 1/3",
  "levels_above": [
   {
-   "price": 47289,
-   "low": 47118,
-   "high": 47406,
-   "touches": 7,
-   "kinds": "HL",
+   "price": 46739,
+   "low": 46678,
+   "high": 46800,
+   "touches": 2,
+   "kinds": "L",
    "last": 1797696000,
    "round": false
   },
   {
-   "price": 47435,
-   "low": 47433,
+   "price": 47080,
+   "low": 47001,
+   "high": 47160,
+   "touches": 5,
+   "kinds": "HL",
+   "last": 1797696000,
+   "round": true
+  },
+  {
+   "price": 47399,
+   "low": 47359,
    "high": 47438,
-   "touches": 2,
-   "kinds": "H",
+   "touches": 6,
+   "kinds": "HL",
    "last": 1797681600,
    "round": false
   },
@@ -56,27 +65,9 @@
    "kinds": "H",
    "last": 1797134400,
    "round": false
-  },
-  {
-   "price": 50001,
-   "low": 50001,
-   "high": 50001,
-   "touches": 1,
-   "kinds": "L",
-   "last": 1796371200,
-   "round": true
   }
  ],
  "levels_below": [
-  {
-   "price": 46981,
-   "low": 46800,
-   "high": 47096,
-   "touches": 4,
-   "kinds": "HL",
-   "last": 1797681600,
-   "round": true
-  },
   {
    "price": 46439,
    "low": 46365,
@@ -112,31 +103,40 @@
    "kinds": "H",
    "last": 1797465600,
    "round": false
+  },
+  {
+   "price": 44898,
+   "low": 44753,
+   "high": 45000,
+   "touches": 3,
+   "kinds": "HL",
+   "last": 1797494400,
+   "round": false
   }
  ],
- "funding_8h_pct": 0.0012720000000000001,
+ "funding_8h_pct": 0.001382,
  "funding_bucket": "중간",
- "oi_usd": 704262620,
+ "oi_usd": 704668560,
  "oi_change": {
   "1h": {
-   "oi_chg": -0.09155379271555963,
-   "price_chg": -2.1204410516340033e-05,
+   "oi_chg": -0.033966135069629644,
+   "price_chg": -1.0128498727735469,
    "type": "가격↓OI↓"
   },
   "4h": {
-   "oi_chg": -0.5875961798654017,
-   "price_chg": -0.23103839286470196,
+   "oi_chg": -0.5124241129846441,
+   "price_chg": -1.1978420387611988,
    "type": "가격↓OI↓"
   },
   "24h": {
-   "oi_chg": -2.949582532897055,
-   "price_chg": 3.384075429177713,
+   "oi_chg": -3.118783581779594,
+   "price_chg": 1.9218332783867975,
    "type": "가격↑OI↓"
   }
  },
- "basis_usd": -358.5899999999965,
- "dvol": 67.69,
- "dvol_chg_24h_pct": 1.2716935966487153,
+ "basis_usd": 7.05000000000291,
+ "dvol": 67.76,
+ "dvol_chg_24h_pct": 1.376421304608022,
  "fear_greed": [
   {
    "value": 12,
@@ -290,66 +290,71 @@
   "errors": []
  },
  "oi_agg": {
-  "ts": 1797703247,
-  "total_btc": 384206.55560677516,
-  "total_usd": 18119177320.34996,
-  "w_funding": 0.0054959229803345075,
+  "ts": 1797704142,
+  "total_btc": 384513.35051810945,
+  "total_usd": 17949982963.42556,
+  "w_funding": 0.006644037449449088,
   "share": [
    [
     "바이낸스",
-    42.56638390132607
+    42.55713820180419
    ],
    [
     "하이퍼리퀴드",
-    12.231624284958269
+    12.232669117111639
    ],
    [
     "OKX",
-    11.231078105528603
+    11.228999898363828
    ],
    [
     "게이트",
-    9.951240457003225
+    9.943868255414248
    ],
    [
     "바이빗",
-    9.89975773141581
+    9.914679125140475
    ],
    [
     "비트겟",
-    9.550496071585883
+    9.51322612094263
    ],
    [
     "데리빗",
-    3.8868355198943307
+    3.9257338652399567
    ],
    [
     "크라켄",
-    0.6825839282878061
+    0.683685415983024
    ]
   ],
   "funding": {
-   "바이낸스": 0.007147989836440266,
-   "바이빗": -0.00823613170215905,
-   "OKX": 0.00661454240621,
-   "비트겟": 0.006,
+   "바이낸스": 0.0077252741760923125,
+   "바이빗": -0.004546323110690771,
+   "OKX": 0.006654526775329999,
+   "비트겟": 0.0068,
    "게이트": 0.01,
-   "하이퍼리퀴드": 0.00577576,
+   "하이퍼리퀴드": 0.00909336,
    "크라켄": null,
    "데리빗": null
   },
   "missing": [],
   "chg": {
-   "1h": null,
+   "1h": {
+    "oi": 0.39589335772480805,
+    "price": -1.0128288831274146,
+    "type": "가격↓OI↑",
+    "n": 8
+   },
    "4h": {
-    "oi": -0.1925533849668204,
-    "price": -0.23099617975179676,
-    "type": "중립",
+    "oi": -0.17465583972670062,
+    "price": -1.1978211274947803,
+    "type": "가격↓OI↓",
     "n": 8
    },
    "24h": {
-    "oi": -1.3788475100958597,
-    "price": 3.383962110076766,
+    "oi": -1.206876081467756,
+    "price": 1.9217442678442387,
     "type": "가격↑OI↓",
     "n": 8
    },
@@ -358,21 +363,21 @@
   "errors": []
  },
  "liquidity": {
-  "ts": 1797703247,
+  "ts": 1797704142,
   "book": {
-   "mid": 47149.5,
-   "bid_05": 3.62,
-   "ask_05": 1.58,
-   "imb_05": 0.393,
-   "bid_1": 6.16,
-   "ask_1": 17.23,
-   "imb_1": -0.474
+   "mid": 46678.0,
+   "bid_05": 49.62,
+   "ask_05": 38.14,
+   "imb_05": 0.131,
+   "bid_1": 59.16,
+   "ask_1": 40.11,
+   "imb_1": 0.192
   },
   "liq": {
    "long_1h": 929340,
    "short_1h": 73159,
    "long_4h": 938534,
-   "short_4h": 196014
+   "short_4h": 195763
   },
   "taker": {
    "buy_4h": 0.432,
@@ -383,13 +388,13 @@
  "direction": {
   "trend": -1,
   "structure": 1,
-  "flow": -1,
-  "flow_votes": -2,
-  "total": -1,
+  "flow": 0,
+  "flow_votes": 0,
+  "total": 0,
   "label": "중립",
   "why": [
    "시장가 매수 43%(-1)",
-   "호가 ±1% 불균형 -0.47(-1)",
+   "호가 ±1% 불균형 +0.19(+1)",
    "청산 4h 롱 $0.9M·숏 $0.2M(+0)",
    "OI 4h 가격↓OI↓(+0)"
   ]
@@ -475,7 +480,7 @@
      "price": 46444
     },
     "slope_per_4h": -84,
-    "now": 45390,
+    "now": 45385,
     "next_run": 45317,
     "next_run_t": 1797715800,
     "status": "돌파됨(12/18 19:00 봉)"
@@ -491,7 +496,7 @@
      "price": 43774
     },
     "slope_per_4h": 120,
-    "now": 44677,
+    "now": 44684,
     "next_run": 44781,
     "next_run_t": 1797715800,
     "status": "유효"
@@ -509,7 +514,7 @@
      "price": 51134
     },
     "slope_per_4h": -215,
-    "now": 37289,
+    "now": 37275,
     "next_run": 37102,
     "next_run_t": 1797715800,
     "status": "돌파됨(12/11 19:00 봉)"
@@ -525,7 +530,7 @@
      "price": 40788
     },
     "slope_per_4h": -274,
-    "now": 16567,
+    "now": 16550,
     "next_run": 16329,
     "next_run_t": 1797715800,
     "status": "유효"
@@ -559,30 +564,16 @@
   },
   "traps": [
    {
-    "type": "위 트랩(불트랩)",
-    "level": 47289,
-    "name": "요약 레벨",
-    "t": 1797667200,
-    "wick_atr": 0.15
-   },
-   {
     "type": "아래 트랩(베어트랩)",
-    "level": 46981,
+    "level": 47080,
     "name": "요약 레벨",
     "t": 1797667200,
-    "wick_atr": 0.16
-   },
-   {
-    "type": "위 트랩(불트랩)",
-    "level": 47289,
-    "name": "요약 레벨",
-    "t": 1797681600,
-    "wick_atr": 0.14
+    "wick_atr": 0.26
    }
   ],
   "obstacles_above": [
    {
-    "price": 47289,
+    "price": 46739,
     "score": 8,
     "grade": "강",
     "pts": {
@@ -595,70 +586,51 @@
     },
     "tests": 10,
     "pierced": true,
-    "reactions": 4,
-    "max_react_atr": 1.46,
+    "reactions": 6,
+    "max_react_atr": 2.83,
     "vol_x": 11.04,
     "note": ""
    },
    {
-    "price": 47435,
-    "score": 5,
-    "grade": "약",
+    "price": 47080,
+    "score": 8,
+    "grade": "강",
     "pts": {
-     "반응": 1,
-     "크기": 1,
-     "두께": 0,
+     "반응": 2,
+     "크기": 2,
+     "두께": 1,
      "TF": 1,
      "거래량": 2,
      "소진": 0
     },
     "tests": 7,
     "pierced": true,
-    "reactions": 1,
-    "max_react_atr": 0.85,
+    "reactions": 3,
+    "max_react_atr": 1.51,
     "vol_x": 11.04,
-    "note": "소진 하향(원래 중)"
+    "note": ""
    },
    {
-    "price": 48211,
-    "score": 8,
-    "grade": "강",
+    "price": 47399,
+    "score": 7,
+    "grade": "약",
     "pts": {
      "반응": 2,
      "크기": 2,
-     "두께": 1,
+     "두께": 0,
      "TF": 1,
      "거래량": 2,
      "소진": 0
     },
-    "tests": 6,
+    "tests": 8,
     "pierced": true,
-    "reactions": 3,
-    "max_react_atr": 3.55,
+    "reactions": 2,
+    "max_react_atr": 1.34,
     "vol_x": 11.04,
-    "note": ""
+    "note": "소진 하향(원래 중)"
    }
   ],
   "obstacles_below": [
-   {
-    "price": 46981,
-    "score": 8,
-    "grade": "강",
-    "pts": {
-     "반응": 2,
-     "크기": 2,
-     "두께": 1,
-     "TF": 1,
-     "거래량": 2,
-     "소진": 0
-    },
-    "tests": 6,
-    "pierced": true,
-    "reactions": 2,
-    "max_react_atr": 2.67,
-    "vol_x": 11.04,
-    "note": ""
-   },
    {
     "price": 46439,
     "score": 8,
@@ -696,6 +668,25 @@
     "max_react_atr": 3.33,
     "vol_x": 11.04,
     "note": ""
+   },
+   {
+    "price": 45567,
+    "score": 9,
+    "grade": "강",
+    "pts": {
+     "반응": 2,
+     "크기": 2,
+     "두께": 1,
+     "TF": 2,
+     "거래량": 2,
+     "소진": 0
+    },
+    "tests": 9,
+    "pierced": true,
+    "reactions": 5,
+    "max_react_atr": 2.88,
+    "vol_x": 11.04,
+    "note": ""
    }
   ],
   "vol_median_4h": 2659.8,
@@ -731,8 +722,8 @@
  },
  "short": {
   "ok": true,
-  "atr1h": 368.61190626929294,
-  "atr1h_pct": 0.7816199839509995,
+  "atr1h": 366.66476341214997,
+  "atr1h_pct": 0.7854464095247796,
   "ema20_1h": 46773.888429080645,
   "rsi1h": 65.5619358992694,
   "hi24": 47437.54,
@@ -742,9 +733,9 @@
    47438
   ],
   "swing_below": [
-   46821,
    45412,
-   44453
+   44453,
+   44257
   ],
   "last_close_t": 1797696000
  },
@@ -792,20 +783,6 @@
  ],
  "news_recent": [
   {
-   "t": 1797556539,
-   "title": "Brazil's Largest Crypto Exchange Resumes Withdrawals After $49 Million Hack",
-   "src": "Yahoo Finance",
-   "score": 4,
-   "theme": null
-  },
-  {
-   "t": 1797600304,
-   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
-   "src": "Decrypt",
-   "score": 4,
-   "theme": null
-  },
-  {
    "t": 1797602810,
    "title": "Fed's Williams: Current outlook implies more rate hikes",
    "src": "Breakingthenews.net",
@@ -846,6 +823,20 @@
    "src": "Al Jazeera",
    "score": 4,
    "theme": "관세"
+  },
+  {
+   "t": 1797703437,
+   "title": "CBO forecast for Fed rate hikes in 2027",
+   "src": "Startup Fortune",
+   "score": 5,
+   "theme": "금리"
+  },
+  {
+   "t": 1797703982,
+   "title": "Bitcoin's 47% Collapse Sets Up a Brutal Math Problem for 2027",
+   "src": "BigGo Finance",
+   "score": 4,
+   "theme": null
   }
  ],
  "news_errors": [
