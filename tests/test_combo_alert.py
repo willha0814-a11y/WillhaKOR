@@ -64,3 +64,18 @@ if __name__ == "__main__":
         if k.startswith("test_"):
             f()
     print("ok")
+
+
+def test_carry_combo_when_absent():
+    existing = {"alerts": [UP, DN, dict(UP, id="flip-old", expires="2026-12-18 08:30"),
+                           {"id": "h3-short-40788", "type": "close_4h_below", "level": 40788}]}
+    new = [{"id": "h3-short-40788", "type": "close_4h_below", "level": 40788}]
+    out = pl.carry_combo(new, existing, ts(19, 12))
+    assert [a["id"] for a in out] == ["h3-short-40788", "flip-up-47000", "flip-dn"]   # 만료된 것은 뺀다
+    mine = [dict(DN, id="flip-new")]
+    assert pl.carry_combo(mine, existing, ts(19, 12)) == mine                        # 새 combo가 있으면 교체
+
+
+if __name__ == "__main__":
+    test_carry_combo_when_absent()
+    print("ok2")

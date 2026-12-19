@@ -331,9 +331,32 @@ def dump_alerts(items, now_s=None, meta=None):
     return "\n".join(L) + "\n"
 
 
+def carry_combo(items, existing, now_s):
+    """새 목록에 판단 전환(combo) 알림이 하나도 없으면 기존 alerts.yaml의 만료 전 combo 알림을 그대로 유지한다.
+    (간이 실행처럼 판단 전환을 만들지 않는 실행이 알림 파일을 다시 써도 감시가 끊기지 않게)"""
+    if not isinstance(items, list) or any(isinstance(a, dict) and a.get("type") == "combo" for a in items):
+        return items
+    ids = {a.get("id") for a in items if isinstance(a, dict)}
+    keep = []
+    for a in (existing or {}).get("alerts") or []:
+        if a.get("type") != "combo" or a.get("id") in ids:
+            continue
+        exp = al.parse_et(a["expires"]) if a.get("expires") else None
+        if exp and exp <= now_s:
+            continue
+        keep.append(a)
+    return items + keep
+
+
 def run_alerts(path):
+    import time
     data = load(path)
     items = data.get("alerts") if isinstance(data, dict) else data
+    try:
+        existing = yaml.safe_load((ROOT / "alerts.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        existing = {}
+    items = carry_combo(items, existing, int(time.time()))
     meta = {k: v for k, v in data.items() if k != "alerts"} if isinstance(data, dict) else {}
     errs = validate_alerts(items) + validate_meta(meta)
     if errs:
