@@ -93,6 +93,12 @@ def evaluate(rules, ctx, state, now_s, cooldown_h):
         if last and now_s - last < cooldown_h * 3600:
             continue
         state["fired"][rid] = now_s
+        if typ == "combo":   # 판단 전환 발동 기록(채점용, monitor/fliplog.py)
+            d = 1 if str(rid).startswith("flip-up") else -1 if str(rid).startswith("flip-dn") else 0
+            vals = {c.get("m"): combo_value(c.get("m"), ctx) for c in r.get("conds") or []}
+            state.setdefault("flip_hits", []).append({"id": rid, "t": now_s, "price": ctx.get("price"),
+                                                      "atr": ctx.get("atr4"), "dir": d, "vals": vals})
+            state["flip_hits"] = state["flip_hits"][-300:]
         if r.get("once", True):
             state["done"].append(rid)
         fired.append(format_alert(r, ctx))
