@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+from . import alerts as al
 from . import calc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -163,11 +164,11 @@ def fmt_h3(o, price=None):
 
 # ---------------- alerts ----------------
 
-TYPES = {"close_4h_above", "close_4h_below", "price_above", "price_below", "funding_above", "funding_below"}
+TYPES = {"close_4h_above", "close_4h_below", "price_above", "price_below", "funding_above", "funding_below", "combo"}
 PLAN_KEYS = {"scenario", "side", "order", "entry", "sl", "tp1", "tp2", "qty", "margin", "risk", "rr",
              "app", "invalid", "chase", "as_of", "note", "leverage"}
 SIDES = ("롱", "숏")  # 알림 상위 side: 진입 방향(plan 없는 재평가 알림도 제목에 방향 표시)
-KINDS = {"진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고", "단기"}
+KINDS = {"판단 전환", "진입 검토", "보유 정리", "보유 관리", "재평가", "H3 신호", "시장 경고", "단기"}
 HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (손으로 고쳐도 됨)
 # type: close_4h_above / close_4h_below (4H 종가 기준) · price_above / price_below (15분 안에 감지)
 #       funding_above / funding_below (Deribit 펀딩 %/8h)
@@ -179,6 +180,9 @@ HEADER = """# 알림 목록 — Claude 분석이 monitor.plan alerts로 작성 (
 # 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
+# combo: 판단 전환 알림 — conds(모두 충족) [{m: close_4h/price/oi_agg_1h/oi_agg_4h/oi_agg_24h/cb_prem/cb_prem_raw/cme_ann/funding,
+#        op: above/below, v: 숫자}] · close_4h가 있으면 새 4H 마감 때만 판단 · level은 기준 가격(표시용)
+# expires: (선택, 모든 알림) "YYYY-MM-DD HH:MM"(ET) 이 시각이 지나면 알림 없이 자동 만료
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
@@ -221,6 +225,19 @@ def validate_alerts(items):
             errs.append(f"{tag}: side는 {'/'.join(SIDES)} 중 하나")
         if a.get("kind") and a["kind"] not in KINDS:
             errs.append(f"{tag}: kind는 {sorted(KINDS)} 중 하나")
+        if "expires" in a and al.parse_et(a["expires"]) is None:
+            errs.append(f"{tag}: expires는 'YYYY-MM-DD HH:MM'(ET)")
+        if a.get("type") == "combo":
+            cs = a.get("conds")
+            if not isinstance(cs, list) or not cs:
+                errs.append(f"{tag}: combo는 conds 목록 필요")
+            else:
+                for c in cs:
+                    if not isinstance(c, dict) or c.get("m") not in al.COMBO_METRICS or c.get("op") not in ("above", "below") \
+                            or not isinstance(c.get("v"), (int, float)) or isinstance(c.get("v"), bool):
+                        errs.append(f"{tag}: conds 항목 오류 {c}")
+        elif "conds" in a:
+            errs.append(f"{tag}: conds는 combo에만")
         extra = set(a.get("plan") or {}) - PLAN_KEYS
         if extra:
             errs.append(f"{tag}: plan에 모르는 항목 {sorted(extra)}")
@@ -298,6 +315,10 @@ def dump_alerts(items, now_s=None, meta=None):
                 L.append(f"    {k}: {q(a[k])}")
         if a.get("note"):
             L.append(f"    note: {q(a['note'])}")
+        if a.get("conds"):
+            L.append(f"    conds: {json.dumps(a['conds'], ensure_ascii=False)}")
+        if a.get("expires"):
+            L.append(f"    expires: {q(a['expires'])}")
         L.append(f"    once: {q(a.get('once', True))}")
         if "preview" in a:
             L.append(f"    preview: {q(a['preview'])}")

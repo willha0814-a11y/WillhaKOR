@@ -9,12 +9,15 @@
 # 상위 항목(선택): s3_block = S3 신호를 보내지 않을 사유(예: "스윙 보유 중") · bedtime_note = 22시 취침 전 점검에 붙일 메모
 #   (공개 저장소이므로 자본·달러 금액은 쓰지 않는다)
 # trail: (선택) 보유 추세 포지션 {label, side, entry_time(ET), sl, mult} → 4H 마감마다 새 트레일링 SL 알림
+# combo: 판단 전환 알림 — conds(모두 충족) [{m: close_4h/price/oi_agg_1h/oi_agg_4h/oi_agg_24h/cb_prem/cb_prem_raw/cme_ann/funding,
+#        op: above/below, v: 숫자}] · close_4h가 있으면 새 4H 마감 때만 판단 · level은 기준 가격(표시용)
+# expires: (선택, 모든 알림) "YYYY-MM-DD HH:MM"(ET) 이 시각이 지나면 알림 없이 자동 만료
 # preview: (선택) true/false — 4H 확정 전 30분봉 예고 여부. 없으면 보유 정리·진입 검토(탐색 제외)·H3(섀도 제외)만 예고
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797644567            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/18 20:42"
+generated_ts: 1797645658            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/18 21:00"
 bedtime_note: "재량 롱 잔여 0.01909 보유 · 50% 익절 47,161 · SL 재설정 확인 · TP 48,100 검토 · H3 숏 40.8k"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-44165-b"
@@ -68,4 +71,24 @@ alerts:
     side: "롱"
     situation: "재량 롱 잔여 TP 후보 48,100 도달(48.1~48.3k 묶음 앞)"
     action: "앱 TP 체결 확인 · 미체결이면 익절 검토 · 체결가 기록"
+    once: true
+  - id: "flip-up-47000"
+    type: combo
+    level: 47000
+    kind: "판단 전환"
+    side: "롱"
+    situation: "4H 종가 47,000 돌파 + 합산 OI 4h +1% 이상 증가 → 숏 커버링 반등이 신규 롱 추세로 바뀜"
+    action: "판단 전환: 반등 연장 가능성 ↑ · 보유 롱 SL 이익 쪽 유지·TP 48,100 유지 검토 · 다음 분석에서 확인"
+    conds: [{"m": "close_4h", "op": "above", "v": 47000}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
+    expires: "2026-12-21 08:30"
+    once: true
+  - id: "flip-dn-exhaust"
+    type: combo
+    level: 46000
+    kind: "판단 전환"
+    side: "롱"
+    situation: "코인베이스 프리미엄 음전환(보정 −0.05% 이하·보정 전도 음수) + 합산 OI 4h −0.3% 이하 → 현물 매수 이탈·반등 소진"
+    action: "판단 전환: 반등 소진 신호 · 보유 롱 SL 확인·익절 검토 · 다음 분석에서 확인"
+    conds: [{"m": "cb_prem", "op": "below", "v": -0.05}, {"m": "cb_prem_raw", "op": "below", "v": 0}, {"m": "oi_agg_4h", "op": "below", "v": -0.3}]
+    expires: "2026-12-21 08:30"
     once: true

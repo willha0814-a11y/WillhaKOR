@@ -1,7 +1,58 @@
 """알림 조건 평가와 텔레그램 전송."""
+import json
 import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import requests
+
+ET = ZoneInfo("America/New_York")
+# combo(판단 전환) 알림 지표: ctx 키와 표시 이름·단위
+COMBO_METRICS = {
+    "close_4h": ("4H 종가", ""), "price": ("현재가", ""),
+    "oi_agg_1h": ("합산 OI 1h", "%"), "oi_agg_4h": ("합산 OI 4h", "%"), "oi_agg_24h": ("합산 OI 24h", "%"),
+    "cb_prem": ("CB 프리미엄(보정)", "%"), "cb_prem_raw": ("CB 프리미엄(보정 전)", "%"),
+    "cme_ann": ("CME 베이시스 연", "%"), "funding": ("펀딩", "%"),
+}
+
+
+def parse_et(s):
+    """'YYYY-MM-DD HH:MM'(ET) → epoch 초. 형식이 틀리면 None."""
+    try:
+        return int(datetime.strptime(str(s), "%Y-%m-%d %H:%M").replace(tzinfo=ET).timestamp())
+    except ValueError:
+        return None
+
+
+def combo_value(m, ctx):
+    if m == "close_4h":
+        l4 = ctx.get("last_closed_4h")
+        return l4["c"] if l4 else None
+    return ctx.get(m)
+
+
+def combo_hit(conds, ctx, new4):
+    """conds 모두 충족이면 True. 4H 종가 조건이 있으면 새 4H 마감 때만 판단, 값이 없으면 False."""
+    if any(c.get("m") == "close_4h" for c in conds) and not new4:
+        return False
+    for c in conds:
+        v = combo_value(c.get("m"), ctx)
+        if v is None:
+            return False
+        if not (v > c["v"] if c.get("op") == "above" else v < c["v"]):
+            return False
+    return True
+
+
+def combo_lines(conds, ctx):
+    out = []
+    for c in conds:
+        name, unit = COMBO_METRICS.get(c.get("m"), (c.get("m"), ""))
+        v = combo_value(c.get("m"), ctx)
+        if v is None:
+            continue
+        out.append(f"{name} {v:+.2f}{unit}" if unit else f"{name} {v:,.0f}")
+    return ("확인값: " + " · ".join(out)) if out else ""
 
 
 def evaluate(rules, ctx, state, now_s, cooldown_h):
@@ -13,6 +64,10 @@ def evaluate(rules, ctx, state, now_s, cooldown_h):
             continue
         typ, lvl = r.get("type"), r.get("level")
         hit = False
+        exp = parse_et(r["expires"]) if r.get("expires") else None
+        if exp and now_s >= exp:   # 자동 만료: 알림 없이 종료
+            state["done"].append(rid)
+            continue
         last4 = ctx.get("last_closed_4h")
         if "last_4h_t_seen" in state:
             new4 = last4 is not None and last4["t"] != state["last_4h_t_seen"]
@@ -30,6 +85,8 @@ def evaluate(rules, ctx, state, now_s, cooldown_h):
             hit = ctx["funding"] <= lvl
         elif typ == "funding_above" and ctx.get("funding") is not None:
             hit = ctx["funding"] >= lvl
+        elif typ == "combo":
+            hit = combo_hit(r.get("conds") or [], ctx, new4)
         if not hit:
             continue
         last = state.setdefault("fired", {}).get(rid)
@@ -46,6 +103,7 @@ TYPE_KO = {
     "close_4h_above": "4H 종가 {lv} 위 마감", "close_4h_below": "4H 종가 {lv} 아래 마감",
     "price_above": "{lv} 도달(상향)", "price_below": "{lv} 도달(하향)",
     "funding_above": "펀딩 {lv}%/8h 이상", "funding_below": "펀딩 {lv}%/8h 이하",
+    "combo": "판단 전환 조건 충족(기준 {lv})",
 }
 
 
@@ -80,7 +138,7 @@ def context_lines(ctx):
     return L
 
 
-KIND_ICON = {"진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠",
+KIND_ICON = {"판단 전환": "🔄", "진입 검토": "🟢", "보유 정리": "🔴", "보유 관리": "🔴", "재평가": "🟡", "H3 신호": "⚡", "시장 경고": "⚠",
              "단기": "🔵"}
 LEVERAGE = 5
 
@@ -140,6 +198,10 @@ def format_alert(r, ctx):
     situation = r.get("situation") or TYPE_KO.get(typ, typ).format(lv=lv)
     action = r.get("action") or r.get("note") or plan.get("order") or "다음 분석 확인"
     L = [f"{KIND_ICON[kind]} {kind} | {title}", f"상황: {situation}", f"할 일: {action}"]
+    if typ == "combo":
+        cl = combo_lines(r.get("conds") or [], ctx)
+        if cl:
+            L.append(cl)
     L += order_lines(plan)
     if plan.get("chase") and kind in ("진입 검토", "H3 신호", "단기"):
         L.append(f"추격 금지: {plan['chase']}")

@@ -295,6 +295,13 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         "last4_et": et(done4[-1]["t"]) + " 시작" if done4 else "",
         "atr4": atr4, "alerts_generated_ts": alerts_doc.get("generated_ts"),
     }
+    # 판단 전환(combo) 알림용: 합산 OI 변화(BTC 수량 기준)·코인베이스 프리미엄·CME 베이시스
+    for h in ("1h", "4h", "24h"):
+        ctx[f"oi_agg_{h}"] = (((oi_block or {}).get("chg") or {}).get(h) or {}).get("oi")
+    xm = (flows or {}).get("xmkt") or {}
+    ctx["cb_prem"] = (xm.get("premium") or {}).get("adj_pct")
+    ctx["cb_prem_raw"] = (xm.get("premium") or {}).get("raw_pct")
+    ctx["cme_ann"] = None if (xm.get("cme") or {}).get("stale") else (xm.get("cme") or {}).get("ann_pct")
     closed15 = [c["c"] for c in c15 if c["t"] + 900 <= now_s]
     ctx["rsi15"] = ind.rsi(closed15) if len(closed15) > 15 else None
     closed1h = [c["c"] for c in c1h if c["t"] + 3600 <= now_s]
