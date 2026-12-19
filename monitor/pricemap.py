@@ -191,14 +191,63 @@ def main(argv=None):
     ap.add_argument("out")
     ap.add_argument("--pos", help='보유·계획 포지션 JSON {"side","entry","sl","tp","label"}')
     ap.add_argument("--bars", type=int, default=30)
+    ap.add_argument("--simple", action="store_true", help="단순형(종가 선·라벨 1줄, 초안)")
     a = ap.parse_args(argv)
     s = json.loads((ROOT / "output/summary.json").read_text(encoding="utf-8"))
     b4 = json.loads((ROOT / "output/bars_4h.json").read_text(encoding="utf-8"))
     b1p = ROOT / "output/bars_1h.json"
     b1 = json.loads(b1p.read_text(encoding="utf-8")) if b1p.exists() else []
     d = build(s, b4, b1, json.loads(a.pos) if a.pos else None, a.bars)
-    print(render(d, a.out))
+    print((render_simple if a.simple else render)(d, a.out))
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def render_simple(d, out):
+    """단순형 초안: 4H 종가 선 하나 + 장애물 띠(라벨 1줄) + 현재가 + 보유 SL·TP."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    for f in ("Noto Sans CJK KR", "Noto Sans CJK JP"):
+        if any(f in x.name for x in font_manager.fontManager.ttflist):
+            plt.rcParams["font.family"] = f
+            break
+    bars, px, atr = d["bars"], d["price"], d["atr"]
+    fig, ax = plt.subplots(figsize=(6.4, 6.4), dpi=150)
+    fig.subplots_adjust(left=0.04, right=0.62, top=0.92, bottom=0.04)
+    p = d.get("pos") or {}
+    ys = [b["c"] for b in bars] + [x["low"] for x in d["bands"]] + [x["high"] for x in d["bands"]] \
+        + [v for v in (p.get("sl"), p.get("tp")) if v]
+    ax.set_ylim(min(ys) - 0.3 * atr, max(ys) + 0.3 * atr)
+    nx = len(bars)
+    ax.set_xlim(-0.5, nx - 0.5)
+    for b in d["bands"]:
+        col = "#d1495b" if b["side"] == "위" else "#2a9d8f"
+        lo, hi = b["low"], b["high"]
+        if hi - lo < 0.08 * atr:
+            lo, hi = b["price"] - 0.04 * atr, b["price"] + 0.04 * atr
+        strong = b["grade"] == "강"
+        ax.axhspan(lo, hi, color=col, alpha=0.5 if strong else 0.2, lw=0)
+        g = f"{b['grade']}{b['score']}" if b["grade"] else ""
+        ax.annotate(f"{k(b['price'])}  {g}  {b['dist']:+.1f}", xy=(1.0, b["price"]), xycoords=("axes fraction", "data"),
+                    xytext=(8, 0), textcoords="offset points", va="center", fontsize=11, color=col,
+                    fontweight="bold" if strong else "normal", annotation_clip=False)
+    ax.plot(range(nx), [b["c"] for b in bars], color="#333", lw=1.8)
+    ax.axhline(px, color="#1f4fd1", lw=2)
+    ax.text(0.2, px, f"현재 {px:,.0f}", va="center", fontsize=12, fontweight="bold", color="white", zorder=6,
+            bbox=dict(boxstyle="round,pad=0.3", fc="#1f4fd1", ec="none"))
+    for key, col, name in (("sl", "#f08c00", "SL"), ("tp", "#7b2cbf", "TP")):
+        if p.get(key):
+            ax.axhline(p[key], color=col, lw=1.5, ls="--")
+            ax.text(0.2, p[key], f"{name} {p[key]:,.0f}", fontsize=10, color=col, va="bottom", fontweight="bold")
+    for s in ("top", "right", "left", "bottom"):
+        ax.spines[s].set_visible(False)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title(f"BTC 가격 지도 · {d['title'].split('·')[1].strip()}   (숫자 = 강도 · 거리 ATR)", fontsize=11, loc="left")
+    fig.savefig(out)
+    plt.close(fig)
+    return out

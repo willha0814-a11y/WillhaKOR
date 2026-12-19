@@ -37,6 +37,9 @@ def test_render_png():
         out = Path(td) / "m.png"
         pm.render(pm.build(S, B4, B1, {"entry": 44165, "sl": 44164, "tp": 48100}), out)
         assert out.stat().st_size > 10000
+        out2 = Path(td) / "s.png"
+        pm.render_simple(pm.build(S, B4, B1, {"entry": 44165, "sl": 44164, "tp": 48100}), out2)
+        assert out2.stat().st_size > 10000
 
 
 if __name__ == "__main__":
