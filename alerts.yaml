@@ -13,9 +13,9 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797643783            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/18 20:29"
-bedtime_note: "재량 롱 44,165 보유(분할 없음) · SL 44,164 · TP 확인 필요 · 대기 H3 숏 40.8k"
+generated_ts: 1797643945            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/18 20:32"
+bedtime_note: "재량 롱 44,165 보유 · SL 44,164(이익 쪽 45,150 검토) · 앱 TP 확인 · 밤사이 이벤트 없음 · H3 숏 대기 40.8k"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-44165-b"
   label: "[재량-역방향] 44.16k 롱(SL 본전)"
@@ -31,27 +31,27 @@ alerts:
     kind: "H3 신호"
     side: "숏"
     situation: "4H 종가가 20일 최저가 40,788 이탈 시"
-    action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입)"
+    action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입) · 재량 롱 보유 중이면 먼저 청산"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 숏"
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 40788
-      sl: 43012
-      qty: 0.0341
-      margin: 278
+      sl: 42963
+      qty: 0.0349
+      margin: 285
       risk: 79
       invalid: "4H 마감 후 4시간 경과"
-      chase: "39,676 아래면 진입 금지"
-      as_of: "12/18 16:35"
-  - id: "disc-long-near-44500"
+      chase: "39,700 아래면 진입 금지"
+      as_of: "12/18 20:35"
+  - id: "disc-long-near-44490"
     type: price_below
-    level: 44500
+    level: 44490
     kind: "보유 관리"
     side: "롱"
-    situation: "재량 롱 SL 44,164(본전) 0.3×ATR 근접 44,500 이하"
-    action: "SL 44,164 유지 · 미루기 금지"
+    situation: "재량 롱 SL 44,164(본전) 0.3×ATR 근접 44,490 이하"
+    action: "SL 유지 · 미루기 금지"
     once: true
   - id: "disc-long-sl-44164"
     type: price_below
@@ -60,4 +60,12 @@ alerts:
     side: "롱"
     situation: "재량 롱(44,165) 본전 SL 44,164 도달"
     action: "SL 체결 확인 · 같은 레벨 롱 재진입 금지(오늘) · 체결가 기록"
+    once: true
+  - id: "disc-long-tp-46750"
+    type: price_above
+    level: 46750
+    kind: "보유 관리"
+    side: "롱"
+    situation: "재량 롱 TP 후보 46,750 도달(47.0k 묶음 46,800 앞)"
+    action: "앱 TP 체결 확인 · 미체결이면 익절 검토 · 체결가 기록"
     once: true
