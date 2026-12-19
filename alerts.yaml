@@ -13,9 +13,17 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797629582            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/18 16:33"
-bedtime_note: "재량 롱 44,165 보유 · SL 본전 44,165 확인 · TP2 46,169 · 대기 H3 숏 40.8k"
+generated_ts: 1797643783            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/18 20:29"
+bedtime_note: "재량 롱 44,165 보유(분할 없음) · SL 44,164 · TP 확인 필요 · 대기 H3 숏 40.8k"
+position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
+  id: "disc-long-44165-b"
+  label: "[재량-역방향] 44.16k 롱(SL 본전)"
+  side: "롱"
+  entry: 44165
+  sl: 44164
+  qty: 0.03817
+  leverage: 5
 alerts:
   - id: "h3-short-40788"
     type: close_4h_below
@@ -42,22 +50,14 @@ alerts:
     level: 44500
     kind: "보유 관리"
     side: "롱"
-    situation: "재량 롱 SL(본전 44,165 이동 시) 0.3×ATR 근접 44,500 이하"
-    action: "SL 유지 · 미루기 금지 · 남은 수량 SL이 44,165인지 확인"
+    situation: "재량 롱 SL 44,164(본전) 0.3×ATR 근접 44,500 이하"
+    action: "SL 44,164 유지 · 미루기 금지"
     once: true
-  - id: "disc-long-tp2-46169"
-    type: price_above
-    level: 46169
-    kind: "보유 관리"
-    side: "롱"
-    situation: "재량 롱 TP2 46,169 도달(46.1k 강8 묶음 바로 위)"
-    action: "남은 수량 익절 확인 · 체결가 기록"
-    once: true
-  - id: "disc-long-sl-43745"
+  - id: "disc-long-sl-44164"
     type: price_below
-    level: 43745
+    level: 44164
     kind: "보유 정리"
     side: "롱"
-    situation: "재량 롱(44,165) SL 43,745 도달"
-    action: "SL 체결 확인(진입가로 옮겼으면 44,165) · 같은 레벨 롱 재진입 금지(오늘) · 체결가 기록"
+    situation: "재량 롱(44,165) 본전 SL 44,164 도달"
+    action: "SL 체결 확인 · 같은 레벨 롱 재진입 금지(오늘) · 체결가 기록"
     once: true
