@@ -16,25 +16,41 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797773529            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/20 08:32"
-bedtime_note: "재량 롱 잔여 0.01909 · SL 45,185 · TP 관찰 48,100 · 밤사이 이벤트 없음(12/23 PCE)"
+generated_ts: 1797787884            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/20 12:31"
+bedtime_note: "재량 롱 잔여 0.01909 · SL 44,165(본전) · TP 관찰 48,100 · 이벤트 12/23 PCE"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-44165-b"
-  label: "[재량-역방향] 44.16k 롱 잔여 50%(SL 45,185)"
+  label: "[재량-역방향] 44.16k 롱 잔여 50%(SL 44,165)"
   side: "롱"
   entry: 44165
-  sl: 45185
+  sl: 44165
   qty: 0.01909
   leverage: 5
 alerts:
+  - id: "plan-P-1217-2150-L-sl"
+    type: price_below
+    level: 44439
+    kind: "보유 관리"
+    side: "롱"
+    situation: "#9 재량 롱 SL 44,165 0.3×ATR 근접 44,439 이하"
+    action: "SL 유지 · 미루기 금지 · 손실 쪽 이동 금지"
+    once: true
+  - id: "disc-long-sl-44165"
+    type: price_below
+    level: 44165
+    kind: "보유 정리"
+    side: "롱"
+    situation: "재량 롱(44,165) SL 44,165(본전) 도달"
+    action: "SL 체결 확인 · 체결가 기록 · 달력 '청산' 기록"
+    once: true
   - id: "h3-short-40788"
     type: close_4h_below
     level: 40788
     kind: "H3 신호"
     side: "숏"
     situation: "4H 종가가 20일 최저가 40,788 이탈 시"
-    action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입 · 한국 체류 중은 확인 즉시) · 재량 롱 보유 중이면 먼저 청산"
+    action: "신호 후 4시간 안에 시장가 진입 검토(밤 신호는 08:30 분석에서 추격 한계 안이면 진입 · 한국 체류 중은 확인 즉시) · 재량 롱 보유 중이면 먼저 청산 · 쿨다운 중이면 위험 절반(수량 0.0219)"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 숏"
@@ -42,28 +58,12 @@ alerts:
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 40788
       sl: 42524
-      qty: 0.0439
-      margin: 358
-      risk: 80
+      qty: 0.0219
+      margin: 179
+      risk: 40
       invalid: "4H 마감 후 4시간 경과"
       chase: "39,920 아래면 진입 금지"
-      as_of: "12/20 08:30"
-  - id: "plan-P-1217-2150-L-sl"
-    type: price_below
-    level: 45445
-    kind: "보유 관리"
-    side: "롱"
-    situation: "#9 재량 롱 SL 45,185 0.3×ATR 근접 45,445 이하"
-    action: "SL 유지 · 미루기 금지"
-    once: true
-  - id: "disc-long-sl-45185"
-    type: price_below
-    level: 45185
-    kind: "보유 정리"
-    side: "롱"
-    situation: "재량 롱(44,165) SL 45,185 도달"
-    action: "SL 체결 확인 · 같은 레벨 롱 재진입 금지(오늘) · 체결가 기록 · 달력 '청산' 기록"
-    once: true
+      as_of: "12/20 12:30"
   - id: "plan-P-1217-2150-L-tp"
     type: price_above
     level: 48100
