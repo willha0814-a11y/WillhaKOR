@@ -16,7 +16,7 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797975120            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_ts: 1797975144            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
 generated_et: "12/22 16:32"
 bedtime_note: "재량 롱 합산 0.03307(평균 45,303) · SL 44,666 · 관찰 48,100·48,654 · 12/23 08:30 ET PCE·GDP"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
@@ -80,14 +80,14 @@ alerts:
     situation: "#12 재량 롱 관찰 가격 48,654 도달"
     action: "관찰 · 익절 검토 — 부분 청산하면 남은 수량 SL 재설정 후 달력 '익절 · 청산' 기록"
     once: true
-  - id: "flip-up-47530"
+  - id: "flip-up-48150"
     type: combo
-    level: 47530
+    level: 48150
     kind: "판단 전환"
     side: "롱"
-    situation: "4H 종가 47,530 돌파(47.42k 강9 돌파) + 코인베이스 프리미엄 +0.05% 이상(보정 전도 +) → 숏 커버링 반등이 미국 현물 매수로 이어짐"
+    situation: "4H 종가 48,150 돌파(48.06k 강8 돌파) + 코인베이스 프리미엄 +0.05% 이상(보정 전도 +) → 숏 커버링 반등이 미국 현물 매수로 이어짐"
     action: "판단 전환: 반등 지속 · 보유 롱 관찰 연장 · 다음 분석에서 확인"
-    conds: [{"m": "close_4h", "op": "above", "v": 47530}, {"m": "cb_prem", "op": "above", "v": 0.05}, {"m": "cb_prem_raw", "op": "above", "v": 0}]
+    conds: [{"m": "close_4h", "op": "above", "v": 48150}, {"m": "cb_prem", "op": "above", "v": 0.05}, {"m": "cb_prem_raw", "op": "above", "v": 0}]
     expires: "2026-12-23 08:30"
     once: true
   - id: "flip-dn-46440"
