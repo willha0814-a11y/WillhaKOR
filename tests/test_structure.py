@@ -72,6 +72,16 @@ def test_verify_not_reached():
     assert r["status"] == "진입가 미도달" and r["closest_atr"] == 1.5
 
 
+def test_verify_entry_without_closed_bar():
+    """진입 시각 이후 마감된 1H 봉이 없으면 예외 없이 표시하고 다음 행을 계속 처리한다."""
+    b = [bar(i * H, 100, 101, 99.5, 100) for i in range(5)]
+    rows = [{"id": 1, "side": "롱", "entry": 100, "sl": 98, "since": 5 * H, "entry_t": 5 * H},
+            {"id": 2, "side": "롱", "entry": 100, "sl": 98, "since": 0}]
+    r = stc.verify_rows(rows, b, 1.0)
+    assert r[0]["status"] == "진입 후 마감 봉 없음" and r[0]["Q"] is None
+    assert r[1]["Q"] == 1.0
+
+
 def test_next_run_ts_slots():
     from datetime import datetime
     t = int(datetime(2026, 12, 5, 21, 0, tzinfo=stc.ET).timestamp())

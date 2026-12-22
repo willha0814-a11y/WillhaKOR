@@ -403,6 +403,11 @@ def verify_rows(rows, bars1h, atr_default):
             start = hit["t"]
         after = [b for b in bars1h if b["t"] >= start]
         res["entry_t"] = start
+        if not after:                      # 진입 직후: 마감된 1H 봉이 아직 없음
+            res.update({"Q": None, "R": None, "events": {}, "first": None,
+                        "status": "진입 후 마감 봉 없음", "bars_after": 0})
+            out.append(res)
+            continue
         fav = max(((b["h"] - e) if s > 0 else (e - b["l"])) for b in after)
         adv = max(((e - b["l"]) if s > 0 else (b["h"] - e)) for b in after)
         res["Q"] = round(max(fav, 0) / atr, 1)
