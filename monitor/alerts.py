@@ -60,11 +60,17 @@ def evaluate(rules, ctx, state, now_s, cooldown_h):
     fired = []
     for r in rules or []:
         rid = r.get("id")
-        if not rid or rid in state.setdefault("done", []):
+        if not rid:
             continue
+        exp = parse_et(r["expires"]) if r.get("expires") else None
+        if rid in state.setdefault("done", []):
+            # 울린 적 없이 만료만 됐던 id를 만료를 연장해 다시 등록하면 감시를 재개한다
+            if exp and now_s < exp and rid not in state.get("fired", {}):
+                state["done"].remove(rid)
+            else:
+                continue
         typ, lvl = r.get("type"), r.get("level")
         hit = False
-        exp = parse_et(r["expires"]) if r.get("expires") else None
         if exp and now_s >= exp:   # 자동 만료: 알림 없이 종료
             state["done"].append(rid)
             continue

@@ -48,6 +48,16 @@ def test_expires_silently():
     assert "flip-up-47000" in st["done"]
 
 
+def test_reregister_after_expiry_resumes():
+    st = {"last_4h_t_seen": 0}
+    al.evaluate([UP], ctx(47100, 1.2), st, ts(21, 9), 4)                        # 울리지 않고 만료
+    ext = dict(UP, expires="2026-12-22 08:30")
+    st["last_4h_t_seen"] = 0
+    assert len(al.evaluate([ext], ctx(47100, 1.2), st, ts(21, 10), 4)) == 1     # 만료 연장 → 감시 재개
+    st["last_4h_t_seen"] = 0
+    assert al.evaluate([ext], ctx(47100, 1.2), st, ts(21, 20), 4) == []         # 이미 울린 id는 다시 울리지 않음
+
+
 def test_validate_and_dump_roundtrip():
     import yaml
     assert pl.validate_alerts([UP, DN]) == []
