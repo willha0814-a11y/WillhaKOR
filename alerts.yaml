@@ -16,8 +16,8 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1797989509            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/22 20:31"
+generated_ts: 1797995094            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/22 22:04"
 bedtime_note: "재량 롱 합산 0.03307(평균 45,303) · SL 44,666 · 12/23 08:30 ET(22:30 KST) PCE·GDP"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-45303-c"
@@ -66,9 +66,9 @@ alerts:
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 40788
       sl: 43026
-      qty: 0.0344
-      margin: 281
-      risk: 80
+      qty: 0.043
+      margin: 351
+      risk: 100
       invalid: "4H 마감 후 4시간 경과"
       chase: "39,669 아래면 진입 금지"
       as_of: "12/22 20:30"
