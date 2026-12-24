@@ -90,6 +90,18 @@ def test_cme_spot_time_match():
         xm._get = orig
 
 
+def test_mark_frozen():
+    mk = lambda fut, spot, stale=False: {"cme": {"symbol": "BTCF27", "fut": fut, "spot": spot, "stale": stale}}  # noqa: E731
+    for cur, prev, want in ((mk(49810, 48417), mk(49810, 48795), True),         # 12/24 조기 폐장 실제 값
+                            (mk(49810, 48417), mk(49810, 48420, True), True),   # 정지 유지
+                            (mk(49810, 48417), mk(49810, 48420), False),        # 현물도 안 움직임
+                            (mk(48600, 48417), mk(49810, 48795, True), False)): # 가격이 바뀌면 해제
+        xm.mark_frozen(cur, prev)
+        assert cur["cme"]["stale"] is want
+    xm.mark_frozen(None, None)
+    xm.mark_frozen({}, mk(1, 1))
+
+
 def test_partial_failure():
     orig = xm._get
     xm._get = lambda url, params=None, tries=2: (_ for _ in ()).throw(RuntimeError("down"))
@@ -108,5 +120,6 @@ if __name__ == "__main__":
     test_basis_change()
     test_collect_render()
     test_cme_spot_time_match()
+    test_mark_frozen()
     test_partial_failure()
     print("ok")

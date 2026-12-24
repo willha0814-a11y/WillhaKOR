@@ -178,6 +178,8 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
     if hasattr(fetcher, "flows") and now_s - flows.get("ts", 0) >= cfg.get("flows_every_minutes", 60) * 60 - 120:
         try:
             new = fetcher.flows(now_s)
+            from . import xmarket
+            xmarket.mark_frozen(new.get("xmkt"), flows.get("xmkt"))
             for k in ("etf", "exch", "okx"):  # 실패한 항목은 직전 값 유지(기준 시각으로 구분)
                 if k not in new and k in flows:
                     new[k] = flows[k]
