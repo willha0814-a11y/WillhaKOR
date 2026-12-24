@@ -16,41 +16,42 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1798119107            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/24 08:31"
-bedtime_note: "재량 롱 합산 0.03307(평균 45,303) · SL 44,666 · 금 03시 대형 옵션 만기 · 성탄 연휴 저유동성"
+generated_ts: 1798130476            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/24 11:41"
+bedtime_note: "재량 롱(평균 45,303) · SL 45,890 · TP2 52,825 · 금 03시 대형 옵션 만기 · 성탄 연휴 저유동성"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-45303-c"
-  label: "[재량-역방향] #9·#12 롱 합산 평균 45.30k(SL 44,666)"
+  label: "[재량-역방향] #9·#12 롱 합산 평균 45.30k(SL 45,890)"
   side: "롱"
   entry: 45303
-  sl: 44666
+  sl: 45890
+  tp2: 52825
   qty: 0.03307
   leverage: 5
 alerts:
-  - id: "plan-P-1222-1559-L-sl"
+  - id: "plan-P-1222-1559-L-sl-45890"
     type: price_below
-    level: 44945
+    level: 46185
     kind: "보유 관리"
     side: "롱"
-    situation: "#9·#12 재량 롱 합산 SL 44,666 0.3×ATR 근접 44,945 이하"
+    situation: "#9·#12 재량 롱 SL 45,890 0.3×ATR 근접 46,185 이하"
     action: "SL 유지 · 미루기 금지 · 손실 쪽 이동 금지"
     once: true
-  - id: "disc-long-sl-44666"
+  - id: "disc-long-sl-45890"
     type: price_below
-    level: 44666
+    level: 45890
     kind: "보유 정리"
     side: "롱"
-    situation: "#9·#12 재량 롱 합산(평균 45,303) SL 44,666 도달"
+    situation: "#9·#12 재량 롱(평균 45,303) SL 45,890 도달"
     action: "SL 전량 체결 확인 · 체결가 기록 · 달력 '청산' 기록"
     once: true
-  - id: "disc-long-watch-49250"
+  - id: "plan-P-1222-1559-L-tp-52530"
     type: price_above
-    level: 49250
+    level: 52530
     kind: "보유 관리"
     side: "롱"
-    situation: "관찰 가격 49,250 도달(4H 저항 추세선 49,287·12/22 고점 49,500 바로 앞)"
-    action: "관찰 · 익절 검토 — 부분 청산하면 남은 수량 SL 재설정 후 달력 '익절 · 청산' 기록"
+    situation: "TP2 52,825 0.3×ATR 앞 52,530 도달(20일 고점 52,750 바로 앞)"
+    action: "관찰 · 익절 검토 — 청산하면 달력 '익절 · 청산' 기록"
     once: true
   - id: "h3-short-40788"
     type: close_4h_below
@@ -72,23 +73,13 @@ alerts:
       invalid: "4H 마감 후 4시간 경과"
       chase: "39,860 아래면 진입 금지"
       as_of: "12/24 08:30"
-  - id: "flip-up-48850"
-    type: combo
-    level: 48850
-    kind: "판단 전환"
-    side: "롱"
-    situation: "4H 종가 48,850 돌파(48.77k 강9 상단) + 코인베이스 프리미엄 +0.05% 이상(보정 전도 +) → 저항 돌파에 미국 현물 매수가 붙음"
-    action: "판단 전환: 반등 지속 · 보유 롱 관찰 연장 · 다음 분석에서 확인"
-    conds: [{"m": "close_4h", "op": "above", "v": 48850}, {"m": "cb_prem", "op": "above", "v": 0.05}, {"m": "cb_prem_raw", "op": "above", "v": 0}]
-    expires: "2026-12-25 08:30"
-    once: true
   - id: "flip-dn-47090"
     type: combo
     level: 47090
     kind: "판단 전환"
     side: "롱"
     situation: "4H 종가 47,090 이탈(4H 지지 추세선·47.26k 묶음 하단 붕괴) + 합산 OI 4h −1% 이하 → 새로 쌓인 롱이 정리됨"
-    action: "판단 전환: 반등 약화 · 보유 롱 SL 44,666 확인 · 다음 분석에서 확인"
+    action: "판단 전환: 반등 약화 · 보유 롱 SL 45,890 확인 · 다음 분석에서 확인"
     conds: [{"m": "close_4h", "op": "below", "v": 47090}, {"m": "oi_agg_4h", "op": "below", "v": -1.0}]
     expires: "2026-12-25 08:30"
     once: true
