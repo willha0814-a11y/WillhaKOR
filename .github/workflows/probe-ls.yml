@@ -1,0 +1,23 @@
+name: probe ls ratio
+on:
+  push:
+    branches: [probe-ls-ratio]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          f(){ echo "== $1"; curl -s -m 20 -w "\nHTTP %{http_code}\n" "$1" | head -c 1500; echo; }
+          B=https://api.bitget.com/api/v2/mix/market
+          f "$B/account-long-short?symbol=BTCUSDT&period=1h"
+          f "$B/position-long-short?symbol=BTCUSDT&period=1h"
+          f "$B/account-long-short?symbol=BTCUSDT&period=1Dutc"
+          f "https://api.bitget.com/api/v3/market/futures-account-long-short?symbol=BTCUSDT&period=1h"
+          f "https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=BTC_USDT&interval=1h&limit=2"
+          f "https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=BTC_USDT&interval=1d&limit=9"
+          f "https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=1h&limit=2"
+          f "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=1h&limit=2"
+          for d in 1 2 3; do D=$(date -u -d "$d day ago" +%F); U="https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-$D.zip"; echo "== $U"; curl -s -m 20 -o m$d.zip -w "HTTP %{http_code}\n" "$U"; unzip -p m$d.zip 2>/dev/null | sed -n '1,2p;$p'; done
