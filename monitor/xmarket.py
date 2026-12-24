@@ -98,6 +98,12 @@ def cb_bars(product, hours=30):
     return out[-hours:]
 
 
+def spot_at(t):
+    """t 시점의 Coinbase 현물(5분봉). 선물 체결 시각과 맞추는 용도, 없으면 None."""
+    rows = _get(f"{CB}/products/BTC-USD/candles", {"granularity": 300})
+    return at_or_before(sorted(({"t": int(r[0]), "c": float(r[4])} for r in rows), key=lambda b: b["t"]), t)
+
+
 def usdt_bars_binance():
     rows = _get("https://data-api.binance.vision/api/v3/klines", {"symbol": "BTCUSDT", "interval": "1h", "limit": 30})
     return [{"t": int(r[0]) // 1000, "c": float(r[4])} for r in rows], "바이낸스"
@@ -115,6 +121,12 @@ def cme(now_s, spot_bars):
     sym, exp, days = pick_contract(today)
     fb, fpx, ftime = yahoo_bars(sym)
     spot = spot_bars[-1]["c"] if spot_bars else None
+    # Yahoo 선물 가격은 10분 이상 늦다 → 급변 때 베이시스가 부풀지 않게 같은 시각 현물과 비교
+    if ftime:
+        try:
+            spot = spot_at(ftime) or spot
+        except Exception:  # noqa: BLE001
+            pass
     p, ann = basis(fpx, spot, days)
     # 24시간 전: 같은 시각 선물·현물 1H 종가
     t0 = (ftime or now_s) - 24 * 3600

@@ -68,6 +68,28 @@ def test_collect_render():
     assert "수급 기준" in out[0] and out[1].startswith("- CME 베이시스")
 
 
+def test_cme_spot_time_match():
+    """선물 체결이 10분 늦으면 지금 현물이 아니라 그 시각 현물과 비교한다."""
+    fut_t = NOW - 600
+    orig = xm._get
+
+    def fake(url, params=None, tries=2):
+        if "finance.yahoo" in url:
+            return {"chart": {"result": [{"timestamp": [fut_t], "indicators": {"quote": [{"close": [49810.0]}]},
+                                          "meta": {"regularMarketPrice": 49810.0, "regularMarketTime": fut_t}}]}}
+        if (params or {}).get("granularity") == 300:
+            return [[t, 0, 0, 0, 49500.0 if t <= fut_t else 48700.0, 1] for t in range(NOW, NOW - 3600, -300)]
+        raise AssertionError(url)
+    xm._get = fake
+    try:
+        c = xm.cme(NOW, [{"t": NOW - 1800, "c": 48700.0}])
+        assert c["spot"] == 49500.0 and round(c["basis_pct"], 2) == 0.63
+        xm._get = lambda url, params=None, tries=2: fake(url, params) if "yahoo" in url else (_ for _ in ()).throw(RuntimeError("x"))
+        assert xm.cme(NOW, [{"t": NOW - 1800, "c": 48700.0}])["spot"] == 48700.0      # 실패하면 기존 방식
+    finally:
+        xm._get = orig
+
+
 def test_partial_failure():
     orig = xm._get
     xm._get = lambda url, params=None, tries=2: (_ for _ in ()).throw(RuntimeError("down"))
@@ -85,5 +107,6 @@ if __name__ == "__main__":
     test_expiry_and_pick()
     test_basis_change()
     test_collect_render()
+    test_cme_spot_time_match()
     test_partial_failure()
     print("ok")
