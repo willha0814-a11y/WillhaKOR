@@ -1,0 +1,25 @@
+name: probe ls live
+on:
+  push:
+    branches: [probe-ls-live]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python - <<'P'
+          import json, time
+          from monitor import flows, positioning as ps, xmarket, main
+          prev = json.load(open("data/flows.json"))
+          new = flows.collect(int(time.time()))
+          xmarket.mark_frozen(new.get("xmkt"), prev.get("xmkt"))
+          print("@@", json.dumps(new.get("lsr"), ensure_ascii=False))
+          for l in main.render_flows(new): print("@@", l)
+          P
