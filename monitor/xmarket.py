@@ -136,14 +136,13 @@ def cme(now_s, spot_bars):
             "stale": bool(ftime and now_s - ftime > 2 * 3600), "fut_time": ftime}
 
 
-def mark_frozen(cur, prev, move_pct=0.3):
-    """조기 폐장·휴일에 Yahoo가 시각만 갱신하는 경우: 직전 조회와 선물 가격이 같은데 현물은 움직였으면 정지로 본다.
-    cur·prev = collect() 결과. 한 번 정지로 보면 선물 가격이 바뀔 때까지 유지한다."""
+def mark_frozen(cur, prev, gap_s, min_gap_s=2400):
+    """조기 폐장·휴일에 Yahoo가 시각만 갱신하는 경우: 40분 이상 지난 직전 조회와 선물 가격이 똑같으면 정지로 본다.
+    cur·prev = collect() 결과, gap_s = 두 조회 간격(초). 한 번 정지면 선물 가격이 바뀔 때까지 유지한다."""
     c, p = (cur or {}).get("cme"), (prev or {}).get("cme")
     if not (c and p and c.get("fut") and c["fut"] == p.get("fut") and c.get("symbol") == p.get("symbol")):
         return
-    moved = c.get("spot") and p.get("spot") and abs(c["spot"] / p["spot"] - 1) * 100 >= move_pct
-    if p.get("stale") or moved:
+    if p.get("stale") or gap_s >= min_gap_s:
         c["stale"] = True
 
 

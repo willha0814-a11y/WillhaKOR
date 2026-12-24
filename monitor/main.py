@@ -179,7 +179,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
         try:
             new = fetcher.flows(now_s)
             from . import xmarket
-            xmarket.mark_frozen(new.get("xmkt"), flows.get("xmkt"))
+            xmarket.mark_frozen(new.get("xmkt"), flows.get("xmkt"), now_s - flows.get("ts", 0))
             for k in ("etf", "exch", "okx"):  # 실패한 항목은 직전 값 유지(기준 시각으로 구분)
                 if k not in new and k in flows:
                     new[k] = flows[k]

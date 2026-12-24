@@ -91,15 +91,15 @@ def test_cme_spot_time_match():
 
 
 def test_mark_frozen():
-    mk = lambda fut, spot, stale=False: {"cme": {"symbol": "BTCF27", "fut": fut, "spot": spot, "stale": stale}}  # noqa: E731
-    for cur, prev, want in ((mk(49810, 48417), mk(49810, 48795), True),         # 12/24 조기 폐장 실제 값
-                            (mk(49810, 48417), mk(49810, 48420, True), True),   # 정지 유지
-                            (mk(49810, 48417), mk(49810, 48420), False),        # 현물도 안 움직임
-                            (mk(48600, 48417), mk(49810, 48795, True), False)): # 가격이 바뀌면 해제
-        xm.mark_frozen(cur, prev)
+    mk = lambda fut, stale=False: {"cme": {"symbol": "BTCF27", "fut": fut, "spot": 48417, "stale": stale}}  # noqa: E731
+    for cur, prev, gap, want in ((mk(49810), mk(49810), 3600, True),          # 12/24 조기 폐장 실제 값
+                                 (mk(49810), mk(49810, True), 600, True),     # 정지 유지
+                                 (mk(49810), mk(49810), 600, False),          # 간격이 짧으면 판단하지 않음
+                                 (mk(48600), mk(49810, True), 3600, False)):  # 가격이 바뀌면 해제
+        xm.mark_frozen(cur, prev, gap)
         assert cur["cme"]["stale"] is want
-    xm.mark_frozen(None, None)
-    xm.mark_frozen({}, mk(1, 1))
+    xm.mark_frozen(None, None, 3600)
+    xm.mark_frozen({}, mk(1), 3600)
 
 
 def test_partial_failure():
