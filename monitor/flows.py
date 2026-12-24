@@ -1,5 +1,5 @@
 """수급 데이터 (1시간마다): 현물 ETF 순유입(Farside), 거래소 순유입(Coin Metrics), OKX 펀딩·롱숏 비율,
-시장 간 참고값(CME 베이시스·코인베이스 프리미엄·매크로, monitor/xmarket.py).
+시장 간 참고값(CME 베이시스·코인베이스 프리미엄·매크로, monitor/xmarket.py), 거래소별 롱/숏 비율(monitor/positioning.py).
 
 모두 공개 페이지/API(키 불필요). 실패해도 나머지 모니터는 그대로 돈다.
 """
@@ -156,9 +156,9 @@ def okx():
 
 def collect(now_s):
     out, errors = {"ts": now_s}, []
-    from . import xmarket
+    from . import positioning, xmarket
     for key, fn in (("etf", etf_flows), ("exch", lambda: exchange_flows(now_s)), ("okx", okx),
-                    ("xmkt", lambda: xmarket.collect(now_s))):
+                    ("xmkt", lambda: xmarket.collect(now_s)), ("lsr", lambda: positioning.collect(now_s))):
         try:
             out[key] = fn()
         except Exception as e:  # noqa: BLE001

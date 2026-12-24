@@ -513,6 +513,9 @@ def render_flows(fl):
             L[-1] += " · 상위 트레이더(고래) 롱/숏 " + " / ".join(top)
     if L:
         L[-1] += f" · 수급 기준 {et(fl['ts'])}"
+    if fl.get("lsr"):    # 거래소별 롱 비율 (monitor/positioning.py)
+        from . import positioning
+        L.extend(positioning.render(fl["lsr"], o))
     if fl.get("xmkt"):   # CME 베이시스·코인베이스 프리미엄·매크로 (monitor/xmarket.py, 같은 1시간 주기)
         from . import xmarket
         L.extend(xmarket.render(fl["xmkt"]))
