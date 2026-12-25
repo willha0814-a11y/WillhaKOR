@@ -4,6 +4,8 @@
 - 호가: Coinbase BTC-USD L2 → 현재가 ±0.5%·±1% 매수/매도 잔량(BTC)·불균형
 - 청산: OKX BTC-USDT 무기한 청산 체결(최근 100건) → data/liq.json에 5시간 누적, 1h·4h 롱/숏 청산 $
 - 시장가 주도: OKX 계약 시장가 매수·매도 거래량(1H) → 4h·24h 매수 비중
+- 거래소별 보강(2026-12-24, 표시만): 게이트 청산 $·시장가, 비트겟 시장가 → out['multi'].
+  종합 방향 점수와 direction_log는 검증 연속성을 위해 계속 OKX 값만 쓴다
 
 계산(외부 호출 없음):
 - 종합 방향 점수 = 추세(일봉 MA50·200) + 구조(4H 고·저점 높낮이) + 수급(시장가 주도·호가·청산·OI 4h 투표) → −3~+3
@@ -108,6 +110,29 @@ def taker_ratio(rows, now_s):
     return out
 
 
+def parse_gate(rows, now_s, h=4):
+    """게이트 contract_stats 1시간 행 → 최근 h시간 청산 $·시장가 매수 비중."""
+    r = [x for x in rows if x["time"] >= now_s - h * 3600]
+    if not r:
+        raise ValueError("최근 행 없음")
+    s = lambda k: sum(float(x.get(k) or 0) for x in r)  # noqa: E731
+    b, a = s("long_taker_size"), s("short_taker_size")
+    return {"long": round(s("long_liq_usd_new")), "short": round(s("short_liq_usd_new")),
+            "buy": round(b / (a + b), 3) if a + b else None}
+
+
+def multi_exchange(gate, bitget, okx_liq, okx_taker):
+    """4시간 거래소별 값. 청산은 받은 거래소만 합하고 이름을 함께 남긴다."""
+    liq = {}
+    if okx_liq:
+        liq["OKX"] = (okx_liq["long_4h"], okx_liq["short_4h"])
+    if gate:
+        liq["게이트"] = (gate["long"], gate["short"])
+    tk = {"OKX": (okx_taker or {}).get("buy_4h"), "비트겟": bitget, "게이트": (gate or {}).get("buy")}
+    return {"liq_ex": list(liq), "liq_long_4h": sum(v[0] for v in liq.values()), "liq_short_4h": sum(v[1] for v in liq.values()),
+            "taker_4h": {k: v for k, v in tk.items() if v is not None}}
+
+
 def vol_multiple(done4, n=120):
     if len(done4) < 20:
         return None
@@ -178,6 +203,11 @@ def render(liq_block, dirn, vol_x):
         tk = liq_block.get("taker")
         if tk and tk.get("buy_4h") is not None:
             L.append(f"- 시장가 매수 비중(OKX 계약) 4h {tk['buy_4h'] * 100:.1f}% · 24h {(tk.get('buy_24h') or 0) * 100:.1f}%")
+        m = liq_block.get("multi") or {}
+        if len(m.get("liq_ex") or []) > 1:
+            L.append(f"- 청산 합계({'+'.join(m['liq_ex'])}) 4h 롱 ${m['liq_long_4h'] / 1e6:.2f}M·숏 ${m['liq_short_4h'] / 1e6:.2f}M")
+        if len(m.get("taker_4h") or {}) > 1:
+            L.append("- 시장가 매수 비중 4h(거래소별) " + " · ".join(f"{k} {v * 100:.1f}%" for k, v in m["taker_4h"].items()))
         if liq_block.get("errors"):
             L.append("- 유동성 조회 실패: " + ", ".join(liq_block["errors"]))
     return L
@@ -210,6 +240,18 @@ def collect(now_s, data_dir=DATA):
         out["taker"] = taker_ratio(d, now_s)
     except Exception as e:  # noqa: BLE001
         errors.append(f"시장가 주도({str(e)[:60]})")
+    gate = bitget = None
+    try:
+        gate = parse_gate(_get("https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
+                               {"contract": "BTC_USDT", "interval": "1h", "limit": 6}), now_s)
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"게이트({str(e)[:60]})")
+    try:
+        d = _get("https://api.bitget.com/api/v2/mix/market/taker-buy-sell", {"symbol": "BTCUSDT", "period": "1h"})["data"]
+        bitget = taker_ratio([[x["ts"], x["sellVolume"], x["buyVolume"]] for x in d], now_s)["buy_4h"]
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"비트겟({str(e)[:60]})")
+    out["multi"] = multi_exchange(gate, bitget, out.get("liq"), out.get("taker"))
     out["errors"] = errors
     return out
 
