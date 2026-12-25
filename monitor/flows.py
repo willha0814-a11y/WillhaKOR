@@ -156,9 +156,10 @@ def okx():
 
 def collect(now_s):
     out, errors = {"ts": now_s}, []
-    from . import positioning, xmarket
+    from . import capital, positioning, xmarket
     for key, fn in (("etf", etf_flows), ("exch", lambda: exchange_flows(now_s)), ("okx", okx),
-                    ("xmkt", lambda: xmarket.collect(now_s)), ("lsr", lambda: positioning.collect(now_s))):
+                    ("xmkt", lambda: xmarket.collect(now_s)), ("lsr", lambda: positioning.collect(now_s)),
+                    ("stable", capital.stable), ("cot", capital.cot)):
         try:
             out[key] = fn()
         except Exception as e:  # noqa: BLE001

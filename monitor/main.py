@@ -180,7 +180,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
             new = fetcher.flows(now_s)
             from . import xmarket
             xmarket.mark_frozen(new.get("xmkt"), flows.get("xmkt"), now_s - flows.get("ts", 0))
-            for k in ("etf", "exch", "okx"):  # 실패한 항목은 직전 값 유지(기준 시각으로 구분)
+            for k in ("etf", "exch", "okx", "stable", "cot"):  # 실패한 항목은 직전 값 유지(기준 시각으로 구분)
                 if k not in new and k in flows:
                     new[k] = flows[k]
             flows = new
@@ -518,6 +518,8 @@ def render_flows(fl):
     if fl.get("lsr"):    # 거래소별 롱 비율 (monitor/positioning.py)
         from . import positioning
         L.extend(positioning.render(fl["lsr"], o))
+    from . import capital    # 스테이블코인 공급·CME 기관 포지션
+    L.extend(capital.render(fl))
     if fl.get("xmkt"):   # CME 베이시스·코인베이스 프리미엄·매크로 (monitor/xmarket.py, 같은 1시간 주기)
         from . import xmarket
         L.extend(xmarket.render(fl["xmkt"]))
