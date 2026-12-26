@@ -1,9 +1,9 @@
 {
- "generated_et": "12/25 15:03",
+ "generated_et": "12/25 19:18",
  "symbol": "MBT=F",
  "price": 49810.0,
- "spot": 49434.42,
- "basis": 375.58000000000175,
+ "spot": 49767.17,
+ "basis": 42.830000000001746,
  "last_bar_et": "12/24 13:00",
  "atr30": 433.6980798607844,
  "ema20": 48581.794417383055,
@@ -17,10 +17,7 @@
   "side": "위"
  },
  "session_hl": null,
- "prev_hl": [
-  50220.0,
-  46885.0
- ],
+ "prev_hl": null,
  "opening_range": null,
  "swing_above": [
   50220
