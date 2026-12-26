@@ -16,9 +16,9 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1798234312            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/25 16:31"
-bedtime_note: "재량 롱 합산 0.04546(평균 46,210) · SL 47,628 · 밤사이 주요 지표 없음 · 성탄 연휴·주말 저유동성"
+generated_ts: 1798248681            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "12/25 20:31"
+bedtime_note: "재량 롱 합산 0.04546(평균 46,210) · SL 47,628 · 밤사이 주요 지표 없음 · 주말 저유동성"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-46210"
   label: "[재량-역방향] #9·#12·#13 롱 합산 평균 46.21k(SL 47,628)"
@@ -46,11 +46,11 @@ alerts:
     once: true
   - id: "plan-P-1224-1312-L-tp"
     type: price_above
-    level: 51069
+    level: 51070
     kind: "보유 관리"
     side: "롱"
-    situation: "관찰 TP 51,069 도달(20일 최고 51,134 바로 아래)"
-    action: "관찰 · 익절 검토 — 부분 청산하면 남은 수량 SL 재설정 후 달력 '익절 · 청산' 기록"
+    situation: "관찰 익절가 51,070 도달(20일 최고 51,134 바로 아래)"
+    action: "달력 계획: 70% 익절 검토 — 부분 청산하면 남은 수량에 SL 47,628 재설정 후 달력 '익절 · 청산' 기록"
     once: true
   - id: "h3-short-42450"
     type: close_4h_below
@@ -71,7 +71,7 @@ alerts:
       risk: 100
       invalid: "4H 마감 후 4시간 경과"
       chase: "41,453 아래면 진입 금지"
-      as_of: "12/25 16:30"
+      as_of: "12/25 20:30"
   - id: "flip-dn-48720"
     type: combo
     level: 48720
