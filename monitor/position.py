@@ -11,6 +11,7 @@ state.json `positions`에 저장한다. 이후 30분마다(:00·:30 실행) 현�
 - 설정: config.yaml `position_report:` (enabled · interval_min · max_days · quiet_silent)
 가격은 Coinbase 현물 기준이라 로빈후드 마크 가격과 약간 다를 수 있다.
 """
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -132,22 +133,37 @@ def _dist(p, price, lvl):
     return f"{abs(lvl / price - 1) * 100:.1f}%"
 
 
+def _headline(p, price, sl):
+    """팝업(잠금 화면)에서 잘리지 않게 손익 금액을 맨 앞에 둔 짧은 제목(2026-12-28 사용자 지시)."""
+    move, usd = _pnl(p, price)
+    ret = f"{p['side']} {move * p['lev']:+.1f}%"
+    o = [ret] if usd is None else [f"{'+' if usd >= 0 else '-'}${abs(usd):,.0f}", ret]
+    if sl:
+        o.append(f"SL까지 {_dist(p, price, sl)}")
+    return "📊 " + " · ".join(o)
+
+
+def log_title(m):
+    """알림 기록(공개 저장소)용 첫 줄: 보유 현황은 금액을 뺀다."""
+    return re.sub(r"^📊 [+-]\$[\d,]+ · ", "📊 보유 현황 | ", m.split("\n")[0])
+
+
 def report(p, price, now_s, sl_now=None):
     sl = sl_now or p.get("sl")
-    L = [f"📊 보유 현황 | {p['side']} · {p['label']}",
-         _ret_line(p, price),   # 수익률은 제목 바로 아래(2026-12-28 사용자 지시)
-         f"현재: {_n(price)}",
-         f"진입: {_n(p['entry'])} · 보유 {_held(now_s - p['start_t'])}"]
+    move, _ = _pnl(p, price)
+    L = [_headline(p, price, sl),
+         f"현재: {_n(price)} · 진입: {_n(p['entry'])} ({move:+.2f}%)"]
     o = []
     if sl:
-        o.append(f"SL {_n(sl)}({_dist(p, price, sl)} 남음)")
+        o.append(f"SL {_n(sl)}")
     if p.get("tp1") and not p.get("tp1_hit"):
         o.append(f"TP1 {_n(p['tp1'])}({_dist(p, price, p['tp1'])} 남음)")
     if p.get("tp2"):
         o.append(f"TP2 {_n(p['tp2'])}({_dist(p, price, p['tp2'])} 남음)")
     if o:
         L.append(" · ".join(o))
-    L.append(f"보유 중 최고 {p['best'] * p['lev']:+.1f}% / 최저 {p['worst'] * p['lev']:+.1f}% ({p['lev']:g}배)")
+    L.append(f"보유 {_held(now_s - p['start_t'])} · 최고 {p['best'] * p['lev']:+.1f}% / 최저 {p['worst'] * p['lev']:+.1f}% ({p['lev']:g}배)")
+    L.append(p["label"])
     return "\n".join(L)
 
 

@@ -31,9 +31,12 @@ def test_start_report_and_tp():
     out = ps.run(st, ctx(47900, 48050, 47880), t(10, 0), CFG)
     assert len(out) == 1 and not out[0][1]
     txt = out[0][0]
-    assert txt.startswith("📊 보유 현황 | 숏") and "현재: 47,900" in txt
-    assert txt.split("\n")[1].startswith("수익률: ")   # 수익률은 제목 바로 아래
-    assert "+0.50% (5배 +2.5%)" in txt and "+$4" in txt and "SL 48,820" in txt
+    head = txt.split("\n")[0]
+    assert head == "📊 +$4 · 숏 +2.5% · SL까지 1.9%"       # 팝업용 짧은 제목: 금액이 맨 앞
+    assert "현재: 47,900" in txt and "(+0.50%)" in txt and "SL 48,820" in txt and "48.1k 저항 숏" in txt
+    assert ps.log_title(txt) == "📊 보유 현황 | 숏 +2.5% · SL까지 1.9%"   # 공개 기록에는 금액 없음
+    assert ps.log_title("📊 -$1,234 · 롱 -5.0%\nx") == "📊 보유 현황 | 롱 -5.0%"
+    assert ps.log_title("🔴 보유 관리 | x\ny") == "🔴 보유 관리 | x"
     assert ps.run(st, ctx(47800), t(10, 15), CFG) == []
     out = ps.run(st, ctx(46500, 47000, 46400), t(10, 30), CFG)   # TP1(전량) 도달 → 종료
     assert out[0][0].startswith("⏹ 보유 추적 종료") and "TP 46,410" in out[0][0]

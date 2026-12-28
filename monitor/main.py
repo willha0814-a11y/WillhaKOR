@@ -401,7 +401,7 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
             m = f"{head}\n현재: {price:,.0f}" + (f"\n{rest}" if rest else "")
         text = m + f"\n({et(now_s)} ET)"
         send(text, silent=True) if silent and send is al.telegram else send(text)
-        log.append({"t": now_s, "msg": m.split("\n")[0], **({"silent": True} if silent else {})})
+        log.append({"t": now_s, "msg": ps.log_title(m), **({"silent": True} if silent else {})})
         final.append(m)
     state["alert_log"] = log[-20:]
 
