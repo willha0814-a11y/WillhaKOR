@@ -135,9 +135,9 @@ def _dist(p, price, lvl):
 def report(p, price, now_s, sl_now=None):
     sl = sl_now or p.get("sl")
     L = [f"📊 보유 현황 | {p['side']} · {p['label']}",
+         _ret_line(p, price),   # 수익률은 제목 바로 아래(2026-12-28 사용자 지시)
          f"현재: {_n(price)}",
-         f"진입: {_n(p['entry'])} · 보유 {_held(now_s - p['start_t'])}",
-         _ret_line(p, price)]
+         f"진입: {_n(p['entry'])} · 보유 {_held(now_s - p['start_t'])}"]
     o = []
     if sl:
         o.append(f"SL {_n(sl)}({_dist(p, price, sl)} 남음)")

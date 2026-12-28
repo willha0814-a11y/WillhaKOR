@@ -32,6 +32,7 @@ def test_start_report_and_tp():
     assert len(out) == 1 and not out[0][1]
     txt = out[0][0]
     assert txt.startswith("📊 보유 현황 | 숏") and "현재: 47,900" in txt
+    assert txt.split("\n")[1].startswith("수익률: ")   # 수익률은 제목 바로 아래
     assert "+0.50% (5배 +2.5%)" in txt and "+$4" in txt and "SL 48,820" in txt
     assert ps.run(st, ctx(47800), t(10, 15), CFG) == []
     out = ps.run(st, ctx(46500, 47000, 46400), t(10, 30), CFG)   # TP1(전량) 도달 → 종료
