@@ -38,6 +38,14 @@ def signal(etf, cfg):
     return {"date": date, "total": tot, "side": "롱" if tot > 0 else "숏"}
 
 
+def provisional(etf):
+    """직전 거래일 합계가 잠정인지: IBIT 칸만 비어 있으면(다른 날은 값 있음) 아직 집계 중으로 본다(2026-12-28). 표시용, 신호 규칙은 그대로."""
+    e = etf or {}
+    last = e.get("last") or {}
+    return bool(last) and last.get("ibit") is None and any(
+        d.get("ibit") is not None for d in e.get("days") or [] if d.get("date") != last.get("date"))
+
+
 def message(sig, now_s, price, atr, cfg):
     sc = cfg or {}
     start, end = window(sig["date"], sc.get("entry_hour", 11), sc.get("valid_hour"))
@@ -49,7 +57,7 @@ def message(sig, now_s, price, atr, cfg):
     return "\n".join([
         f"⚡ ETF 신호 | {md} 순{'유입' if sig['total'] > 0 else '유출'} {sig['total']:+,.0f}M → {sig['side']}",
         f"현재: {_n(price)}",
-        f"상황: 현물 ETF {md} 합계 {sig['total']:+,.1f}M (기준 ±{sc.get('threshold', 300)}M)",
+        f"상황: 현물 ETF {md} 합계 {sig['total']:+,.1f}M (기준 ±{sc.get('threshold', 300)}M)" + (" · ⚠ 잠정(IBIT 미집계) · 진입 전 확정값 확인" if sig.get("prov") else ""),
         f"할 일: {when} · H3 보유 중이면 진입 안 함(H3 우선)",
         f"주문: 시장가 → 즉시 SL = 진입가 {'−' if sig['side'] == '롱' else '+'}{k:g}×ATR(지금 기준 {_n(sl)}) · TP 없음·트레일링 3×ATR · 최장 14일",
         "사이즈: 1회 위험 1%(서킷 브레이커 −10%면 절반) · 수량은 분석·계산 도구(grade S4)",
@@ -62,6 +70,8 @@ def run(flows, state, now_s, price, atr, cfg):
     info = {"enabled": bool(sc.get("enabled"))}
     sig = signal((flows or {}).get("etf"), sc)
     if sig:
+        if provisional((flows or {}).get("etf")):
+            sig["prov"] = True
         start, end = window(sig["date"], sc.get("entry_hour", 11), sc.get("valid_hour"))
         info.update({**sig, "valid_from": start, "valid_to": end})
     if not sc.get("enabled") or not sig or not atr or state.get("etf_sig") == sig["date"]:

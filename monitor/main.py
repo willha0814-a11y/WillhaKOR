@@ -493,7 +493,7 @@ def render_flows(fl):
     e = fl.get("etf")
     if e:
         lst = e["last"]
-        ib = f" (IBIT {lst['ibit']:+,.1f})" if lst.get("ibit") is not None else ""
+        ib = f" (IBIT {lst['ibit']:+,.1f})" if lst.get("ibit") is not None else (" (⚠ 잠정: IBIT 미집계)" if es.provisional(e) else "")
         st = e.get("streak") or 0
         L.append(f"- ETF 순유입(Farside, $M): {lst['date'][5:].replace('-', '/')} {lst['total']:+,.1f}{ib} · "
                  + " · ".join(f"{n}일 합 {e[k]:+,.1f}" for n, k in ((3, "sum3"), (5, "sum5"), (7, "sum7")) if e.get(k) is not None) + " · "

@@ -46,6 +46,18 @@ def test_window_0830():
     assert "지금 시장가" in m2[0] and "12/11 11:00" in m2[0], m2
 
 
+def test_provisional():
+    """IBIT 미집계(다른 날은 값 있음)면 잠정 표시, 신호 규칙은 그대로."""
+    day = lambda d, i: {"date": d, "total": 400.0, "ibit": i}  # noqa: E731
+    e = {"last": day("2026-12-28", None), "days": [day("2026-12-24", 135.7), day("2026-12-28", None)]}
+    assert es.provisional(e)
+    assert not es.provisional({"last": day("2026-12-28", 10.0), "days": e["days"][:1]})
+    assert not es.provisional({"last": day("2026-12-28", None), "days": [day("2026-12-28", None)]})  # IBIT 열을 못 읽은 경우
+    assert not es.provisional(None)
+    m, _ = es.run({"etf": e}, {}, t("2026-12-28 20:00"), 49000, 800, CFG)
+    assert len(m) == 1 and "잠정(IBIT 미집계)" in m[0]
+
+
 def test_grade_s4():
     assert calc.RISK_BY_GRADE["S4"] == 1.0
     r, dd, notes = calc.applied_risk_pct("S4", 2867, 3229)
@@ -59,5 +71,6 @@ def test_grade_s4():
 if __name__ == "__main__":
     test_signal_window_once()
     test_window_0830()
+    test_provisional()
     test_grade_s4()
     print("ok")
