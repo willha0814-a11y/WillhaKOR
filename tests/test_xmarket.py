@@ -90,6 +90,35 @@ def test_cme_spot_time_match():
         xm._get = orig
 
 
+def test_yahoo_empty_bars():
+    """봉이 비면(quote [{}]) 30분봉 → 현재가 순으로 대체하고, 오래된 값은 정지로 표시한다."""
+    orig, spot = xm._get, [{"t": NOW - 3600 * k, "c": 48700.0} for k in range(30, 0, -1)]
+
+    def fake(meta, half=False):
+        def f(url, params=None, tries=2):
+            if "finance.yahoo" not in url:
+                return [[t, 0, 0, 0, 48700.0, 1] for t in range(NOW, NOW - 90000, -300)]
+            if half and params["interval"] == "30m":
+                ts = [NOW - NOW % 3600 - 1800 * k for k in range(60, 0, -1)]
+                return {"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [49000.0] * 60}]}, "meta": meta}]}}
+            return {"chart": {"result": [{"indicators": {"quote": [{}]}, "meta": meta}]}}
+        return f
+    try:
+        live = {"regularMarketPrice": 49000.0, "regularMarketTime": NOW - 600}
+        xm._get = fake(live)
+        c = xm.cme(NOW, spot)
+        assert c["fut"] == 49000.0 and not c["stale"] and c["ann_pct"] and c["ann_24h_ago"] is None
+        assert xm.render({"cme": c})[0].startswith("- CME 베이시스")
+        xm._get = fake(live, half=True)
+        assert xm.cme(NOW, spot)["ann_24h_ago"] is not None
+        xm._get = fake({"regularMarketPrice": 49000.0, "regularMarketTime": NOW - 86400})
+        assert xm.cme(NOW, spot)["stale"] and xm.macro(NOW)["nq"] is None
+        xm._get = fake({})
+        assert any("시세 없음" in e for e in xm.collect(NOW)["errors"])
+    finally:
+        xm._get = orig
+
+
 def test_mark_frozen():
     mk = lambda fut, stale=False: {"cme": {"symbol": "BTCF27", "fut": fut, "spot": 48417, "stale": stale}}  # noqa: E731
     for cur, prev, gap, want in ((mk(49810), mk(49810), 3600, True),          # 12/24 조기 폐장 실제 값
@@ -120,6 +149,7 @@ if __name__ == "__main__":
     test_basis_change()
     test_collect_render()
     test_cme_spot_time_match()
+    test_yahoo_empty_bars()
     test_mark_frozen()
     test_partial_failure()
     print("ok")

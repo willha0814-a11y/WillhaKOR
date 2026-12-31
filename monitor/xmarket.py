@@ -83,12 +83,28 @@ def change(bars, hours=24):
 
 
 # ---------- 수집 ----------
-def yahoo_bars(sym, rng="5d"):
-    res = _get(YH.format(sym), {"interval": "1h", "range": rng})["chart"]["result"][0]
-    q = res["indicators"]["quote"][0]["close"]
+def _parse_yahoo(j):
+    """Yahoo chart 응답 → (봉, 현재가, 체결 시각). 봉이 비면 quote가 [{}]로 와서 'close' 키가 없다(2026-12-31 CME 상품)."""
+    res = ((j.get("chart") or {}).get("result") or [{}])[0] or {}
+    q = (((res.get("indicators") or {}).get("quote") or [{}])[0] or {}).get("close") or []
     bars = [{"t": int(t), "c": c} for t, c in zip(res.get("timestamp") or [], q) if c is not None]
-    m = res.get("meta", {})
+    m = res.get("meta") or {}
     return bars, m.get("regularMarketPrice"), m.get("regularMarketTime")
+
+
+def yahoo_bars(sym, rng="5d"):
+    """1H 봉. 비어 있으면 30분봉(매시 후반 봉 = 1H 종가)으로 한 번 더 받고, 그래도 없으면 현재가만 돌려준다."""
+    bars, px, t = _parse_yahoo(_get(YH.format(sym), {"interval": "1h", "range": rng}))
+    if not bars:
+        try:
+            b30, px2, t2 = _parse_yahoo(_get(YH.format(sym), {"interval": "30m", "range": rng}))
+            bars = [{"t": b["t"] - 1800, "c": b["c"]} for b in b30 if b["t"] % 3600 == 1800]
+            px, t = (px2, t2) if px2 else (px, t)
+        except Exception:  # noqa: BLE001
+            pass
+    if not bars and not px:
+        raise ValueError(f"야후 {sym} 시세 없음")
+    return bars, px, t
 
 
 def cb_bars(product, hours=30):
@@ -120,6 +136,8 @@ def cme(now_s, spot_bars):
     today = datetime.fromtimestamp(now_s, timezone.utc).date()
     sym, exp, days = pick_contract(today)
     fb, fpx, ftime = yahoo_bars(sym)
+    if not fpx:
+        raise ValueError(f"야후 {sym} 현재가 없음")
     spot = spot_bars[-1]["c"] if spot_bars else None
     # Yahoo 선물 가격은 10분 이상 늦다 → 급변 때 베이시스가 부풀지 않게 같은 시각 현물과 비교
     if ftime:
@@ -133,7 +151,7 @@ def cme(now_s, spot_bars):
     p0, ann0 = basis(at_or_before(fb, t0), at_or_before(spot_bars, t0), days + 1)
     return {"symbol": sym.replace(".CME", ""), "expiry": exp.isoformat(), "days": days, "fut": fpx, "spot": spot,
             "basis_pct": p, "ann_pct": ann, "ann_24h_ago": ann0,
-            "stale": bool(ftime and now_s - ftime > 2 * 3600), "fut_time": ftime}
+            "stale": not ftime or now_s - ftime > 2 * 3600, "fut_time": ftime}
 
 
 def mark_frozen(cur, prev, gap_s, min_gap_s=2400):
@@ -168,11 +186,13 @@ def premium(spot_bars):
             "usdt_usd": usdt[-1]["c"] if usdt else None}
 
 
-def macro():
+def macro(now_s):
     out = {}
     for key, sym in (("dxy", "DX-Y.NYB"), ("us10y", "^TNX"), ("nq", "NQ=F")):
         try:
-            bars, px, _ = yahoo_bars(sym)
+            bars, px, t = yahoo_bars(sym)
+            if not bars and (not t or now_s - t > 2 * 3600):    # 봉 없이 오래된 현재가만 있으면 쓰지 않는다
+                raise ValueError("오래된 값")
             cur, prev = change(bars)
             out[key] = {"v": px or cur, "prev": prev}
         except Exception:  # noqa: BLE001
@@ -187,7 +207,7 @@ def collect(now_s):
     except Exception as e:  # noqa: BLE001
         spot_bars = []
         errors.append(f"현물({str(e)[:60]})")
-    for key, fn in (("cme", lambda: cme(now_s, spot_bars)), ("premium", lambda: premium(spot_bars)), ("macro", macro)):
+    for key, fn in (("cme", lambda: cme(now_s, spot_bars)), ("premium", lambda: premium(spot_bars)), ("macro", lambda: macro(now_s))):
         try:
             out[key] = fn()
         except Exception as e:  # noqa: BLE001
