@@ -1,15 +1,18 @@
 """시장 간 수급 참고값 (1시간마다, flows.collect에서 호출): CME 베이시스 · 코인베이스 프리미엄 · 매크로.
 
 - CME 베이시스: Yahoo 계약별 시세(BTC{월코드}{연}.CME, 만기까지 14일 이상 남은 가장 가까운 월물)
-  vs Coinbase 현물 → 기간 % · 연율 %(×365/남은 일수) · 24시간 전 연율. 만기 = 계약월 마지막 금요일
+  vs Coinbase 현물 → 기간 % · 연율 %(×365/남은 일수) · 24시간 전 연율.
+  매시간 값을 data/cme_basis.csv에 계속 쌓고(휴장·정지 제외, 삭제하지 않음) 24시간 전 비교는 이 기록을 먼저 쓴다. 만기 = 계약월 마지막 금요일
   (12/25·1/1이면 하루 앞당김, 근사). CME 휴장(주말·매일 17~18시 ET) 중에는 가격이 멈춰 있으므로 '정지' 표시.
 - 코인베이스 프리미엄: Coinbase BTC-USD vs 바이낸스 BTC-USDT(data-api.binance.vision, 실패 시 OKX) 1H 종가.
   USDT 가격(Coinbase USDT-USD)으로 달러 환산한 '보정값'을 주로 쓰고, 업계 관행값(보정 전)도 함께 둔다.
 - 매크로: 달러 인덱스(DX-Y.NYB) · 미국 10년물 금리(^TNX, %) · 나스닥100 선물(NQ=F), 값과 24시간 변화.
 모두 공개 API(키 불필요, 2026-12-16 GitHub Actions 접근 확인). 참고 표시용이며 매매 신호에 쓰지 않는다.
 """
+import csv
 import time
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -18,6 +21,7 @@ YH = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
 CB = "https://api.exchange.coinbase.com"
 MONTH_CODE = "FGHJKMNQUVXZ"
 MIN_DAYS = 14
+ET = ZoneInfo("America/New_York")
 
 
 def _get(url, params=None, tries=2):
@@ -164,6 +168,58 @@ def mark_frozen(cur, prev, gap_s, min_gap_s=2400):
         c["stale"] = True
 
 
+HIST_COLS = ["fut_time", "time_et", "symbol", "days", "fut", "spot", "basis_pct", "ann_pct"]
+
+
+def read_hist(path):
+    """data/cme_basis.csv → [{fut_time, symbol, ann_pct, ...}]. 없거나 깨진 행은 건너뛴다."""
+    out = []
+    try:
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                try:
+                    out.append({**r, "fut_time": int(r["fut_time"]), "ann_pct": float(r["ann_pct"])})
+                except (KeyError, TypeError, ValueError):
+                    continue
+    except OSError:
+        pass
+    return out
+
+
+def hist_ago(hist, symbol, t, hours=24, tol_s=5400):
+    """같은 월물에서 t − hours에 가장 가까운(±90분) 저장 연율. 없으면 None."""
+    target = t - hours * 3600
+    c = [h for h in hist if h.get("symbol") == symbol and abs(h["fut_time"] - target) <= tol_s]
+    return min(c, key=lambda h: abs(h["fut_time"] - target))["ann_pct"] if c else None
+
+
+def track(x, path):
+    """CME 값을 기록에 한 줄 추가하고 24시간 전 연율을 기록으로 채운다. 조회 실패면 마지막 저장값을 cme_last로 붙인다.
+    mark_frozen 뒤에 부른다(정지·휴장 값은 저장하지 않음)."""
+    if x is None:
+        return
+    hist, c = read_hist(path), x.get("cme")
+    if not c:
+        if hist:
+            x["cme_last"] = {k: hist[-1][k] for k in ("fut_time", "symbol", "ann_pct")}
+        return
+    t = c.get("fut_time")
+    if not t or c.get("ann_pct") is None:
+        return
+    ago = hist_ago(hist, c["symbol"], t)
+    if ago is not None:
+        c["ann_24h_ago"] = ago
+    if c.get("stale") or any(h["fut_time"] >= t for h in hist[-1:]):
+        return
+    new = not path.exists() or path.stat().st_size == 0
+    with open(path, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if new:
+            w.writerow(HIST_COLS)
+        w.writerow([t, datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d %H:%M"), c["symbol"], c["days"], c["fut"],
+                    round(c["spot"], 2), round(c["basis_pct"], 4), round(c["ann_pct"], 3)])
+
+
 def premium(spot_bars):
     try:
         ub, src = usdt_bars_binance()
@@ -235,6 +291,10 @@ def render(x):
         st = " · ⏸ CME 휴장(가격 정지)" if c.get("stale") else ""
         L.append(f"- CME 베이시스({c['symbol']}, 만기 {c['expiry'][5:].replace('-', '/')} · {c['days']}일): 선물 {c['fut']:,.0f} · "
                  f"현물 {c['spot']:,.0f} · {c['basis_pct']:+.2f}% · 연 {c['ann_pct']:+.1f}%{ago}{st}")
+    last = x.get("cme_last")
+    if last and not c:
+        L.append(f"- CME 베이시스: 확인 불가 · 마지막 저장 {datetime.fromtimestamp(last['fut_time'], ET):%m/%d %H:%M} ET "
+                 f"{last['symbol']} 연 {last['ann_pct']:+.1f}%(참고, 판단 제외)")
     p = x.get("premium")
     if p:
         adj = f"{p['adj_pct']:+.3f}%" if p.get("adj_pct") is not None else "확인 불가"

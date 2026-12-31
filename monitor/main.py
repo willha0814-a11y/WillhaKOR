@@ -180,6 +180,10 @@ def run(now_s=None, fetcher=fx, send=al.telegram, news_fetch=None):
             new = fetcher.flows(now_s)
             from . import xmarket
             xmarket.mark_frozen(new.get("xmkt"), flows.get("xmkt"), now_s - flows.get("ts", 0))
+            try:
+                xmarket.track(new.get("xmkt"), DATA / "cme_basis.csv")   # 매시간 누적(24시간 전 비교용)
+            except Exception as ex:  # noqa: BLE001
+                errors.append(f"CME 기록({str(ex)[:60]})")
             for k in ("etf", "exch", "okx", "stable", "cot"):  # 실패한 항목은 직전 값 유지(기준 시각으로 구분)
                 if k not in new and k in flows:
                     new[k] = flows[k]

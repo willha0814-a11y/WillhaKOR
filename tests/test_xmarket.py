@@ -1,5 +1,7 @@
 """시장 간 참고값(CME 베이시스·코인베이스 프리미엄·매크로) 오프라인 테스트: python -m tests.test_xmarket"""
+import tempfile
 from datetime import date, datetime, timezone
+from pathlib import Path
 
 from monitor import main as mn
 from monitor import xmarket as xm
@@ -131,6 +133,36 @@ def test_mark_frozen():
     xm.mark_frozen({}, mk(1), 3600)
 
 
+def test_track_history():
+    """매시간 누적 → 24시간 전 비교. 정지·중복은 저장하지 않고, 다른 월물·먼 시각과는 비교하지 않는다."""
+    def c(t, ann, sym="BTCF27", stale=False):
+        return {"cme": {"symbol": sym, "days": 29, "fut": 50000.0, "spot": 49800.0, "basis_pct": 0.4, "ann_pct": ann,
+                        "ann_24h_ago": None, "stale": stale, "fut_time": t}}
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "cme_basis.csv"
+        xm.track({}, p)
+        xm.track(None, p)
+        assert not p.exists()                                          # 기록도 값도 없으면 아무것도 안 함
+        for k in range(24):
+            xm.track(c(NOW + 3600 * k, 5 + k / 10), p)
+        xm.track(c(NOW + 3600 * 23, 9), p)                             # 같은 체결 시각 중복
+        xm.track(c(NOW + 3600 * 24, 9, stale=True), p)                 # 정지
+        assert len(xm.read_hist(p)) == 24
+        x = c(NOW + 3600 * 24, 7.5)
+        xm.track(x, p)
+        assert x["cme"]["ann_24h_ago"] == 5.0 and len(xm.read_hist(p)) == 25
+        x = c(NOW + 3600 * 25, 7.5, sym="BTCG27")
+        xm.track(x, p)
+        assert x["cme"]["ann_24h_ago"] is None                         # 월물 교체
+        x = c(NOW + 86400 * 4, 7.5)
+        xm.track(x, p)
+        assert x["cme"]["ann_24h_ago"] is None                         # 휴장 등으로 24시간 전 기록 없음
+        x = {"errors": ["cme(x)"]}
+        xm.track(x, p)
+        line = xm.render(x)[0]
+        assert "확인 불가 · 마지막 저장" in line and "판단 제외" in line and "cme" not in x
+
+
 def test_partial_failure():
     orig = xm._get
     xm._get = lambda url, params=None, tries=2: (_ for _ in ()).throw(RuntimeError("down"))
@@ -151,5 +183,6 @@ if __name__ == "__main__":
     test_cme_spot_time_match()
     test_yahoo_empty_bars()
     test_mark_frozen()
+    test_track_history()
     test_partial_failure()
     print("ok")
