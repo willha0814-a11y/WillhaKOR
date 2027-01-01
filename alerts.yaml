@@ -16,41 +16,17 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1798839112            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "01/01 16:31"
-bedtime_note: "재량 롱 합산(평균 46,210) · SL 47,628까지 약 0.5%, 체결 여부 앱 확인 · 신정 연휴·주말 저유동성 · 밤사이 주요 지표 없음"
-position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
-  id: "disc-long-46210"
-  label: "[재량-역방향] #9·#12·#13 롱 합산 평균 46.21k(SL 47,628)"
-  side: "롱"
-  entry: 46210
-  sl: 47628
-  qty: 0.04546
-  leverage: 5
+generated_ts: 1798840273            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "01/01 16:51"
+bedtime_note: "보유 없음(재량 롱 01/01 16:40 SL 전량 체결) · 신정 연휴·주말 저유동성 · 밤사이 주요 지표 없음"
 alerts:
-  - id: "plan-P-1224-1312-L-sl-47858-r5"
-    type: price_below
-    level: 47858
-    kind: "보유 관리"
-    side: "롱"
-    situation: "#9·#12·#13 재량 롱 SL 47,628 근접 47,858 이하"
-    action: "SL 유지 · 미루기 금지 · 손실 쪽 이동 금지"
-    once: true
-  - id: "disc-long-sl-47628"
-    type: price_below
-    level: 47628
-    kind: "보유 정리"
-    side: "롱"
-    situation: "#9·#12·#13 재량 롱(평균 46,210) SL 47,628 도달"
-    action: "SL 전량 체결 확인 · 체결가 기록 · 달력 '청산' 기록"
-    once: true
   - id: "h3-short-42450"
     type: close_4h_below
     level: 42450
     kind: "H3 신호"
     side: "숏"
     situation: "4H 종가가 20일 최저가 42,450 이탈 시"
-    action: "신호 후 4시간 안에 시장가 진입 검토(한국 체류 중은 확인 즉시) · 재량 롱 보유 중이면 먼저 청산"
+    action: "신호 후 4시간 안에 시장가 진입 검토(한국 체류 중은 확인 즉시)"
     once: true
     plan:
       scenario: "[H3] 20일 돌파 숏"
@@ -58,19 +34,19 @@ alerts:
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 42450
       sl: 43982
-      qty: 0.0603
-      margin: 512
-      risk: 100
+      qty: 0.061
+      margin: 518
+      risk: 101
       invalid: "4H 마감 후 4시간 경과"
       chase: "41,684 아래면 진입 금지"
-      as_of: "01/01 16:30"
+      as_of: "01/01 16:50"
   - id: "flip-dn-48120"
     type: combo
     level: 48120
     kind: "판단 전환"
-    side: "롱"
+    side: "숏"
     situation: "4H 종가 48,120 이탈(48,180 지지 붕괴) + 합산 OI 4h +1% 이상 → 롱 정리를 넘어 새 숏이 들어옴"
-    action: "판단 전환: 하락 쪽 · 보유 롱은 SL 유지, 미루기 금지 · 다음 분석에서 확인"
+    action: "판단 전환: 하락 쪽 · 보유 없음, 새 롱은 서두르지 않기 · 다음 분석에서 확인"
     conds: [{"m": "close_4h", "op": "below", "v": 48120}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
     expires: "2027-01-04 08:30"
     once: true
@@ -80,15 +56,7 @@ alerts:
     kind: "판단 전환"
     side: "롱"
     situation: "4H 종가 49,100 회복(01/01 오후 하락분 되찾음) + 합산 OI 4h +1% 이상 → 새 롱이 다시 들어옴"
-    action: "판단 전환: 반등 재개 쪽 · 보유 롱 유지, SL 상향 검토 · 다음 분석에서 확인"
+    action: "판단 전환: 반등 재개 쪽 · 보유 없음, 추격 금지 · 다음 분석에서 확인"
     conds: [{"m": "close_4h", "op": "above", "v": 49100}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
     expires: "2027-01-04 08:30"
-    once: true
-  - id: "plan-P-1224-1312-L-tp-51070"
-    type: price_above
-    level: 51070
-    kind: "보유 관리"
-    side: "롱"
-    situation: "#9·#12·#13 재량 롱 관찰 익절가 51,070 도달"
-    action: "관찰 · 익절 검토 — 부분 청산하면 남은 수량 SL 재설정 후 달력 '익절 · 청산' 기록"
     once: true
