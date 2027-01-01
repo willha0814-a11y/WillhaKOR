@@ -16,9 +16,9 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1798767120            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "12/31 20:32"
-bedtime_note: "재량 롱 합산(평균 46,210) · SL 47,628 확인, 상향 검토 48,070 · 1/1 03:00 대형 옵션 만기·신정 저유동성"
+generated_ts: 1798805273            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "01/01 07:07"
+bedtime_note: "재량 롱 합산(평균 46,210) · SL 47,628, 상향 검토 48,070 · 신정 연휴 저유동성 · 밤사이 주요 지표 없음"
 position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익률 알림
   id: "disc-long-46210"
   label: "[재량-역방향] #9·#12·#13 롱 합산 평균 46.21k(SL 47,628)"
@@ -28,12 +28,12 @@ position:   # 수동 보유 등록: 모니터가 30분마다 현재가·수익�
   qty: 0.04546
   leverage: 5
 alerts:
-  - id: "plan-P-1224-1312-L-sl-47900"
+  - id: "plan-P-1224-1312-L-sl-47860"
     type: price_below
-    level: 47900
+    level: 47860
     kind: "보유 관리"
     side: "롱"
-    situation: "#9·#12·#13 재량 롱 SL 47,628 근접 47,900 이하"
+    situation: "#9·#12·#13 재량 롱 SL 47,628 근접 47,860 이하"
     action: "SL 유지 · 미루기 금지 · 손실 쪽 이동 금지"
     once: true
   - id: "disc-long-sl-47628"
@@ -57,13 +57,13 @@ alerts:
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 42450
-      sl: 44221
-      qty: 0.0537
-      margin: 456
+      sl: 44010
+      qty: 0.0593
+      margin: 503
       risk: 100
       invalid: "4H 마감 후 4시간 경과"
-      chase: "41,560 아래면 진입 금지"
-      as_of: "12/31 20:30"
+      chase: "41,670 아래면 진입 금지"
+      as_of: "01/01 07:00"
   - id: "flip-dn-48120"
     type: combo
     level: 48120
@@ -72,7 +72,7 @@ alerts:
     situation: "4H 종가 48,120 이탈(48,180 지지 붕괴) + 합산 OI 4h +1% 이상 → 버티던 지지가 깨지고 새 숏이 들어옴"
     action: "판단 전환: 하락 쪽 · 보유 롱은 SL 유지, 미루기 금지 · 다음 분석에서 확인"
     conds: [{"m": "close_4h", "op": "below", "v": 48120}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
-    expires: "2027-01-01 20:30"
+    expires: "2027-01-02 08:30"
     once: true
   - id: "flip-up-50200"
     type: combo
@@ -82,5 +82,5 @@ alerts:
     situation: "4H 종가 50,200 회복(12/31 하락분 절반 되찾음) + 합산 OI 4h +1% 이상 → 새 롱이 다시 들어옴"
     action: "판단 전환: 반등 재개 쪽 · 보유 롱 유지, SL 상향 검토 · 다음 분석에서 확인"
     conds: [{"m": "close_4h", "op": "above", "v": 50200}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
-    expires: "2027-01-01 20:30"
+    expires: "2027-01-02 08:30"
     once: true
