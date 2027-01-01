@@ -1,5 +1,5 @@
 {
- "ts": 1798811131,
+ "ts": 1798814733,
  "puts": [
   {
    "strike": 46000,
@@ -20,12 +20,12 @@
  "calls": [
   {
    "strike": 50000,
-   "oi": 1611,
+   "oi": 1589,
    "main_expiry": "01/08"
   },
   {
    "strike": 56000,
-   "oi": 1423,
+   "oi": 1424,
    "main_expiry": "01/08"
   },
   {
@@ -35,5 +35,5 @@
   }
  ],
  "biggest_expiry": "01/08",
- "biggest_expiry_oi": 12074
+ "biggest_expiry_oi": 12066
 }
