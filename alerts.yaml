@@ -16,9 +16,9 @@
 # 보유 현황(30분): 진입 검토·단기·H3 알림(plan.entry 있음)이 울리면 매매 진행 중으로 보고 30분마다 현재가·수익률 알림
 #   position: (선택) 알림 없이 들어간 포지션 수동 등록 {side, entry, sl, tp1, tp2, qty, leverage, label, id}
 #   position_close: (선택) 추적 끝낼 id(쉼표 구분) 또는 "전체" — 수동 청산했을 때
-generated_ts: 1798841715            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
-generated_et: "01/01 17:15"
-bedtime_note: "보유 없음(재량 롱 01/01 16:40 SL 전량 체결) · 신정 연휴·주말 저유동성 · 밤사이 주요 지표 없음"
+generated_ts: 1798853518            # 분석이 이 파일을 쓴 시각(모니터가 분석 누락 감지에 사용)
+generated_et: "01/01 20:31"
+bedtime_note: "보유 없음 · 신정 연휴·주말 저유동성 · 밤사이 주요 지표 없음 · H3 숏 기준 4H 종가 42,450"
 alerts:
   - id: "h3-short-42450"
     type: close_4h_below
@@ -33,30 +33,30 @@ alerts:
       side: "숏"
       order: "4H 종가 확인 후 시장가 · 미리 걸기 불가"
       entry: 42450
-      sl: 43982
-      qty: 0.0623
-      margin: 529
+      sl: 44174
+      qty: 0.0557
+      margin: 473
       risk: 101
       invalid: "4H 마감 후 4시간 경과"
-      chase: "41,684 아래면 진입 금지"
-      as_of: "01/01 17:15"
-  - id: "flip-dn-48120"
+      chase: "41,588 아래면 진입 금지"
+      as_of: "01/01 20:30"
+  - id: "flip-dn-46150"
     type: combo
-    level: 48120
+    level: 46150
     kind: "판단 전환"
     side: "숏"
-    situation: "4H 종가 48,120 이탈(48,180 지지 붕괴) + 합산 OI 4h +1% 이상 → 롱 정리를 넘어 새 숏이 들어옴"
+    situation: "4H 종가 46,150 이탈(46,290 지지 붕괴) + 합산 OI 4h +1% 이상 → 롱 정리를 넘어 새 숏이 들어옴"
     action: "판단 전환: 하락 쪽 · 보유 없음, 새 롱은 서두르지 않기 · 다음 분석에서 확인"
-    conds: [{"m": "close_4h", "op": "below", "v": 48120}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
+    conds: [{"m": "close_4h", "op": "below", "v": 46150}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
     expires: "2027-01-04 08:30"
     once: true
-  - id: "flip-up-49100"
+  - id: "flip-up-48300"
     type: combo
-    level: 49100
+    level: 48300
     kind: "판단 전환"
     side: "롱"
-    situation: "4H 종가 49,100 회복(01/01 오후 하락분 되찾음) + 합산 OI 4h +1% 이상 → 새 롱이 다시 들어옴"
-    action: "판단 전환: 반등 재개 쪽 · 보유 없음, 추격 금지 · 다음 분석에서 확인"
-    conds: [{"m": "close_4h", "op": "above", "v": 49100}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
+    situation: "4H 종가 48,300 회복(48,180 저항 돌파) + 합산 OI 4h +1% 이상 → 새 롱이 다시 들어옴"
+    action: "판단 전환: 반등 쪽 · 보유 없음, 추격 금지 · 다음 분석에서 확인"
+    conds: [{"m": "close_4h", "op": "above", "v": 48300}, {"m": "oi_agg_4h", "op": "above", "v": 1.0}]
     expires: "2027-01-04 08:30"
     once: true
